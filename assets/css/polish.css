@@ -1,0 +1,100 @@
+/* Дизайн-поліровка, грудень 2026.
+   Підключається останнім на кожній сторінці й лише перекриває наявні правила.
+   Щоб повернути попередній вигляд, приберіть <link> на цей файл. */
+
+/* 1. Перший екран: опис і кнопки стоять під заголовком, а не внизу екрана,
+      тож заголовок, пояснення й дія читаються одним блоком. */
+@media (min-width: 1100px) and (min-height: 760px) {
+  .hero9 {
+    bottom: auto;
+    top: calc(clamp(36px, 8vh, 90px) + clamp(48px, 6vw, 104px) * 2.92 + 40px);
+  }
+}
+
+/* 2. Заголовки темних блоків мають щільний інтерліньяж (.96), тому абзац
+      під ними стояв майже впритул. Даємо однаковий відступ 28px. */
+.acou h2 + p,
+.wvt h2 + p { margin-top: 28px !important; }
+
+/* 3. Рівні фони замість кольорових плям: темно-зелений лишається брендовим,
+      а оливкова радіальна пляма прибрана. */
+.sec > div[style*="radial-gradient"] { background: #0B3226 !important; }
+.wv { background: #0B3226; }
+
+/* 4. Плаваюча панель «Швидкі дії» займає ~76px знизу. Контент, що стоїть
+      біля нижнього краю секції, піднімаємо, щоб панель його не перекривала. */
+.wvt { padding-bottom: 120px; }
+@media (max-width: 760px) { .wvt { padding-bottom: 104px; } }
+
+/* 5. Великий текстовий блок «Як ми працюємо» був на 6 рядків по 72px.
+      Менший кегль читається як заява, а не як стіна тексту. */
+.stmt { font-size: clamp(30px, 3.4vw, 54px); line-height: 1.1; max-width: 22ch; }
+
+/* 6. Рух без «пружин»: кнопки, лічильник і логотип рухаються рівно,
+      без перельоту. Одна крива на весь сайт. */
+.hq { transition: background-color .2s cubic-bezier(.2, .7, .2, 1), transform .2s cubic-bezier(.2, .7, .2, 1); }
+.hq:active { transform: scale(.97); }
+.hq-n { animation-timing-function: cubic-bezier(.2, .7, .2, 1) !important; }
+@keyframes bump  { 0% { transform: scale(1) } 40% { transform: scale(1.15) } 100% { transform: scale(1) } }
+@keyframes bump2 { 0% { transform: scale(1) } 40% { transform: scale(1.15) } 100% { transform: scale(1) } }
+@media (prefers-reduced-motion: no-preference) {
+  .hlogo path { animation-timing-function: cubic-bezier(.2, .7, .2, 1) !important; }
+  a:hover > .hlogo path:nth-child(1),
+  a:hover > .hlogo path:nth-child(3) { transition-timing-function: cubic-bezier(.2, .7, .2, 1) !important; }
+}
+
+/* 7. Фото в галереї «Де це працює» збільшувалося на 6%, що замітно стрибає.
+      Досить 3%. */
+.hgc:hover .hgi img { transform: scale(1.03); }
+
+/* 8. На телефоні блок «Вибрані товари» мав лівий край 40px, а решта сторінки 20px.
+      Вирівнюємо до спільної лінії. */
+@media (max-width: 760px) {
+  .fly.live .flypin { padding-left: 20px; padding-right: 20px; }
+}
+
+/* 9. Футер. Головне питання тепер має дві прямі дії (план і дзвінок),
+      колонки отримали «Освітлення» й увесь каталог, мертві посилання на
+      соцмережі прибрано, вхід для менеджерів переїхав у нижній рядок. */
+.ft { margin-top: 144px; background: #0A2C22; color: #BFD3C7; font: 15px/1.5 "Inter Tight", system-ui, sans-serif; }
+.ft-in { padding-top: 88px; padding-bottom: 32px; }
+.ft-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px 64px; align-items: start; }
+.ft-h { margin: 0; max-width: 18ch; color: #F5F4F0; font-size: clamp(28px, 3.2vw, 44px); font-weight: 500; line-height: 1.06; letter-spacing: -.04em; text-wrap: balance; }
+.ft-act { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.ft-b { display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 26px; font-weight: 500; white-space: nowrap;
+  transition: background-color .2s cubic-bezier(.2,.7,.2,1), color .2s cubic-bezier(.2,.7,.2,1), border-color .2s cubic-bezier(.2,.7,.2,1), transform .2s cubic-bezier(.2,.7,.2,1); }
+.ft-b:active { transform: scale(.97); }
+.ft-b1 { background: #C9A24D; color: #151816; }
+.ft-b1:hover { background: #DDBB6B; }
+.ft-b2 { border: 1px solid rgba(242,241,236,.35); color: #F5F4F0; }
+.ft-b2:hover { border-color: #F5F4F0; background: rgba(242,241,236,.06); }
+.ft-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; padding-top: 8px; }
+.ft-col { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.ft-k { margin-bottom: 4px; color: #F5F4F0; font-weight: 500; }
+.ft-col a, .ft-bot a { position: relative; color: #BFD3C7; transition: color .2s; }
+.ft-col a::after, .ft-bot a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: right; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.ft-col a:hover, .ft-bot a:hover { color: #F5F4F0; }
+.ft-col a:hover::after, .ft-bot a:hover::after { transform: scaleX(1); transform-origin: left; }
+.ft :focus-visible { outline: 2px solid #C9A24D; outline-offset: 3px; border-radius: 2px; }
+.ft-w { margin-top: 96px; color: #F5F4F0; font-size: clamp(40px, 12.1vw, 178px); font-weight: 600; letter-spacing: -.065em; line-height: .8; white-space: nowrap; }
+.ft-bot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; margin-top: 40px; padding-top: 20px; border-top: 1px solid #1E4436; font-size: 13px; color: #8FA89A; }
+@media (max-width: 900px) {
+  .ft-top { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .ft-in { padding-top: 64px; }
+  .ft-nav { grid-template-columns: 1fr 1fr; }
+  .ft-act .ft-b { flex: 1 1 100%; justify-content: center; }
+  .ft-w { margin-top: 64px; }
+  .ft-bot { flex-direction: column; }
+}
+
+/* 10. Липке верхнє меню (логіка в site.js). */
+#app header { position: sticky; top: 0; z-index: 90;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .25s; }
+html.hd-hide #app header { transform: translateY(-100%); }
+html.hd-stuck #app header { box-shadow: 0 1px 0 rgba(21,24,22,.08), 0 8px 24px -16px rgba(21,24,22,.35); }
+html.hd-stuck #app header.hdr-dark { box-shadow: 0 1px 0 rgba(242,241,236,.08), 0 8px 24px -12px rgba(0,0,0,.5); }
+@media (prefers-reduced-motion: reduce) { #app header { transition: none; } }
+@media (max-width: 760px), (pointer: coarse) { .ft-col { gap: 0; } .ft-k { margin-bottom: 8px; } }

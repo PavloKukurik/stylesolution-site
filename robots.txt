@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /cart.html
+Sitemap: https://stylesolution.com.ua/sitemap.xml
