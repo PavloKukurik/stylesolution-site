@@ -39,7 +39,10 @@ let cv = pin.querySelector('.dust'), ctx = cv && cv.getContext ? cv.getContext('
 const S = { t: 0, last: 0, raf: 0, vis: true, px: 0, py: 0, tx: 0, ty: 0, w: 0, h: 0 };
 let seed = 5; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 const motes = Array.from({ length: 110 }, () => ({ x: rnd(), y: rnd(), z: 0.25 + rnd() * 0.75, r: 0.6 + rnd() * 1.8, s: 0.004 + rnd() * 0.012, ph: rnd() * 6.28 }));
-const size = () => { const c = pin.querySelector('.dust'); if (!c) return; if (c !== cv) { cv = c; ctx = c.getContext('2d'); } const r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(r.width * d) || cv.height !== Math.round(r.height * d)) { cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); ctx.setTransform(d, 0, 0, d, 0, 0); } S.w = r.width; S.h = r.height; };
+// розмір полотна міряємо лише після зміни вікна: вимір у кожному кадрі змушував
+// браузер позачергово перераховувати стилі всієї сцени
+window.addEventListener('resize', () => { S.dirty = true; });
+const size = () => { const c = pin.querySelector('.dust'); if (!c) return; if (c !== cv) { cv = c; ctx = c.getContext('2d'); S.dirty = true; } if (S.w && !S.dirty) return; S.dirty = false; const r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(r.width * d) || cv.height !== Math.round(r.height * d)) { cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); ctx.setTransform(d, 0, 0, d, 0, 0); } S.w = r.width; S.h = r.height; };
 const draw = () => {
   if (!ctx) return; size(); const W = S.w, H = S.h; if (!W || !H) return;
   ctx.clearRect(0, 0, W, H);
@@ -55,7 +58,8 @@ const loop = (ts) => {
   S.px += (S.tx - S.px) * (1 - Math.exp(-dt * 3)); S.py += (S.ty - S.py) * (1 - Math.exp(-dt * 3));
   const drz = 1.6 * Math.sin(S.t * 0.21) + 0.7 * Math.sin(S.t * 0.53 + 1) + S.px * 3.2;
   const drx = 1.1 * Math.sin(S.t * 0.17 + 2) + S.py * -2.4;
-  pin.style.setProperty('--drz', drz.toFixed(3) + 'deg'); pin.style.setProperty('--drx', drx.toFixed(3) + 'deg');
+  if (!S.sc || !S.sc.isConnected) S.sc = pin.querySelector('.scene');
+  const tst = (S.sc || pin).style; tst.setProperty('--drz', drz.toFixed(3) + 'deg'); tst.setProperty('--drx', drx.toFixed(3) + 'deg');
   draw();
   S.raf = S.vis ? requestAnimationFrame(loop) : 0; if (!S.raf) S.last = 0;
 };
@@ -286,8 +290,11 @@ return [1, 2, 3, 4].map((k) => a[k] + (b[k] - a[k]) * e);
 place() {
 if (!this.scene || !this.tags || !this.pin) return;
 const [fyr, rzd, rxd, csc] = this.cam(this.cur);
-const st = this.pin.style;
-st.setProperty('--cfy', fyr.toFixed(2) + 'px'); st.setProperty('--crz', rzd.toFixed(3) + 'deg'); st.setProperty('--crx', rxd.toFixed(3) + 'deg'); st.setProperty('--csc', csc.toFixed(4)); st.setProperty('--und', Math.max(0, Math.min(1, (rxd - 84) / 12)).toFixed(3));
+// змінні камери пишемо на саму .scene: вони не успадковуються (@property у polish.css),
+// тож браузер перераховує стиль одного елемента, а не всіх ~1000 у сцені
+const st = this.scene.style;
+st.setProperty('--cfy', fyr.toFixed(2) + 'px'); st.setProperty('--crz', rzd.toFixed(3) + 'deg'); st.setProperty('--crx', rxd.toFixed(3) + 'deg'); st.setProperty('--csc', csc.toFixed(4));
+const und = Math.max(0, Math.min(1, (rxd - 84) / 12)).toFixed(3); if (und !== this.lastUnd) { this.lastUnd = und; this.pin.style.setProperty('--und', und); }
 // розміри читаємо раз (і після зміни вікна), а не в кожному кадрі: читання
 // одразу після запису змінних змушувало браузер перераховувати всю сцену позачергово
 if (!this.geo) { const cs = getComputedStyle(this.pin); this.geo = { base: parseFloat(cs.getPropertyValue('--base')) || 0.9, fyk: parseFloat(cs.getPropertyValue('--fyk')) || 1, ox: this.scene.offsetLeft, oy: this.scene.offsetTop }; }
@@ -312,8 +319,12 @@ const live = !this.calm && this.scrollable();
 if (live !== this.state.live) { this.geo = null; this.setState({ live }); }
 if (this.story && live) { const r = this.story.getBoundingClientRect(); this.target = cl(-r.top / Math.max(1, r.height - vh)); }
 if (this.fly && live) { const r = this.fly.getBoundingClientRect(); this.ftarget = cl(-r.top / Math.max(1, r.height - vh)); }
-if (this.brand) { const r = this.brand.getBoundingClientRect(); this.brand.style.setProperty('--bp', cl((vh - r.top) / (r.height + vh)).toFixed(3)); }
-if (this.wave && !this.state.awTouched && live) { const r = this.wave.getBoundingClientRect(); const a = Math.round(cl((vh - r.top) / (r.height * 0.9 + vh * 0.4)) * 0.9 * 20) / 20; if (a !== this.state.aw) this.setState({ aw: a }); }
+// спершу всі виміри, потім усі записи: запис між вимірами змушує браузер
+// перераховувати стилі сторінки посеред прокрутки
+const br = this.brand ? this.brand.getBoundingClientRect() : null;
+const wr = (this.wave && !this.state.awTouched && live) ? this.wave.getBoundingClientRect() : null;
+if (br) { const bp = cl((vh - br.top) / (br.height + vh)).toFixed(3); if (bp !== this.lastBp) { this.lastBp = bp; this.brand.style.setProperty('--bp', bp); } }
+if (wr) { const a = Math.round(cl((vh - wr.top) / (wr.height * 0.9 + vh * 0.4)) * 0.9 * 20) / 20; if (a !== this.state.aw) this.setState({ aw: a }); }
 }
 frame() {
 this.raf = 0;

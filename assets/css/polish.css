@@ -102,3 +102,13 @@ html.hd-stuck #app header.hdr-dark { box-shadow: 0 1px 0 rgba(242,241,236,.08), 
 /* 11. Головна сцена: зміни всередині закріпленого кадру не зачіпають
        розкладку решти сторінки. */
 .story .pin { contain: layout paint; }
+
+/* 12. Змінні камери не успадковуються: їх читає лише .scene, тож зміна в кадрі
+       не змушує перераховувати стилі всіх елементів сцени. */
+@property --cfy { syntax: '*'; inherits: false; }
+@property --crz { syntax: '*'; inherits: false; }
+@property --crx { syntax: '*'; inherits: false; }
+@property --csc { syntax: '*'; inherits: false; }
+@property --drz { syntax: '*'; inherits: false; }
+@property --drx { syntax: '*'; inherits: false; }
+.story .scene { --cfy: 0px; --crz: -33deg; --crx: 56deg; --csc: 1; --drz: 0deg; --drx: 0deg; }
