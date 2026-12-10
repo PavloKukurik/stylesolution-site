@@ -26,10 +26,11 @@ this.cur = 0; this.target = 0;
 this.calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 this.onScroll = () => { this.measure(); if (!this.raf) this.raf = requestAnimationFrame(() => this.frame()); };
 document.addEventListener('scroll', this.onScroll, { capture: true, passive: true });
-window.addEventListener('resize', this.onScroll);
+this.onResize = () => { this.geo = null; this.onScroll(); };
+window.addEventListener('resize', this.onResize);
 this.onScroll();
 }
-componentWillUnmount() { this.unlisten(); if (this.waveOff) this.waveOff(); if (this.acOff) this.acOff(); if (this.hfOff) this.hfOff(); document.removeEventListener('scroll', this.onScroll, { capture: true }); window.removeEventListener('resize', this.onScroll); if (this.raf) cancelAnimationFrame(this.raf); }
+componentWillUnmount() { this.unlisten(); if (this.waveOff) this.waveOff(); if (this.acOff) this.acOff(); if (this.hfOff) this.hfOff(); document.removeEventListener('scroll', this.onScroll, { capture: true }); window.removeEventListener('resize', this.onResize); if (this.raf) cancelAnimationFrame(this.raf); }
 heroFx() {
 const pin = this.pin || document.querySelector('.pin'); if (!pin) return;
 if (window.__hfOff) window.__hfOff();
@@ -160,7 +161,7 @@ const strip = (sl) => {
 if (!window.__ssScrollHook) { window.__ssScrollHook = 1; window.addEventListener('scroll', () => { window.__ssScrollT = performance.now(); }, { passive: true }); }
 const ensure = () => { const c = document.querySelector('.wvc'); if (!c) return false; if (c !== cv) { cv = c; ctx = c.getContext('2d'); } const r = cv.getBoundingClientRect(), d = Math.min(S.slow ? 1 : 2, window.devicePixelRatio || 1); if (cv.width !== Math.round(r.width * d) || cv.height !== Math.round(r.height * d)) { size(); return 'resized'; } return true; };
 let DPR = 1;
-const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(S.slow ? 1 : 2, window.devicePixelRatio || 1); DPR = d; S.w = r.width; S.h = r.height; cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); ctx.setTransform(d, 0, 0, d, 0, 0); };
+const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(S.slow ? 1 : 2, window.devicePixelRatio || 1); DPR = d; S.w = r.width; S.h = r.height; const nw = Math.round(r.width * d), nh = Math.round(r.height * d); if (cv.width !== nw || cv.height !== nh) { cv.width = nw; cv.height = nh; } ctx.setTransform(d, 0, 0, d, 0, 0); };
 const BG = [8, 38, 29];
 const th = 0.3, cs = Math.cos(th), sn = Math.sin(th), span = 7.2, pitch = span / N, wdt = pitch * 0.46, dep = 0.13, z0 = 0.9, z1 = 16;
 let f = 1, cx = 0, cy = 0;
@@ -272,7 +273,7 @@ if (calm) { S.amp = 1; S.t = 1.2; S.px = 0.8; S.pz = 4; draw(); const iv = setIn
 S.amp = 0.12; S.px = 0.8; S.tpx = 0.8; S.pz = 4; S.tpz = 4;
 const io = new IntersectionObserver((en) => { S.vis = en[0].isIntersecting; if (S.vis && !S.raf) S.raf = requestAnimationFrame(loop); }, { threshold: 0 });
 io.observe(sec());
-const rs = () => { size(); if (!S.raf) draw(); };
+const rs = () => { size(); draw(); };
 const host = sec(); host.addEventListener('pointermove', move); host.addEventListener('pointerleave', leave); window.addEventListener('resize', rs);
 this.waveOff = window.__wvOff = () => { io.disconnect(); host.removeEventListener('pointermove', move); host.removeEventListener('pointerleave', leave); window.removeEventListener('resize', rs); if (S.raf) cancelAnimationFrame(S.raf); };
 }
@@ -287,12 +288,13 @@ if (!this.scene || !this.tags || !this.pin) return;
 const [fyr, rzd, rxd, csc] = this.cam(this.cur);
 const st = this.pin.style;
 st.setProperty('--cfy', fyr.toFixed(2) + 'px'); st.setProperty('--crz', rzd.toFixed(3) + 'deg'); st.setProperty('--crx', rxd.toFixed(3) + 'deg'); st.setProperty('--csc', csc.toFixed(4)); st.setProperty('--und', Math.max(0, Math.min(1, (rxd - 84) / 12)).toFixed(3));
-const cs = getComputedStyle(this.pin);
-const base = parseFloat(cs.getPropertyValue('--base')) || 0.9;
-const fyk = parseFloat(cs.getPropertyValue('--fyk')) || 1;
+// розміри читаємо раз (і після зміни вікна), а не в кожному кадрі: читання
+// одразу після запису змінних змушувало браузер перераховувати всю сцену позачергово
+if (!this.geo) { const cs = getComputedStyle(this.pin); this.geo = { base: parseFloat(cs.getPropertyValue('--base')) || 0.9, fyk: parseFloat(cs.getPropertyValue('--fyk')) || 1, ox: this.scene.offsetLeft, oy: this.scene.offsetTop }; }
+const { base, fyk } = this.geo;
 const fy = fyr * fyk + 170;
 const rz = rzd * Math.PI / 180, rx = rxd * Math.PI / 180, sc = base * csc;
-const cx = this.scene.offsetLeft + 240, cy = this.scene.offsetTop + 240, PERS = 2400;
+const cx = this.geo.ox + 240, cy = this.geo.oy + 240, PERS = 2400;
 const P = [[300, 120, 340], [240, 400, 352], [60, 360, 420], [330, 150, 334], [120, 420, 334], [300, 180, 328], [240, 360, 332], [300, 180, 331], [240, 12, 300], [360, 180, 334], [120, 300, 96]];
 Array.from(this.tags.children).forEach((el, i) => {
   const [x, y, z] = P[i]; const dx = x - 240, dy = y - 240;
@@ -307,7 +309,7 @@ measure() {
 const vh = window.innerHeight || 800;
 const cl = (x) => Math.max(0, Math.min(1, x));
 const live = !this.calm && this.scrollable();
-if (live !== this.state.live) this.setState({ live });
+if (live !== this.state.live) { this.geo = null; this.setState({ live }); }
 if (this.story && live) { const r = this.story.getBoundingClientRect(); this.target = cl(-r.top / Math.max(1, r.height - vh)); }
 if (this.fly && live) { const r = this.fly.getBoundingClientRect(); this.ftarget = cl(-r.top / Math.max(1, r.height - vh)); }
 if (this.brand) { const r = this.brand.getBoundingClientRect(); this.brand.style.setProperty('--bp', cl((vh - r.top) / (r.height + vh)).toFixed(3)); }
@@ -316,15 +318,21 @@ if (this.wave && !this.state.awTouched && live) { const r = this.wave.getBoundin
 frame() {
 this.raf = 0;
 const now = performance.now(), dt = Math.min(0.064, (now - (this.lt || now - 16)) / 1000); this.lt = now;
-const k = 1 - Math.exp(-dt * 7.5);
-const d = this.target - this.cur;
-this.cur = Math.abs(d) < 0.0003 ? this.target : this.cur + d * k;
-if (this.pin) this.pin.style.setProperty('--p', this.cur.toFixed(4));
-this.place();
-const d2 = (this.ftarget || 0) - (this.fcur || 0);
-this.fcur = Math.abs(d2) < 0.0003 ? (this.ftarget || 0) : (this.fcur || 0) + d2 * k;
-if (this.fly) this.fly.style.setProperty('--q', this.fcur.toFixed(4));
-if (this.cur !== this.target || this.fcur !== (this.ftarget || 0)) this.raf = requestAnimationFrame(() => this.frame()); else this.lt = 0;
+// Критично демпфована пружина: прогрес доганяє прокрутку з неперервною швидкістю,
+// тож окремі «клаци» колеса й ривки пальця зливаються в один плавний рух.
+const spring = (cur, vel, tgt) => {
+  const W = 10; let t = dt;
+  while (t > 0) { const h = Math.min(t, 1 / 120); vel += (W * W * (tgt - cur) - 2 * W * vel) * h; cur += vel * h; t -= h; }
+  if (Math.abs(tgt - cur) < 0.0002 && Math.abs(vel) < 0.0004) return [tgt, 0];
+  return [Math.max(0, Math.min(1, cur)), vel];
+};
+const pc = this.cur;
+[this.cur, this.vcur] = spring(this.cur, this.vcur || 0, this.target);
+if (this.pin && this.cur !== pc) { this.pin.style.setProperty('--p', this.cur.toFixed(4)); this.place(); }
+const fc = this.fcur || 0;
+[this.fcur, this.vf] = spring(fc, this.vf || 0, this.ftarget || 0);
+if (this.fly && this.fcur !== fc) this.fly.style.setProperty('--q', this.fcur.toFixed(4));
+if (this.cur !== this.target || this.vcur || this.fcur !== (this.ftarget || 0) || this.vf) this.raf = requestAnimationFrame(() => this.frame()); else this.lt = 0;
 }
 renderVals() {
 const s = this.state;

@@ -98,3 +98,7 @@ html.hd-stuck #app header { box-shadow: 0 1px 0 rgba(21,24,22,.08), 0 8px 24px -
 html.hd-stuck #app header.hdr-dark { box-shadow: 0 1px 0 rgba(242,241,236,.08), 0 8px 24px -12px rgba(0,0,0,.5); }
 @media (prefers-reduced-motion: reduce) { #app header { transition: none; } }
 @media (max-width: 760px), (pointer: coarse) { .ft-col { gap: 0; } .ft-k { margin-bottom: 8px; } }
+
+/* 11. Головна сцена: зміни всередині закріпленого кадру не зачіпають
+       розкладку решти сторінки. */
+.story .pin { contain: layout paint; }
