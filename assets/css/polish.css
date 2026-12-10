@@ -117,3 +117,16 @@ html.hd-stuck #app header.hdr-dark { box-shadow: 0 1px 0 rgba(242,241,236,.08), 
        (пласкі стружки шарами з тінями, генератор: tools/woodwool.py). */
 .tx-hera { background-image: url(../img/hera-woodwool.jpg) !important; background-size: 300px 300px !important; filter: brightness(1.12) saturate(.96) !important; }
 .mt-wool i { background-image: url(../img/hera-woodwool.jpg) !important; background-size: 420px 420px !important; }
+
+/* 14. Десктоп: одна постійна навігація за раз. Нижня панель дій видна лише тоді,
+       коли верхнє меню сховане, і не над головною 3D-сценою. На телефоні як було. */
+@media (min-width: 900px) and (hover: hover) {
+  .abar.live { transition: opacity .3s cubic-bezier(.2,.7,.2,1), visibility .3s, translate .4s cubic-bezier(.2,.7,.2,1); }
+  html:not(.hd-hide) .abar.live,
+  html.in-story .abar.live { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; translate: 0 16px; }
+}
+
+/* 15. Блок матеріалів: перший кадр не «маленька картка в порожньому екрані»,
+       розкриття стартує ширше й іде м'якше. */
+@keyframes pbclip { from { clip-path: inset(12% 20% 12% 20% round 8px); } to { clip-path: inset(0 0 0 0 round 0); } }
+@media (max-width: 760px) { @keyframes pbclip { from { clip-path: inset(10% 8% 10% 8% round 8px); } to { clip-path: inset(0 0 0 0 round 0); } } }

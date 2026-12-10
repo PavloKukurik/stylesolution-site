@@ -46,3 +46,19 @@
   document.addEventListener('focusin', function (e) { var h = header(); if (h && h.contains(e.target)) set(false); });
   set(false);
 })();
+
+/* Головна 3D-сцена у кадрі → html.in-story (на десктопі над нею не показуємо нижню панель,
+   щоб вона не закривала підписи розділів сцени). Блок шукаємо щоразу: шаблон перемальовує його. */
+(function () {
+  var de = document.documentElement;
+  function check() {
+    var st = document.querySelector('.story');
+    var on = false;
+    if (st) { var r = st.getBoundingClientRect(); on = r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4; }
+    if (on !== de.classList.contains('in-story')) de.classList.toggle('in-story', on);
+  }
+  addEventListener('scroll', check, { passive: true });
+  addEventListener('resize', check);
+  addEventListener('load', check);
+  setTimeout(check, 400); setTimeout(check, 1500);
+})();
