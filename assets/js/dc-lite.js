@@ -61,8 +61,11 @@
     if (a.nodeType === 3 || a.nodeType === 8) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
     var i, n;
     if (!rootOnly) {
-    for (i = a.attributes.length - 1; i >= 0; i--) { n = a.attributes[i].name; if (!b.hasAttribute(n)) a.removeAttribute(n); }
-    for (i = 0; i < b.attributes.length; i++) { n = b.attributes[i].name; if (a.getAttribute(n) !== b.attributes[i].value) a.setAttribute(n, b.attributes[i].value); }
+    // canvas: розмір полотна задає код, що на ньому малює. Зміна width/height очищає
+    // полотно, тому шаблон їх не чіпає, інакше анімація блимає при кожному оновленні.
+    var cvs = a.nodeName === 'CANVAS';
+    for (i = a.attributes.length - 1; i >= 0; i--) { n = a.attributes[i].name; if (cvs && (n === 'width' || n === 'height')) continue; if (!b.hasAttribute(n)) a.removeAttribute(n); }
+    for (i = 0; i < b.attributes.length; i++) { n = b.attributes[i].name; if (cvs && (n === 'width' || n === 'height')) continue; if (a.getAttribute(n) !== b.attributes[i].value) a.setAttribute(n, b.attributes[i].value); }
     }
     if (!rootOnly && (a.nodeName === 'INPUT' || a.nodeName === 'TEXTAREA' || a.nodeName === 'SELECT')) {
       if (a.nodeName !== 'INPUT' || a.type !== 'file') {
