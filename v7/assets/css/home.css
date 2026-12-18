@@ -75,6 +75,7 @@ html.hero-dark #app header.hdr-dark:has(.mg.open) { background: var(--deep) !imp
 .v7 .cap li .ar { transition: transform var(--d2) var(--ease); } .v7 .cap li a:hover .ar { transform: translateX(4px); }
 
 /* перший екран: заголовок і дві дії на порожній ділянці кадру */
+.v7 .story:not(.ready) .cap.hero { opacity: 1; visibility: visible; } /* заголовок видно разом із постером, ще до WebGL */
 .v7 .cap.hero { left: 0; right: 0; bottom: 0; width: auto; max-width: 1520px; margin: 0 auto; padding: 0 var(--edge) calc(var(--u) * 1.5); box-sizing: border-box; transform: none; }
 .v7 .hero h1 { max-width: 17ch; color: var(--on); }
 .v7 .hero .acts { margin-top: 40px; }
