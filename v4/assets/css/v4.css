@@ -143,3 +143,57 @@ html:not(.pre-on) .chap { display: flex; }
 .chero { background: var(--forest) !important; }
 .chero h1 { font-size: var(--fs-1); }
 #app header .hwrap > a:first-child { min-width: 44px; min-height: 44px; }
+
+/* ========== v4.1: перший екран за референсом. Денна кімната, текст ліворуч, знизу смуга «Каталог матеріалів» ========== */
+.pin { --hb: clamp(250px, 31vh, 300px); }
+@media (min-width: 761px) {
+  .cap.hero { inset: 0 !important; top: 0 !important; padding: 76px 0 0 !important; display: block !important; }
+  .cap.hero .hero-t, .cap.hero .hero-b { position: relative; margin-left: var(--pad); max-width: 640px; }
+  .cap.hero .hero-t { padding-top: calc((100vh - 76px - var(--hb)) * .5 - 200px); }
+  .hero h1 { font-size: clamp(48px, 5.3vw, 84px) !important; line-height: 1.04 !important; color: #EFE8DA; }
+  .cap.hero .hero-b { margin-top: 26px !important; gap: 40px !important; }
+  .pin .hero-b p { font-size: clamp(18px, 1.45vw, 22px) !important; line-height: 1.4 !important; color: #E2DBCD !important; max-width: none; }
+  .hero .b1 { height: 58px; padding: 0 34px !important; font-size: 16px; gap: 18px; }
+  .chap { bottom: calc(var(--hb) + 36px) !important; }
+  .pin::after { background: linear-gradient(90deg, rgba(16, 21, 16, .8), rgba(16, 21, 16, .5) 30%, rgba(16, 21, 16, 0) 55%) !important; }
+}
+/* смуга матеріалів: суцільний лісовий, три картки з фактурами */
+.hmat { position: absolute; left: 0; right: 0; bottom: 0; height: var(--hb); box-sizing: border-box; padding: 26px var(--pad) 30px; background: var(--forest); display: flex; flex-direction: column; gap: 22px; }
+.hmath { display: flex; align-items: center; gap: 24px; }
+.hmath h2 { display: flex; align-items: center; gap: 28px; flex: 1; margin: 0; font: 400 17px/1.2 var(--dis) !important; letter-spacing: .01em !important; color: var(--on-dark); }
+.hmath h2::after { content: ''; width: 100px; height: 1px; background: rgba(233, 226, 212, .4); }
+.hmata { display: flex; align-items: center; gap: 14px; min-height: 44px; font-size: 14px; color: var(--on-dark); }
+.hmata i, .hmatl i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(233, 226, 212, .55); transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast); }
+.hmata:hover i, .hmatl a:hover i { background: var(--champ); border-color: var(--champ); color: var(--forest); }
+.hmatl { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.hmatl a { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 22px 26px; overflow: hidden; border-radius: var(--r); color: #F4EFE6; isolation: isolate; }
+.hmatl img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--out); }
+.hmatl a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(12, 15, 12, .05), rgba(12, 15, 12, .66)); }
+.hmatl a:hover img { transform: scale(1.03); }
+.hmatl span { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.hmatl small { font-size: 15px; color: #E4DDCF; } .hmatl b { font: 400 clamp(18px, 1.5vw, 22px)/1.15 var(--dis); color: #F7F3EA; }
+.hmatl i { flex: none; }
+@media (max-width: 760px) {
+  .pin { --hb: 228px; }
+  .cap.hero { inset: 0 !important; padding: 104px 20px 0 !important; display: block !important; }
+  .hero h1 { font-size: 12.4vw !important; line-height: 1.04 !important; }
+  .cap.hero .hero-b { margin-top: 18px !important; gap: 24px !important; flex-direction: column; align-items: flex-start; }
+  .pin .hero-b p { font-size: 17px !important; line-height: 1.4 !important; border: 0 !important; padding: 0 !important; }
+  .hero .acts { flex: none !important; }
+  .chap { bottom: calc(var(--hb) + 16px) !important; }
+  .hmat { padding: 18px 0 22px; gap: 14px; }
+  .hmath { padding: 0 20px; } .hmath h2::after { display: none; }
+  .hmatl { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 0 20px; scrollbar-width: none; }
+  .hmatl a { flex: 0 0 74vw; scroll-snap-align: start; padding: 16px 18px; }
+  .pin::after { inset: 0 !important; background: linear-gradient(rgba(16, 21, 16, .72), rgba(16, 21, 16, .2) 55%, rgba(16, 21, 16, 0)) !important; opacity: calc(1 - var(--k, 0)); }
+}
+/* прохід 2 першого екрана */
+@media (min-width: 761px) {
+  .cap.hero .hero-t { padding-top: clamp(28px, calc((100vh - 76px - var(--hb)) * .5 - 230px), 120px); }
+  .hero h1 { font-size: clamp(44px, 4.9vw, 78px) !important; }
+  .cap.hero .hero-b { gap: 34px !important; }
+  .chap { bottom: calc(var(--hb) + 22px) !important; }
+  .pin::after { background: linear-gradient(90deg, rgba(16, 21, 16, .86), rgba(16, 21, 16, .62) 32%, rgba(16, 21, 16, .1) 58%, rgba(16, 21, 16, 0) 70%) !important; }
+}
+@media (min-width: 1200px) { .hph span { display: inline !important; } .hph { width: auto !important; padding: 0 12px 0 4px !important; border: 0 !important; } .hph svg { color: var(--champ); } }
+@media (max-width: 760px) { .pin::after { background: linear-gradient(rgba(16, 21, 16, .86), rgba(16, 21, 16, .66) 50%, rgba(16, 21, 16, .35) 75%, rgba(16, 21, 16, .2)) !important; } }

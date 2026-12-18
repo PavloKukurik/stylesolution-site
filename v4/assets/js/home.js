@@ -354,11 +354,11 @@ DC.register("Page",Component);DC.template("Page", `
 <div class="sheet" aria-hidden="true"></div><div class="sheetl" aria-hidden="true"></div><div class="ledg" aria-hidden="true"></div>
 <canvas class="stage" aria-hidden="true"></canvas>
 <div class="cap hero" data-from="-1" data-to=".062">
-<div class="hero-t"><p class="hero-k">Стелі, акустика і світло</p>
-<h1><span class="ln"><span>Простір,</span></span> <span class="ln"><span>у якому звучить</span></span> <span class="ln"><span>тиша</span></span></h1></div>
-<div class="hero-b"><p>Акустичні стелі, панелі HERADESIGN і звукоізоляція для офісів, магазинів і закладів. Рейкові стелі KRAFT, плити Armstrong та Ecophon.</p>
-<div class="acts">` + btn('catalog.html', 'Переглянути каталог', 'b1 b-l') + btn('#request', 'Надіслати план', 'b2 b-l') + `</div>
-<button type="button" class="sw" aria-pressed="true"><i></i><span>Світло</span></button></div>
+<div class="hero-t"><h1><span class="ln"><span>Простір,</span></span> <span class="ln"><span>у якому</span></span> <span class="ln"><span>звучить тиша</span></span></h1></div>
+<div class="hero-b"><p>Акустичні рішення<br> для гармонійного простору</p>
+<div class="acts">` + btn('catalog.html', 'Переглянути каталог', 'b1 b-l') + `</div></div>
+<div class="hmat"><div class="hmath"><h2>Каталог матеріалів</h2><a href="catalog.html" class="hmata">Усі матеріали<i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></i></a></div>
+<div class="hmatl"><a href="catalog.html?cat=505" data-cat="505"><img src="assets/tex/fine-s.webp" alt="" width="640" height="400" loading="eager" decoding="async"><span><small>Акустичні панелі</small><b>HERADESIGN</b></span><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></i></a><a href="catalog.html?cat=502" data-cat="502"><img src="assets/tex/oak-s.webp" alt="" width="640" height="400" loading="eager" decoding="async"><span><small>Рейкові стелі</small><b>Рейки KRAFT</b></span><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></i></a><a href="catalog.html?cat=506" data-cat="506"><img src="assets/img/p-trento-m.webp" alt="" width="640" height="400" loading="eager" decoding="async"><span><small>Плити для стелі</small><b>Armstrong та Ecophon</b></span><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></i></a></div></div>
 </div>
 <article class="cap" data-from=".2" data-to=".4"><h2>З чого складається рейкова стеля</h2><p>Підвіси тримають траверсу, траверса тримає рейки. Світлодіодний профіль стає в проміжок між рейками.</p></article>
 <article class="cap" data-from=".435" data-to=".535"><h2>Рейка сідає на замок</h2><p>Замки на траверсі йдуть через кожні 52 мм. Рейку заводять знизу, тому крок стелі завжди кратний 52 мм. На моделі він 104 мм.</p></article>
@@ -378,7 +378,7 @@ DC.register("Page",Component);DC.template("Page", `
 </section>
 
 <section class="idx wrap" id="catalog" data-keep aria-labelledby="idxh">
-<div class="hd"><h2 id="idxh" data-lines>Каталог матеріалів</h2><a href="catalog.html" class="lk">Усі {{total}}` + AR + `</a></div>
+<div class="hd"><h2 id="idxh" data-lines>Розділи каталогу</h2><a href="catalog.html" class="lk">Усі {{total}}` + AR + `</a></div>
 <ul class="idxl"><sc-for list="{{cats}}" as="c"><li data-r><a href="catalog.html?cat={{c.id}}" data-cat="{{c.id}}" data-img="{{c.img}}"><img src="{{c.img}}" alt="" width="96" height="72" loading="lazy"><span class="idxn">{{c.n}}</span><span class="idxs">{{c.subs}}</span><span class="idxp num">{{c.from}}</span><span class="idxc num">{{c.cnt}}</span>` + AR + `</a></li></sc-for></ul>
 <div class="idxv" aria-hidden="true"><img alt="" width="380" height="300"><img alt="" width="380" height="300"></div>
 </section>
