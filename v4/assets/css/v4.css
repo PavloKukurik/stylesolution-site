@@ -1,0 +1,145 @@
+/* Заголовковий Fixel Display без цифр: його нуль перекреслений, тож цифри беремо з Fixel Text */
+@font-face { font-family: 'Fixel D'; src: url(../fonts/fixel-display.woff2) format('woff2'); font-weight: 400 700; font-display: swap; unicode-range: U+0000-002F, U+003A-FFFF; }
+/* ===== v4 «Архітектурна розкіш». Тема поверх наявних стилів: токени, шапка, перший екран, каталог матеріалів.
+   Опис у DESIGN_SYSTEM.md. Підключається останньою на всіх сторінках ===== */
+:root {
+  /* Лісовий темний для шапки, героя й темних смуг; ще темніший для глибини */
+  --forest: #171d17;      /* oklch(22% .012 150) */
+  --forest-2: #1f2820;    /* oklch(26% .017 150) */
+  --olive: #5d6548;       /* oklch(47% .04 120)  оливковий акцент */
+  /* Світлі поверхні: слонова кістка й вапняк */
+  --ivory: #EFE9DD;       /* oklch(93.5% .015 85) */
+  --stone: #DDD5C6;       /* oklch(87.5% .019 85) */
+  /* Приглушене шампанське золото */
+  --champ: #C8AB7C;       /* oklch(75% .066 80) */
+  --champ-ink: #7E6236;   /* oklch(50% .07 72) золото як текст на світлому */
+  --on-dark: #E9E2D4;     /* текст на темному */
+  --on-dark-2: #B9B4A7;   /* другорядний текст на темному, 7,9:1 на --forest */
+  --line-d: rgba(233, 226, 212, .14);
+
+  /* старі назви токенів спрямовані на нові значення, щоб уся решта сайту перейшла разом */
+  --paper: var(--ivory); --sheet: #F8F5EE; --line: #D6CFC1; --line-soft: #E3DDD1;
+  --deep: var(--forest); --green: #22301f; --brass: var(--champ); --brass-lt: #DCC59E; --brass-ink: var(--champ-ink);
+  --on-green: var(--on-dark-2);
+
+  /* Типографіка: Fixel Display для заголовків (геометричний гротеск, повна українська абетка), Fixel Text для тексту */
+  --dis: 'Fixel D', 'Fixel Text', system-ui, sans-serif;
+  --fs-display: clamp(52px, 7.4vw, 116px); --fs-1: clamp(40px, 5vw, 76px); --fs-2: clamp(30px, 3.4vw, 50px);
+  --r: 2px; --r-pill: 999px;
+  --pad: clamp(20px, 3.9vw, 56px); /* поле сторінки: 56 на 1440, 20 на телефоні */
+}
+h1, h2 { font-weight: 400 !important; letter-spacing: -.018em !important; }
+h3 { font-weight: 400; letter-spacing: -.01em; }
+body { background: var(--ivory); }
+::selection { background: var(--champ); color: var(--forest); }
+
+/* ---------- Шапка: темна на всіх сторінках, назва розрядкою великими літерами, телефон, круглі кнопки ---------- */
+#app header.hdr-dark, .hdr-dark { background: var(--forest) !important; color: var(--on-dark) !important; border-bottom-color: var(--line-d) !important; }
+#app header .hwrap { min-height: 84px !important; padding-left: var(--pad) !important; padding-right: var(--pad) !important; }
+.hbrand { display: block; max-width: 7.4em; font: 400 15px/1.12 var(--dis) !important; letter-spacing: .16em !important; text-transform: uppercase; }
+.hdr-dark .hlogo path:nth-child(1) { fill: var(--on-dark); } .hdr-dark .hlogo path:nth-child(2) { stroke: var(--on-dark); } .hdr-dark .hlogo path:nth-child(3) { stroke: var(--champ); }
+#app header .hn { margin-left: auto; } #app header .hn a { font-size: 15px; color: var(--on-dark); opacity: .86; transition: opacity var(--t-fast), color var(--t-fast); }
+#app header .hn a:hover, #app header .hn a.on { opacity: 1; color: #fff; }
+.hph { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px 0 4px; margin-right: 4px; font-size: 15px; white-space: nowrap; color: var(--on-dark); font-variant-numeric: tabular-nums; }
+.hph svg { color: var(--champ); } .hph:hover span { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--champ); }
+.hdr-dark .hsearch, .hdr-dark .h-search-s { border-color: var(--line-d) !important; color: var(--on-dark-2) !important; }
+.hdr-dark .hq { background: var(--forest-2) !important; color: var(--on-dark) !important; border: 1px solid var(--line-d); }
+.hdr-dark .hq:hover { background: #2a3529 !important; } .hdr-dark .hq-n { background: var(--champ) !important; color: var(--forest) !important; }
+@media (max-width: 1360px) { .hph span { display: none; } .hph { width: 44px; padding: 0; justify-content: center; border: 1px solid var(--line-d); border-radius: 22px; margin: 0; } }
+@media (max-width: 1180px) { .hph { display: none; } }
+
+/* ---------- Перший екран ---------- */
+.prs { background: var(--forest); } .prs i { display: none !important; } .prs::after { display: none; }
+.prm { font-family: var(--dis) !important; font-size: 15px !important; letter-spacing: .22em; text-transform: uppercase; color: var(--on-dark) !important; }
+.prm span { max-width: 9em; white-space: normal; line-height: 1.3; }
+.prm b { background: var(--line-d) !important; } .prm b::after { background: var(--champ) !important; }
+.cap.hero { padding-left: var(--pad) !important; padding-right: var(--pad) !important; padding-bottom: 48px !important; max-width: none !important; }
+.hero h1 { font-family: var(--dis); font-size: clamp(46px, 6vw, 100px) !important; line-height: 1.02 !important; color: #F3EEE4; }
+.hero-k { font-size: 14px !important; letter-spacing: .14em !important; text-transform: uppercase; color: var(--champ) !important; }
+.pin .hero-b p { color: #D9D3C6 !important; font-size: 17px; max-width: 44ch; }
+/* кнопки: основна — контурна пігулка з золотою рамкою, друга — тиха текстова */
+.hero .b1 { --fill: var(--champ); background: transparent !important; color: #F3EEE4 !important; border: 1px solid var(--champ) !important; border-radius: var(--r-pill) !important; height: 56px; padding: 0 30px !important; }
+.hero .b1:hover { color: var(--forest) !important; }
+.hero .b2 { border-radius: var(--r-pill) !important; border-color: rgba(233, 226, 212, .3) !important; height: 56px; padding: 0 26px !important; }
+.sw { border-radius: var(--r-pill) !important; }
+/* лічильник розділів моделі: 01 / 04 з вертикальною рискою, праворуч дві круглі стрілки */
+.chap { position: absolute; z-index: 4; left: var(--pad); right: var(--pad); top: calc(50% + 4px); display: none; align-items: center; gap: 18px; color: var(--on-dark); pointer-events: none; transition: opacity .4s; }
+.chap.off { opacity: 0; } .chap.off button { visibility: hidden; }
+.chapn { padding-left: 24px; border-left: 1px solid rgba(233, 226, 212, .5); font: 400 15px/40px var(--dis); letter-spacing: .06em; color: var(--on-dark-2); }
+.chapn b { font-weight: 400; font-size: 20px; color: var(--on-dark); }
+.chapt { font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--on-dark-2); }
+.chap button { pointer-events: auto; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(200, 171, 124, .7); background: rgba(23, 29, 23, .25); color: var(--on-dark); cursor: pointer; transition: background-color var(--t-fast), color var(--t-fast), opacity var(--t-fast); }
+.chap button:first-of-type { margin-left: auto; } .chap button:hover:not(:disabled) { background: var(--champ); color: var(--forest); } .chap button:disabled { opacity: .35; cursor: default; }
+html:not(.pre-on) .chap { display: flex; }
+.no-gl .chap, .flat .chap { display: none !important; }
+@media (min-width: 761px) {
+  /* текст героя ліворуч у верхній половині, як у референсі; кнопки під ним; лічильник нижче */
+  .cap.hero { top: 84px; bottom: 0; display: flex !important; flex-direction: column; justify-content: center; }
+  .cap.hero .hero-t, .cap.hero .hero-b { max-width: 640px; }
+  .cap.hero .hero-b { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; margin-top: 26px !important; padding: 0 !important; border: 0 !important; }
+  .cap.hero { padding-bottom: 120px !important; }
+  .chap { top: auto; bottom: 40px; }
+  .hero .sw { order: 3; position: absolute; right: var(--pad); bottom: 44px; height: 48px; }
+  .pin::after { background: linear-gradient(90deg, rgba(14, 18, 14, .78), rgba(14, 18, 14, .35) 42%, rgba(14, 18, 14, 0) 64%) !important; inset: 0 !important; opacity: calc(1 - var(--k, 0)); }
+}
+@media (max-width: 760px) {
+  .chap { bottom: 24px; top: auto; gap: 12px; } .chap button { width: 44px; height: 44px; } .chapt { display: none; }
+  .cap.hero { padding-bottom: 92px !important; }
+}
+
+/* ---------- Каталог матеріалів на головній: великі фото-картки на темному ---------- */
+.idx { max-width: none !important; margin: 0 !important; padding: 104px var(--pad) 112px !important; background: var(--forest); color: var(--on-dark); }
+.idx .hd { display: flex; align-items: center; gap: 24px; }
+.idx .hd h2 { font-size: clamp(22px, 1.8vw, 28px) !important; letter-spacing: 0 !important; display: flex; align-items: center; gap: 28px; flex: 1; }
+.idx .hd h2::after { content: ''; width: min(160px, 14vw); height: 1px; background: rgba(233, 226, 212, .45); }
+.idx .hd .lk { color: var(--on-dark); font-size: 15px; }
+.idx .idxl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 40px !important; border: 0 !important; }
+.idx .idxl li { border: 0 !important; }
+.idx .idxl a { position: relative; display: flex !important; flex-direction: column; justify-content: flex-end; gap: 4px; aspect-ratio: 4 / 3; min-height: 0 !important; padding: 24px 76px 24px 24px !important; overflow: hidden; border-radius: var(--r); color: #F3EEE4; isolation: isolate; border: 0 !important; }
+.idx .idxl img { display: block !important; position: absolute; inset: 0; z-index: -2; width: 100% !important; height: 100% !important; object-fit: cover; border-radius: 0 !important; transition: transform .9s var(--out); }
+.idx .idxl a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 35%, rgba(12, 16, 12, .82)); }
+.idx .idxl a:hover img { transform: scale(1.03); }
+.idx .idxn { order: 2; font: 400 clamp(19px, 1.45vw, 23px)/1.15 var(--dis) !important; letter-spacing: -.005em; color: #F6F2EA; }
+.idx .idxs { order: 1; display: block !important; font-size: 13px !important; color: #D8D1C2 !important; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 100%; }
+.idx .idxp { display: none !important; }
+.idx .idxc { position: absolute; top: 18px; left: 22px; font-size: 13px !important; color: #E9E2D4 !important; letter-spacing: .04em; }
+.idx .idxl a > svg, .idx .idxl a .ar { position: absolute; right: 22px; bottom: 22px; width: 44px !important; height: 44px !important; padding: 12px; box-sizing: border-box; border: 1px solid rgba(233, 226, 212, .6); border-radius: 50%; transition: background-color var(--t-fast), color var(--t-fast); }
+.idx .idxl a:hover > svg, .idx .idxl a:hover .ar { background: var(--champ); border-color: var(--champ); color: var(--forest); }
+.idxv { display: none !important; }
+@media (max-width: 1100px) { .idx .idxl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .idx { padding-top: 72px !important; padding-bottom: 72px !important; } .idx .idxl { grid-template-columns: minmax(0, 1fr); gap: 16px; } .idx .idxl a { aspect-ratio: 16 / 10; } .idx .hd h2::after { display: none; } }
+
+/* ---------- Спільні кнопки й поверхні ---------- */
+.b1, .b2 { border-radius: var(--r-pill) !important; }
+.b1 { --fill: var(--forest); }
+
+/* ---------- Прохід 2: поправки після перегляду в браузері ---------- */
+@media (min-width: 761px) {
+  .cap.hero { align-items: flex-start !important; }
+  .cap.hero .hero-t { max-width: 820px; }
+  .hero h1 { font-size: clamp(46px, 5.6vw, 92px) !important; }
+  .hero-b p { border-top: 0 !important; padding-top: 0 !important; font-size: 17px !important; color: #D9D3C6 !important; }
+  .hero .acts .b { flex: 0 0 auto !important; }
+  .hero .sw { position: static !important; order: 3; align-self: flex-start; }
+}
+/* шапка на 1440: пошук іконкою, телефон текстом лише на ширших екранах */
+#app header .hsearch { display: none !important; } #app header .h-search-s { display: flex !important; border-color: var(--line-d) !important; }
+#app header .hn .hlinks a, #app header .hn a { margin: 0 2px; }
+@media (max-width: 1560px) { .hph span { display: none; } .hph { width: 44px; padding: 0; justify-content: center; border: 1px solid var(--line-d); border-radius: 22px; margin: 0; } }
+@media (max-width: 1360px) { #app header .hn .hlinks a:nth-child(n+4) { display: none; } }
+/* лічильник лише на першому екрані: далі в кадрі схеми й підписи */
+.chap.off { opacity: 0; visibility: hidden; }
+.idx .idxl a { align-items: flex-start; text-align: left; }
+@media (max-width: 760px) {
+  .hero-k { font-size: 12px !important; letter-spacing: .1em !important; }
+  .hero .sw { top: -64px !important; }
+  .hero .acts .b { padding: 0 14px !important; height: 52px; font-size: 15px; }
+  .hero h1 { font-size: 11vw !important; }
+}
+#app header .hwrap { min-height: 76px !important; } /* історія заходить під шапку на 76 px */
+.idx .idxn, .idx .idxs { align-self: stretch; text-align: left !important; justify-self: start; }
+@media (max-width: 760px) { .hero-k { display: none !important; } }
+/* шапка каталогу в тому ж лісовому темному, що й головна */
+.chero { background: var(--forest) !important; }
+.chero h1 { font-size: var(--fs-1); }
+#app header .hwrap > a:first-child { min-width: 44px; min-height: 44px; }
