@@ -233,7 +233,7 @@ body { font-feature-settings: 'kern'; text-rendering: optimizeLegibility; -webki
 #app .pg { --accent-line: #B08C52; }
 #app .b1 { --fill: var(--green); background: var(--ink); color: var(--sheet); }
 #app .b2 { --fill: var(--ink); }
-#app .hero .b1, #app .wav .b1 { --fill: #FFFFFF; background: var(--sheet); color: var(--ink); }
+#app .hero .b1, #app .wav .b1, #app .lab .b1 { --fill: #FFFFFF; background: var(--sheet); color: var(--ink); }
 #app .hero .b2, #app .wav .b2 { border-color: rgba(247, 246, 241, .36); }
 #app .b { height: 52px; padding: 0 24px; border-radius: 2px; letter-spacing: 0; }
 /* шапка: прозора над першим екраном, далі папір з тонкою лінією знизу */
@@ -247,15 +247,7 @@ html.hero-dark #app header.hdr-dark .hq-n { background: rgba(19, 25, 22, .08) !i
 #app header .hq, #app header .hq-n, #app header .h-search-s, #app header .hburger { border-radius: 2px !important; }
 #app header .mg { background: var(--paper) !important; color: var(--ink); }
 /* зразок: студійний предмет на папері */
-#app .lab { background: var(--paper); color: var(--ink); }
-#app .lab .labh p, #app .lab .demo, #app .lab legend, #app .lab .labi li { color: var(--mute); }
-#app .lab .labt { border-bottom: 1px solid rgba(19, 25, 22, .12); } #app .lab .labt button { color: var(--mute); } #app .lab .labt button[aria-selected="true"] { color: var(--ink); }
 #app .lab .labt > i { height: 1px; background: var(--accent-line); }
-#app .lab .segs button { border-color: rgba(19, 25, 22, .16); color: var(--ink); background: transparent; border-radius: 2px; }
-#app .lab .segs button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
-#app .lab .labz button { border: 1px solid rgba(19, 25, 22, .16); color: var(--ink); background: transparent; border-radius: 2px; }
-#app .lab .labn b { color: var(--mute); }
-#app .lab .b2 { --fill: var(--ink); color: var(--ink); border-color: rgba(19, 25, 22, .3); } #app .lab .b2:hover { color: var(--sheet); }
 /* поглинання: текст на папері, симуляція й графік як одна темна картинка */
 #app .aco { --aco-ink: var(--ink); --aco-mute: var(--mute); --aco-line: rgba(19, 25, 22, .12); background: var(--paper); color: var(--ink); }
 #app .aco .acon output, #app .aco .acor div:first-child dd { color: var(--ink); }
@@ -267,8 +259,6 @@ html.hero-dark #app header.hdr-dark .hq-n { background: rgba(19, 25, 22, .08) !i
 #app .wav { background: var(--night); }
 /* роздільники в списках — тонка лінія */
 #app .idxl, #app .figs { border-top-color: rgba(19, 25, 22, .5); }
-#app .lab .labs::before { display: none; }
-#app .lab .sws button { color: var(--mute); }
 #app .aco .acor dd { color: var(--ink); }
 /* симуляція й графік — одна темна картинка-«момент» на папері */
 #app .aco .acg { --aco-mute: #A9BFB2; margin-top: 2px; padding: 20px 24px 16px; background: #0E2119; border-radius: 0 0 2px 2px; }
@@ -305,3 +295,6 @@ html.ldr-on #app .hero-b > .acts, html.ldr-on #app .hero-b > p { opacity: 0; }
   #app .b2:hover::after { transform: scaleX(1); }
 }
 @keyframes ar-loop { 0% { transform: translateX(0); } 45% { transform: translateX(14px); opacity: 0; } 46% { transform: translateX(-14px); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
+/* зразок: знову темна студія, щоб матеріал світився. Нічний нейтральний тон, без зеленого */
+#app .lab .labs::before { background: radial-gradient(50% 55% at 50% 50%, #222220, transparent); }
+#app .lab .labt > i { background: #C9A24D; }
