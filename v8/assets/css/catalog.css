@@ -228,3 +228,82 @@ textarea.inp{height:auto;min-height:110px;padding:14px 16px;resize:vertical;line
 /* v44 a11y */@media (max-width:760px),(pointer:coarse){footer a,.cmpb,.cghb,.fq,.chk,.fchip,.wva,.dlink,.dmore,.sgn,.rcall a,nav[aria-label="Ви тут"] a,.cname a,.cc h3 a,[class*=fly] h3 a,.hgc b,.ul{min-height:44px!important;display:inline-flex;align-items:center}.h-search-s{flex:none;width:44px!important;height:44px!important}}
 /* Сенсорні екрани: зони дотику не менші за 44 px (WCAG 2.2, 2.5.8 з запасом) */
 @media (pointer:coarse){.cmpb{min-height:44px}.cghb{min-height:44px}.ctile{min-height:44px}}
+
+/* ===== Колекція, грудень 2026: каталог як каталог архітектурних матеріалів =====
+   Папір замість зеленої смуги, великий заголовок, вісім розділів фотоіндексом, тихі картки на вапняковій підкладці.
+   Попередні шари вище лишаються для порівняння, списку, фільтрів на телефоні; візуальну мову задає цей блок і system.css. */
+.cpage { overflow-x: clip; background: var(--ivory); color: var(--ink); font-family: var(--txt); }
+.chero { padding: var(--s7) 0 var(--s7); background: var(--ivory); color: var(--ink); }
+.crumb { font-size: var(--f-meta); color: var(--ink-3); } .crumb a { color: inherit; } .crumb a:hover { color: var(--ink); } .crumb span[aria-hidden] { margin: 0 10px; } .crumb [aria-current] { color: var(--ink); }
+.chg { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s5) var(--s7); align-items: end; margin-top: var(--s7); }
+.chk-n { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: var(--s4); margin: 0; padding-top: var(--s3); border-top: 1px solid var(--line-2); font: 500 var(--f-meta)/1.4 var(--txt); }
+.chk-n span:last-child { font-weight: 400; color: var(--ink-3); }
+.chh { margin-top: var(--s5); }
+.chero .hl1 { font-family: var(--dis) !important; font-size: clamp(56px, 7.4vw, 120px) !important; font-weight: 300 !important; line-height: .95 !important; letter-spacing: -.028em !important; color: var(--ink); }
+.chc { display: flex; align-items: center; gap: var(--s3); margin: var(--s4) 0 0; font-size: var(--f-meta); color: var(--ink-3); }
+.chc::before { content: ''; width: 40px; height: 1px; background: var(--gold-ink); }
+.cld { max-width: 46ch; margin: 0; font-size: var(--f-body); line-height: 1.6; color: var(--ink-2); }
+/* розділи фотоіндексом: вісім кадрів одним рядом, назва й ціна «від» під кадром */
+.ctiles { display: grid !important; flex: 1 1 100%; width: 100%; grid-template-columns: repeat(8, minmax(0, 1fr)) !important; gap: var(--s4) !important; margin: var(--s7) 0 0 !important; }
+.ctile { position: relative; display: grid; align-content: start; gap: var(--s3); aspect-ratio: auto !important; padding: 0 !important; border: 0; border-radius: 0; background: none !important; overflow: visible; color: var(--ink) !important; text-align: left; cursor: pointer; transition: none; }
+.ctile img { position: relative !important; inset: auto; display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r); background: var(--stone); transition: transform .9s var(--ease), filter .4s, opacity .3s; }
+.ctile::after { display: none !important; }
+.ctx { position: static !important; display: grid; gap: 2px; padding-top: var(--s2); border-top: 1px solid var(--line); }
+.ctn { font: 500 15px/1.25 var(--txt) !important; letter-spacing: 0 !important; color: var(--ink); }
+.ctc { display: block !important; font-size: 13px; color: var(--ink-3) !important; }
+.ctile:hover { transform: none; } .ctile:hover img { transform: scale(1.02); }
+.ctile[aria-pressed="true"] { box-shadow: none; } .ctile[aria-pressed="true"] .ctx { border-top: 1px solid var(--gold-ink); }
+.ctiles:has([aria-pressed="true"]) .ctile[aria-pressed="false"] img { filter: saturate(.4); opacity: .6; }
+.ctile:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 4px; }
+/* пошук, сортування, вигляд — один тихий ряд на лінії */
+.ctools { padding-top: var(--s7) !important; }
+.sbox { height: 52px; border: 0 !important; border-bottom: 1px solid var(--ink) !important; border-radius: 0 !important; background: transparent !important; padding: 0 !important; box-shadow: none !important; }
+.sbox:focus-within { border-bottom-color: var(--gold-ink) !important; }
+.sbox input { font-size: 17px; }
+.sortl { border-radius: var(--r) !important; background: transparent !important; border-color: var(--line-2) !important; }
+.vseg { background: var(--stone) !important; border-radius: var(--r); }
+.vseg button[aria-pressed="true"] { background: var(--ink) !important; color: var(--on-dark) !important; }
+/* бічна панель */
+.cl { margin-top: var(--s8) !important; grid-template-columns: 240px minmax(0, 1fr) !important; gap: var(--s8) !important; }
+.snav { border-top: 1px solid var(--ink); }
+.sbtn { min-height: 44px; padding: 10px 0 !important; border-bottom: 1px solid var(--line) !important; font-size: 15px !important; }
+.sbtn:hover { padding-left: 0 !important; color: var(--gold-ink); }
+.sbtn[aria-current="true"] { font-weight: 500 !important; box-shadow: inset 0 -1px 0 var(--gold-ink); }
+.sbtn span:last-child { color: var(--ink-3) !important; font-size: 13px !important; }
+.sfs { margin: var(--s7) 0 0; padding: 0; border: 0; }
+.sfs legend { margin-bottom: var(--s2); padding: 0; font: 500 var(--f-meta)/1.4 var(--txt); color: var(--ink); }
+.side .ck { min-height: 40px; font-size: 15px; } .side .ck small { margin-left: auto; color: var(--ink-3); font-size: 13px; }
+.shelp { margin-top: var(--s7); padding-top: var(--s4); border-top: 1px solid var(--line-2); }
+.shelp-h { margin: 0; font: 400 22px/1.15 var(--dis); }
+.shelp p:not(.shelp-h) { margin: var(--s2) 0 var(--s2); font-size: var(--f-meta); line-height: 1.5; color: var(--ink-2); }
+/* групи товарів: заголовок розділу як у монографії */
+.cgh { padding-top: var(--s4) !important; border-top: 1px solid var(--ink); }
+.cghn { font: 300 clamp(32px, 3vw, 48px)/1.02 var(--dis) !important; letter-spacing: -.02em !important; }
+.cghc { font-size: var(--f-meta) !important; color: var(--ink-3) !important; }
+.cghd { font-size: 15px !important; color: var(--ink-2) !important; }
+.cgrid { gap: var(--s8) var(--s5) !important; }
+.cgrid .khead:not(:first-child) { margin-top: var(--s8) !important; }
+/* картка товару: фото на вапняковій підкладці, лінія, назва, ціна праворуч */
+.pimg { border-radius: var(--r) !important; }
+.pimg.cut { background: var(--stone) !important; }
+.ctext { padding-top: var(--s3); border-top: 1px solid var(--line); margin-top: var(--s4) !important; }
+.ctext .cmt { font-size: 13px !important; color: var(--ink-3) !important; }
+.cname, .cc .cname { font: 500 17px/1.3 var(--txt) !important; letter-spacing: -.005em !important; }
+.cname a { background: linear-gradient(var(--gold-ink), var(--gold-ink)) 0 100% / 0 1px no-repeat; transition: background-size .6s var(--ease); }
+.cc:hover .cname a { background-size: 100% 1px; }
+.ckey { font-size: 14px !important; line-height: 1.45; }
+.cpr b { font: 400 20px/1.2 var(--dis) !important; letter-spacing: -.01em !important; color: var(--ink); }
+.cpr small { color: var(--ink-3); }
+.cpr em { color: var(--ink-3) !important; font-size: 15px !important; }
+.cc .qadd { border-radius: var(--r) !important; border-color: var(--line-2) !important; }
+.cc .qadd.on { background: var(--forest) !important; border-color: var(--forest) !important; }
+.cmpb { font-size: 13px !important; color: var(--ink-3) !important; }
+.cnote { margin: var(--s8) 0 0; padding-top: var(--s4); border-top: 1px solid var(--line); font-size: var(--f-meta); color: var(--ink-3); }
+.plg .cghn { border-bottom-color: var(--ink) !important; }
+@media (max-width: 1180px) { .ctiles { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
+@media (max-width: 900px) { .chg { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .chero { padding: var(--s5) 0 var(--s5); }
+  .chero .hl1 { font-size: clamp(48px, 14vw, 72px) !important; }
+  .cl { margin-top: var(--s6) !important; }
+}

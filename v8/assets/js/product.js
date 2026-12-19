@@ -159,23 +159,7 @@ DC.template("Page",`
 </section></sc-if>
 
 <div class="pdock" role="region" aria-label="Швидкі дії з товаром"><sc-if value="{{hasImg1}}" hint-placeholder-val="{{true}}"><img src="{{dockImg}}" alt="" width="48" height="48"></sc-if><div style="min-width: 0"><div style="font-size: 16px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{pn}}</div><div class="num" style="font-size: 13px; color: #C9D6CD">{{prNum}} {{prUnit}}</div></div><button type="button" class="dock-b" onClick="{{toggleQ}}" aria-pressed="{{qOn}}">{{qLabel}}</button></div>
-</main><footer class="ft">
-<div class="wrap ft-in">
-<div class="ft-top">
-<div class="ft-cta">
-<p class="ft-h">Питання щодо матеріалів? Зателефонуйте або надішліть план приміщення.</p>
-<div class="ft-act"><a href="index.html#request" class="ft-b ft-b1">Надіслати план</a><a href="tel:+380962756011" class="ft-b ft-b2 num">+38 096 275 60 11</a></div>
-</div>
-<nav aria-label="Футер" class="ft-nav">
-<div class="ft-col ft-cats"><span class="ft-k">Каталог</span><a href="catalog.html?cat=506" data-cat="506">Плити для стелі</a><a href="catalog.html?cat=507" data-cat="507">Підвісні системи</a><a href="catalog.html?cat=501" data-cat="501">Грильято</a><a href="catalog.html?cat=502" data-cat="502">Рейкові стелі</a><a href="catalog.html?cat=503" data-cat="503">Сітчасті стелі</a><a href="catalog.html?cat=505" data-cat="505">Акустичні панелі</a><a href="catalog.html?cat=508" data-cat="508">Звукоізоляція</a><a href="catalog.html?cat=504" data-cat="504">Освітлення</a></div>
-<div class="ft-col"><span class="ft-k">Покупцям</span><a href="catalog.html">Увесь каталог</a><a href="catalog.html?view=list" data-view="list">Прайс-лист</a><a href="cart.html">Ваш запит</a><a href="index.html#request">Прорахунок обʼєкта</a></div>
-<div class="ft-col"><span class="ft-k">Звʼязок</span><a href="tel:+380962756011" class="num">+38 096 275 60 11</a><span>Львів</span></div>
-</nav>
-</div>
-<div aria-hidden="true" class="fw ft-w"><span style="--i: 0">С</span><span style="--i: 1">т</span><span style="--i: 2">и</span><span style="--i: 3">л</span><span style="--i: 4">ь</span><span style="--i: 5">о</span><span style="--i: 6">в</span><span style="--i: 7">і</span><span style="--i: 8"> </span><span style="--i: 9">р</span><span style="--i: 10">і</span><span style="--i: 11">ш</span><span style="--i: 12">е</span><span style="--i: 13">н</span><span style="--i: 14">н</span><span style="--i: 15">я</span></div>
-<div class="ft-bot"><span>© Стильові рішення, Львів</span><span>Ціни вказано в гривнях, без доставки й монтажу.</span><a href="admin.html">Вхід для менеджерів</a></div>
-</div>
-</footer>
+</main><dc-import name="Footer"></dc-import>
 
 </div>
 `);

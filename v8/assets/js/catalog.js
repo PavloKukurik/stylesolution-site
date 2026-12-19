@@ -113,39 +113,39 @@ showMore: () => this.setState({ shown: this.state.shown + 24 }),
 }
 
 DC.register("Page",Component);DC.template("Page",`
-<div style="font-family: 'Fixel Text', system-ui, sans-serif; color: #131916; background: #E9E6E0; overflow-x: clip; --acc: {{accent}}">
+<div class="cpage" style="--acc: {{accent}}">
 <div class="sprog" aria-hidden="true"></div>
 <dc-import name="Header" cur="catalog" tone="dark" hint-size="100%,77px"></dc-import><main id="main" tabindex="-1">
 
 <section class="chero"><div class="wrap">
 <nav aria-label="Ви тут" class="crumb"><a href="index.html" class="ul">Головна</a><span aria-hidden="true">/</span><span aria-current="page">Каталог</span></nav>
-<div class="chg"><div class="chh"><h1 class="hl1" aria-label="{{title}}" style="margin: 0; overflow: hidden; padding-bottom: .04em"><sc-for list="{{titleWords}}" as="w" hint-placeholder-count="2"><span class="hw" aria-hidden="true"><sc-for list="{{w.cs}}" as="ch" hint-placeholder-count="6"><span style="--i: {{ch.i}}">{{ch.c}}</span></sc-for></span>{{w.sp}}</sc-for></h1>
+<div class="chg"><p class="chk-n num"><span>Каталог</span><span>Стильові рішення, Львів</span></p><div class="chh"><h1 class="hl1" aria-label="{{title}}" style="margin: 0; overflow: hidden; padding-bottom: .04em"><sc-for list="{{titleWords}}" as="w" hint-placeholder-count="2"><span class="hw" aria-hidden="true"><sc-for list="{{w.cs}}" as="ch" hint-placeholder-count="6"><span style="--i: {{ch.i}}">{{ch.c}}</span></sc-for></span>{{w.sp}}</sc-for></h1>
 <p class="num chc">{{countText}}</p></div>
-<p class="cld">Стелі, підвісні системи, звукоізоляція й освітлення від Armstrong, Ecophon, KRAFT, HERADESIGN, ISOPHON, Rigips і Knauf. Ціну позиції без прайсу менеджер порахує під ваш об'єкт.</p></div>
+<p class="cld">Стелі, підвісні системи, звукоізоляція й освітлення від Armstrong, Ecophon, KRAFT, HERADESIGN, ISOPHON, Rigips і Knauf. Ціни з прайсу; позицію без ціни менеджер порахує під ваш обʼєкт.</p></div>
 </div></section>
 <section class="wrap ctools">
 <div class="tools"><label class="sbox" style="flex: 1 1 320px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: #555D58; flex: none"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span class="sr">Пошук по каталогу</span><input type="search" placeholder="Назва або виробник" value="{{q}}" onChange="{{setQ}}"></label><label class="sortl"><span class="sr">Сортування</span><select onChange="{{setSort}}"><option value="def" selected="{{sortDef}}">За розділами</option><option value="az" selected="{{sortAz}}">За назвою, А–Я</option><option value="up" selected="{{sortUp}}">Спочатку дешевші</option><option value="down" selected="{{sortDown}}">Спочатку дорожчі</option><option value="aw" selected="{{sortAw}}">Найкраще поглинають звук</option></select><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></label><div class="seg vseg" role="group" aria-label="Вигляд каталогу"><button type="button" aria-pressed="{{vGridA}}" onClick="{{setGrid}}">Картки</button><button type="button" aria-pressed="{{vListA}}" onClick="{{setList}}">Прайс</button></div></div>
 <div class="ctiles" role="group" aria-label="Розділи каталогу"><sc-for list="{{tiles}}" as="t" hint-placeholder-count="5"><button type="button" class="ctile" aria-pressed="{{t.on}}" onClick="{{t.pick}}"><img src="{{t.img}}" alt="" width="320" height="240"><span class="ctx"><span class="ctn">{{t.n}}</span><span class="ctc num">{{t.from}}</span></span></button></sc-for></div>
 <div class="mchips" role="group" aria-label="Вимоги" style="margin-top: 20px"><sc-for list="{{reqs}}" as="r" hint-placeholder-count="3"><button type="button" class="fchip" aria-pressed="{{r.onA}}" onClick="{{r.toggle}}">{{r.short}}</button></sc-for></div>
 </section>
-<section class="wrap cl" style="margin-top: 40px">
+<section class="wrap cl">
 <aside class="side" aria-label="Фільтри">
-<nav aria-label="Розділи каталогу" style="border-top: 1px solid #131916">
+<nav aria-label="Розділи каталогу" class="snav">
 <sc-for list="{{cats}}" as="c" hint-placeholder-count="8">
 <button type="button" class="sbtn" aria-current="{{c.on}}" onClick="{{c.pick}}"><span>{{c.n}}</span><span class="num">{{c.cnt}}</span></button>
 <sc-if value="{{c.open}}" hint-placeholder-val="{{false}}"><div class="ssub"><sc-for list="{{c.subs}}" as="s" hint-placeholder-count="4"><button type="button" class="sbtn" aria-current="{{s.on}}" onClick="{{s.pick}}"><span>{{s.n}}</span><span class="num">{{s.cnt}}</span></button></sc-for></div></sc-if>
 </sc-for>
 </nav>
-<fieldset style="border: 0; margin: 32px 0 0; padding: 0"><legend style="font-size: 17px; font-weight: 500; padding: 0; margin-bottom: 8px">Виробник</legend>
+<fieldset class="sfs"><legend>Виробник</legend>
 <sc-for list="{{brands}}" as="b" hint-placeholder-count="8"><label class="ck"><input type="checkbox" checked="{{b.on}}" onChange="{{b.toggle}}">{{b.n}}<small class="num">{{b.cnt}}</small></label></sc-for>
 </fieldset>
-<fieldset style="border: 0; margin: 32px 0 0; padding: 0"><legend style="font-size: 17px; font-weight: 500; padding: 0; margin-bottom: 8px">Вимоги</legend>
+<fieldset class="sfs"><legend>Вимоги</legend>
 <sc-for list="{{reqs}}" as="r" hint-placeholder-count="3"><label class="ck"><input type="checkbox" checked="{{r.on}}" onChange="{{r.toggle}}">{{r.n}}<small class="num">{{r.cnt}}</small></label></sc-for>
 </fieldset>
-<div style="margin-top: 28px; padding: 22px; border-radius: 2px; background: #F7F6F1">
-<p style="margin: 0; font-size: 17px; font-weight: 500; letter-spacing: -0.02em">Не знаєте, що обрати?</p>
-<p style="margin: 6px 0 0; font-size: 14px; color: #555D58; line-height: 1.5">Надішліть план приміщення, і менеджер підбере систему.</p>
-<a href="index.html#request" class="ul" style="display: inline-block; margin-top: 14px; font-size: 16px">Надіслати план</a>
+<div class="shelp">
+<p class="shelp-h">Не знаєте, що обрати?</p>
+<p>Надішліть план приміщення, і менеджер підбере систему.</p>
+<a href="index.html#request" class="tl">Надіслати план</a>
 </div>
 </aside>
 <div style="min-width: 0">
@@ -167,29 +167,13 @@ DC.register("Page",Component);DC.template("Page",`
 <sc-if value="{{isList}}"><div class="plist"><sc-for list="{{groups}}" as="g"><section class="plg"><sc-if value="{{g.hasH}}"><h2 class="cghn">{{g.hn}}<small class="num">{{g.hc}}</small></h2></sc-if>
 <ul><sc-for list="{{g.rows}}" as="p"><li class="plr"><a href="product-{{p.id}}.html" data-pid="{{p.id}}" class="pli {{p.cut}}" tabindex="-1" aria-hidden="true"><img src="{{p.thumb}}" alt="" width="72" height="54" loading="lazy"></a><div class="pln"><a href="product-{{p.id}}.html" data-pid="{{p.id}}">{{p.n}}</a><small>{{p.key}}</small></div><span class="plp num"><sc-if value="{{p.hasPr}}"><b>{{p.prT}}</b> <small>{{p.prU}}</small></sc-if><sc-if value="{{p.noPr}}"><em>{{p.prT}}</em></sc-if></span><button type="button" class="qadd {{p.qcls}}" aria-pressed="{{p.qon}}" aria-label="{{p.qlabel}}: {{p.n}}" onClick="{{p.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="qplus" d="M12 5v14M5 12h14"></path><path class="qcheck" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></li></sc-for></ul></section></sc-for></div></sc-if>
 <sc-if value="{{more}}" hint-placeholder-val="{{true}}"><div style="margin-top: 56px; display: flex; flex-direction: column; align-items: center; gap: 12px"><button type="button" class="bs" onClick="{{showMore}}">Показати ще {{moreN}}</button><span class="num" style="font-size: 14px; color: #555D58">Показано {{shownN}} з {{totalN}}</span></div></sc-if>
-<p style="margin: 56px 0 0; font-size: 14px; color: #555D58">Ціни прайсові, у гривнях. Доставка й монтаж рахуються окремо, а на великий обсяг менеджер порахує окрему ціну.</p>
+<p class="cnote">Ціни прайсові, у гривнях. Доставка й монтаж рахуються окремо, а на великий обсяг менеджер порахує окрему ціну.</p>
 </div>
 </section>
 
 <sc-if value="{{cmpBar}}" hint-placeholder-val="{{false}}"><div class="cmpbar" role="region" aria-label="Порівняння товарів"><span class="cmpth" aria-hidden="true"><sc-for list="{{cmpItems}}" as="c" hint-placeholder-count="2"><img src="{{c.img}}" alt="" width="48" height="36"></sc-for></span><span class="cmpn num" aria-live="polite">{{cmpText}}</span><button type="button" class="cmpgo" disabled="{{cmpNo}}" onClick="{{cmpOpenF}}">Порівняти</button><button type="button" class="cmpclr" onClick="{{cmpClear}}">Очистити</button></div></sc-if>
 <sc-if value="{{cmpOpen}}" hint-placeholder-val="{{false}}"><div class="cmpov" onClick="{{cmpBg}}"><div class="cmpdlg" role="dialog" aria-modal="true" aria-labelledby="cmph"><div class="cmphead"><h2 id="cmph">Порівняння</h2><label class="ck cmpdf"><input type="checkbox" checked="{{cmpDiff}}" onChange="{{cmpDiffT}}">Лише відмінності</label><button type="button" class="cmpx" ref="{{cmpCloseRef}}" onClick="{{cmpClose}}" aria-label="Закрити порівняння"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><div class="cmpscroll"><div class="cmpgrid" role="table" aria-labelledby="cmph" style="--cols: {{cmpCols}}; --minw: {{cmpMinW}}; --colsm: {{cmpColsM}}; --minwm: {{cmpMinWM}}"><div class="cmprow cmphd" role="row"><div class="cmpk" role="columnheader"><span class="sr">Характеристика</span></div><sc-for list="{{cmpItems}}" as="c" hint-placeholder-count="2"><div class="cmpc" role="columnheader"><a href="product-{{c.id}}.html" data-pid="{{c.id}}" class="cmpimg"><img src="{{c.img}}" alt="" width="48" height="36"></a><span class="cmpm">{{c.meta}}</span><a href="product-{{c.id}}.html" data-pid="{{c.id}}" class="cmpname">{{c.n}}</a><span class="cmpact"><button type="button" class="cmpq {{c.qcls}}" aria-pressed="{{c.qon}}" onClick="{{c.qt}}">{{c.ql}}</button><button type="button" class="cmprm" onClick="{{c.rm}}">Прибрати</button></span></div></sc-for></div><sc-for list="{{cmpRows}}" as="r" hint-placeholder-count="8"><div class="cmprow {{r.cls}}" role="row"><div class="cmpk" role="rowheader">{{r.k}}</div><sc-for list="{{r.v}}" as="v" hint-placeholder-count="2"><div class="cmpc num" role="cell">{{v.t}}</div></sc-for></div></sc-for></div></div></div></div></sc-if>
-</main><footer class="ft">
-<div class="wrap ft-in">
-<div class="ft-top">
-<div class="ft-cta">
-<p class="ft-h">Питання щодо матеріалів? Зателефонуйте або надішліть план приміщення.</p>
-<div class="ft-act"><a href="index.html#request" class="ft-b ft-b1">Надіслати план</a><a href="tel:+380962756011" class="ft-b ft-b2 num">+38 096 275 60 11</a></div>
-</div>
-<nav aria-label="Футер" class="ft-nav">
-<div class="ft-col ft-cats"><span class="ft-k">Каталог</span><a href="catalog.html?cat=506" data-cat="506">Плити для стелі</a><a href="catalog.html?cat=507" data-cat="507">Підвісні системи</a><a href="catalog.html?cat=501" data-cat="501">Грильято</a><a href="catalog.html?cat=502" data-cat="502">Рейкові стелі</a><a href="catalog.html?cat=503" data-cat="503">Сітчасті стелі</a><a href="catalog.html?cat=505" data-cat="505">Акустичні панелі</a><a href="catalog.html?cat=508" data-cat="508">Звукоізоляція</a><a href="catalog.html?cat=504" data-cat="504">Освітлення</a></div>
-<div class="ft-col"><span class="ft-k">Покупцям</span><a href="catalog.html">Увесь каталог</a><a href="catalog.html?view=list" data-view="list">Прайс-лист</a><a href="cart.html">Ваш запит</a><a href="index.html#request">Прорахунок обʼєкта</a></div>
-<div class="ft-col"><span class="ft-k">Звʼязок</span><a href="tel:+380962756011" class="num">+38 096 275 60 11</a><span>Львів</span></div>
-</nav>
-</div>
-<div aria-hidden="true" class="fw ft-w"><span style="--i: 0">С</span><span style="--i: 1">т</span><span style="--i: 2">и</span><span style="--i: 3">л</span><span style="--i: 4">ь</span><span style="--i: 5">о</span><span style="--i: 6">в</span><span style="--i: 7">і</span><span style="--i: 8"> </span><span style="--i: 9">р</span><span style="--i: 10">і</span><span style="--i: 11">ш</span><span style="--i: 12">е</span><span style="--i: 13">н</span><span style="--i: 14">н</span><span style="--i: 15">я</span></div>
-<div class="ft-bot"><span>© Стильові рішення, Львів</span><span>Ціни вказано в гривнях, без доставки й монтажу.</span><a href="admin.html">Вхід для менеджерів</a></div>
-</div>
-</footer>
+</main><dc-import name="Footer"></dc-import>
 
 </div>
 `);

@@ -30,7 +30,7 @@ const prc = ids.filter((id) => D.hasPrice(byId[id])), ask = ids.length - prc.len
 const n = ids.length, t = n % 10, h = n % 100;
 return {
 accent: this.props.accent ?? '#C3A475',
-done: !!s.done && s.reached, doneLocal: !!s.done && !s.reached, sms: s.sms, busyCls: s.busy ? 'busy' : '', busy: s.busy, donePhone: s.done || '', emptyQ: !s.done && n === 0, hasUndo: !!s.undo && !s.done, undoText: s.undo ? '«' + s.undo.n + '» прибрано із запиту.' : '',
+noEp: !(window.SS_CONFIG && window.SS_CONFIG.formEndpoint), sendT: (window.SS_CONFIG && window.SS_CONFIG.formEndpoint) ? 'Надіслати запит' : 'Сформувати запит', done: !!s.done && s.reached, doneLocal: !!s.done && !s.reached, sms: s.sms, busyCls: s.busy ? 'busy' : '', busy: s.busy, donePhone: s.done || '', emptyQ: !s.done && n === 0, hasUndo: !!s.undo && !s.done, undoText: s.undo ? '«' + s.undo.n + '» прибрано із запиту.' : '',
   undo: () => { const u = this.state.undo; if (!u) return; const cur = this.quoteIds().filter((x) => x !== u.id); cur.splice(Math.min(Math.max(u.at, 0), cur.length), 0, u.id); this.save('ss8_quote', cur); this.setState({ undo: null }); },
   hasQ: !s.done && n > 0,
 n, nWord: t === 1 && h !== 11 ? 'позиція' : t >= 2 && t <= 4 && (h < 12 || h > 14) ? 'позиції' : 'позицій',
@@ -97,29 +97,13 @@ DC.template("Page",`
 <label class="fld"><span>Телефон</span><input class="inp {{ePhone}}" type="tel" autocomplete="tel" placeholder="+380" value="{{fPhone}}" onChange="{{setPhone}}" aria-invalid="{{ePhoneA}}"><sc-if value="{{ePhoneT}}" hint-placeholder-val="{{false}}"><span class="errt">Вкажіть номер, щоб менеджер міг передзвонити</span></sc-if></label>
 <label class="fld"><span>Місто доставки <small class="opt">необовʼязково</small></span><input class="inp" value="{{fCity}}" onChange="{{setCity}}" placeholder="Львів"></label>
 <label class="fld"><span>Коментар <small class="opt">необовʼязково</small></span><textarea class="inp" rows="3" onChange="{{setMsg}}" value="{{fMsg}}" placeholder="Терміни, монтаж, особливості обʼєкта"></textarea></label>
-<button type="submit" class="bp {{busyCls}}" disabled="{{busy}}" style="width: 100%">Надіслати запит ({{n}} {{nWord}})</button>
+<button type="submit" class="bp {{busyCls}}" disabled="{{busy}}" style="width: 100%">{{sendT}} ({{n}} {{nWord}})</button><sc-if value="{{noEp}}"><p class="fnote-c">Онлайн-надсилання ще не підключене: після натискання підготуємо SMS із запитом на наш номер, або телефонуйте <a href="tel:+380962756011" class="num">+38 096 275 60 11</a>.</p></sc-if>
 <p class="csn">Сума без доставки й монтажу. Остаточну назве менеджер, коли перевірить наявність.</p>
 </form>
 </div></sc-if>
 </section>
 
-</main><footer class="ft">
-<div class="wrap ft-in">
-<div class="ft-top">
-<div class="ft-cta">
-<p class="ft-h">Питання щодо матеріалів? Зателефонуйте або надішліть план приміщення.</p>
-<div class="ft-act"><a href="index.html#request" class="ft-b ft-b1">Надіслати план</a><a href="tel:+380962756011" class="ft-b ft-b2 num">+38 096 275 60 11</a></div>
-</div>
-<nav aria-label="Футер" class="ft-nav">
-<div class="ft-col ft-cats"><span class="ft-k">Каталог</span><a href="catalog.html?cat=506" data-cat="506">Плити для стелі</a><a href="catalog.html?cat=507" data-cat="507">Підвісні системи</a><a href="catalog.html?cat=501" data-cat="501">Грильято</a><a href="catalog.html?cat=502" data-cat="502">Рейкові стелі</a><a href="catalog.html?cat=503" data-cat="503">Сітчасті стелі</a><a href="catalog.html?cat=505" data-cat="505">Акустичні панелі</a><a href="catalog.html?cat=508" data-cat="508">Звукоізоляція</a><a href="catalog.html?cat=504" data-cat="504">Освітлення</a></div>
-<div class="ft-col"><span class="ft-k">Покупцям</span><a href="catalog.html">Увесь каталог</a><a href="catalog.html?view=list" data-view="list">Прайс-лист</a><a href="cart.html">Ваш запит</a><a href="index.html#request">Прорахунок обʼєкта</a></div>
-<div class="ft-col"><span class="ft-k">Звʼязок</span><a href="tel:+380962756011" class="num">+38 096 275 60 11</a><span>Львів</span></div>
-</nav>
-</div>
-<div aria-hidden="true" class="fw ft-w"><span style="--i: 0">С</span><span style="--i: 1">т</span><span style="--i: 2">и</span><span style="--i: 3">л</span><span style="--i: 4">ь</span><span style="--i: 5">о</span><span style="--i: 6">в</span><span style="--i: 7">і</span><span style="--i: 8"> </span><span style="--i: 9">р</span><span style="--i: 10">і</span><span style="--i: 11">ш</span><span style="--i: 12">е</span><span style="--i: 13">н</span><span style="--i: 14">н</span><span style="--i: 15">я</span></div>
-<div class="ft-bot"><span>© Стильові рішення, Львів</span><span>Ціни вказано в гривнях, без доставки й монтажу.</span><a href="admin.html">Вхід для менеджерів</a></div>
-</div>
-</footer>
+</main><dc-import name="Footer"></dc-import>
 
 </div>
 `);

@@ -60,17 +60,17 @@ menu: !!s.menu, menuOn: s.menu ? 'true' : 'false', menuOpen: () => this.openMenu
 }
 
 DC.register("Header",Component);DC.template("Header",`
-<header class="{{hcls}}" style="--hacc: {{accent}}; font-family: 'Fixel Text', system-ui, sans-serif; background: #E9E6E0; color: #131916; border-bottom: 1px solid #D3D1CA" onMouseLeave="{{mgOut}}">
-<div class="hwrap" style="min-height: 76px; display: flex; align-items: center; gap: 16px 40px">
-<a href="index.html" style="display: flex; align-items: center; gap: 12px; flex: none"><svg class="hlogo" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3 27 9 15 15 3 9Z" fill="#19392C"></path><path d="M3 14 15 20 27 14" fill="none" stroke="#19392C" stroke-width="2.2"></path><path d="M3 19.5 15 25.5 27 19.5" fill="none" stroke="{{accent}}" stroke-width="2.2"></path></svg><span class="hbrand" style="font-size: 18px; font-weight: 600; letter-spacing: -0.03em">Стильові рішення</span></a>
+<header class="hd {{hcls}}" style="--hacc: {{accent}}" onMouseLeave="{{mgOut}}">
+<div class="hwrap hd-in">
+<a href="index.html" class="hd-logo" aria-label="Стильові рішення, головна"><svg class="hlogo" width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3 27 9 15 15 3 9Z"></path><path d="M3 14 15 20 27 14"></path><path d="M3 19.5 15 25.5 27 19.5"></path></svg><span class="hbrand">Стильові рішення</span></a>
 <nav aria-label="Основне меню" class="hn h-hide">
-<a href="catalog.html" class="hcat {{catCls}}" aria-current="{{catCur}}" aria-expanded="{{mgOn}}" aria-controls="mega" onMouseEnter="{{mgIn}}" onKeyDown="{{mgKey}}">Каталог<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5l3-3" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></a><span class="hlinks" onMouseEnter="{{mgOut}}"><a href="catalog.html?view=list" data-view="list">Прайс-лист</a><a href="index.html#acoustics">Акустика</a><a href="index.html#request">Розрахунок</a></span>
+<a href="catalog.html" class="hcat {{catCls}}" aria-current="{{catCur}}" aria-expanded="{{mgOn}}" aria-controls="mega" onMouseEnter="{{mgIn}}" onKeyDown="{{mgKey}}">Каталог<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5l3-3" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg></a><span class="hlinks" onMouseEnter="{{mgOut}}"><a href="catalog.html?view=list" data-view="list">Прайс-лист</a><a href="index.html#acoustics">Акустика</a><a href="index.html#request">Розрахунок</a></span>
 </nav>
-<div class="hright" style="display: flex; align-items: center; gap: 8px; font-size: 16px; margin-left: auto">
+<div class="hright">
 <a href="tel:+380962756011" class="htel num h-hide-t">+38 096 275 60 11</a>
-<a href="catalog.html" data-search="1" aria-label="Пошук по каталогу" class="h-search-s" style="display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 22px; border: 1px solid #D3D1CA"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></a>
-<a href="cart.html" aria-label="{{qLabel}}" aria-current="{{qCur}}" class="hq" style="height: 44px; padding: 0 6px 0 18px; display: flex; align-items: center; gap: 10px; border-radius: 22px; background: #19392C; color: #F7F6F1; font-weight: 500"><span class="h-hide-s">Запит</span><svg class="h-show-s" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 12h7M9 16h5"></path></svg><span class="num hq-n" style="min-width: 32px; height: 32px; border-radius: 16px; background: {{accent}}; color: #131916; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; animation-name: {{bumpName}}">{{qn}}</span></a>
-<button type="button" aria-label="Відкрити меню" aria-expanded="{{menuOn}}" onClick="{{menuOpen}}" class="h-show hburger" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #D3D1CA; background: none; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg></button>
+<a href="catalog.html" data-search="1" aria-label="Пошук по каталогу" class="hic h-search-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></a>
+<a href="cart.html" aria-label="{{qLabel}}" aria-current="{{qCur}}" class="hq"><span class="h-hide-s">Запит</span><svg class="h-show-s" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 12h7M9 16h5"></path></svg><span class="num hq-n" style="animation-name: {{bumpName}}">{{qn}}</span></a>
+<button type="button" aria-label="Відкрити меню" aria-expanded="{{menuOn}}" onClick="{{menuOpen}}" class="hic h-show hburger"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9h16M4 15h16"></path></svg></button>
 </div>
 </div>
 <div class="mg {{mgCls}}" id="mega" onMouseEnter="{{mgKeep}}"><div class="hwrap">
@@ -78,9 +78,30 @@ DC.register("Header",Component);DC.template("Header",`
 <div class="mgf"><a href="catalog.html" class="ul">Увесь каталог, {{total}}</a><a href="catalog.html?view=list" data-view="list" class="ul">Прайс-лист</a><a href="index.html#request" class="ul">Розрахунок за планом</a></div>
 </div></div>
 <sc-if value="{{menu}}"><div class="mm" role="dialog" aria-modal="true" aria-label="Меню">
-<div class="mmt"><span class="hbrand">Стильові рішення</span><button type="button" class="mm-x" aria-label="Закрити меню" onClick="{{menuClose}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div class="mmt"><span class="hbrand">Стильові рішення</span><button type="button" class="mm-x" aria-label="Закрити меню" onClick="{{menuClose}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
 <nav aria-label="Розділи каталогу" class="mml"><sc-for list="{{cats}}" as="c"><a href="catalog.html?cat={{c.id}}" data-cat="{{c.id}}"><img src="{{c.img}}" alt="" width="56" height="56"><span>{{c.n}}<small class="num">{{c.from}}</small></span><i class="num">{{c.cnt}}</i></a></sc-for></nav>
-<div class="mmf"><a href="catalog.html?view=list" data-view="list" class="bs">Прайс-лист</a><a href="index.html#acoustics" class="bs">Акустика</a><a href="index.html#request" class="bs">Розрахунок</a><a href="tel:+380962756011" class="bp num">+38 096 275 60 11</a></div>
+<div class="mmf"><a href="catalog.html?view=list" data-view="list" class="mmb">Прайс-лист</a><a href="index.html#acoustics" class="mmb">Акустика</a><a href="index.html#request" class="mmb">Розрахунок за планом</a><a href="tel:+380962756011" class="mmb mmp num">+38 096 275 60 11</a></div>
 </div></sc-if>
 </header>
+`);
+
+/* Підвал: однаковий на всіх сторінках, тому один компонент замість чотирьох копій */
+class Footer extends DCLogic { renderVals() { return {}; } }
+DC.register("Footer",Footer);DC.template("Footer",`
+<footer class="ft">
+<div class="wrap">
+<div class="ft-top">
+<div class="ft-lead"><p class="ft-h">Порахуємо стелю за вашим планом</p><p class="ft-p">Надішліть план або площу приміщення, і менеджер перетелефонує з розрахунком матеріалів і ціною.</p>
+<div class="ft-act"><a href="index.html#request" class="b b1 b-inv">Надіслати план</a><a href="tel:+380962756011" class="tl num">+38 096 275 60 11</a></div></div>
+<nav aria-label="Футер" class="ft-nav">
+<div class="ft-col"><span class="ft-k">Каталог</span><a href="catalog.html?cat=506" data-cat="506">Плити для стелі</a><a href="catalog.html?cat=507" data-cat="507">Підвісні системи</a><a href="catalog.html?cat=501" data-cat="501">Грильято</a><a href="catalog.html?cat=502" data-cat="502">Рейкові стелі</a><a href="catalog.html?cat=503" data-cat="503">Сітчасті стелі</a><a href="catalog.html?cat=505" data-cat="505">Акустичні панелі</a><a href="catalog.html?cat=508" data-cat="508">Звукоізоляція</a><a href="catalog.html?cat=504" data-cat="504">Освітлення</a></div>
+<div class="ft-col"><span class="ft-k">Покупцям</span><a href="catalog.html">Увесь каталог</a><a href="catalog.html?view=list" data-view="list">Прайс-лист</a><a href="cart.html">Ваш запит</a><a href="index.html#acoustics">Як працює акустика</a><a href="index.html#request">Розрахунок за планом</a></div>
+<div class="ft-col"><span class="ft-k">Звʼязок</span><a href="tel:+380962756011" class="num">+38 096 275 60 11</a><span>Львів</span></div>
+</nav>
+</div>
+<p class="ft-w" aria-hidden="true">Стильові рішення</p>
+<div class="ft-bot"><span>© Стильові рішення, Львів</span><span>Ціни в гривнях, без доставки й монтажу.</span><a href="admin.html">Вхід для менеджерів</a></div>
+<p class="ft-cr">Краєвид за склом на першому екрані: масив Близниці, Карпати. Фото <a href="https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%81%D0%B8%D0%B2_%D0%91%D0%BB%D0%B8%D0%B7%D0%BD%D0%B8%D1%86%D1%96.jpg" rel="noopener" target="_blank">Estolyarov</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.uk" rel="noopener license" target="_blank">CC BY-SA 4.0</a>, кадроване й стиснене. Меблі й бетон у сцені: Poly Haven і ambientCG, CC0. Фото інтерʼєрів у колекції: каталоги виробників.</p>
+</div>
+</footer>
 `);})();
