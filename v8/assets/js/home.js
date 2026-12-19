@@ -12,89 +12,39 @@ setTimeout(() => this.acouInit(), 60);
 }
 componentWillUnmount() { window.removeEventListener('ss8', this.sync); window.removeEventListener('storage', this.sync); if (this.acOff) this.acOff(); }
 acouInit() {
-/* «Фізика тиші». Розріз кімнати: WebGL2 рахує хвильове рівняння (FDTD) на сітці повітря. Стіни й підлога майже
-   все відбивають, а шар панелей під стелею гасить хвилю тим сильніше, чим більший αw. Тобто різниця між бетоном
-   і HERADESIGN не намальована, а порахована. Клік у кімнаті запускає звук із цієї точки.
-   Графік під розрізом — затухання за Себіном для умовного офісу 10 × 8 × 3,2 м. Без WebGL2 лишається статичний кадр. */
-const stage = document.querySelector('.acs'), cv = stage && stage.querySelector('.acv'), gcv = document.querySelector('.acgv');
-if (!cv || !gcv) return;
+/* «Тиша». Розріз кімнати без зайвого: темне повітря, тонкі фронти звуку й лінія стелі. WebGL2 рахує хвильове рівняння
+   (FDTD): стіни й підлога відбивають, шар панелей під стелею гасить хвилю тим сильніше, чим більший αw, і хвиля, що
+   входить у панелі, золотіє й зникає. Клік у кімнаті запускає звук із цієї точки. Без WebGL2 лишається статичний кадр. */
+const stage = document.querySelector('.acs'), cv = stage && stage.querySelector('.acv');
+if (!cv) return;
 if (window.__acOff) window.__acOff();
 const calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const AWv = () => Math.max(0, Math.min(1, Number(this.state.aw) || 0));
-/* фактура в смузі панелей для кожної конструкції; у голому бетоні панелей немає */
-const MAT = (aw) => aw < .01 ? '' : aw < .5 ? 'plano' : aw < .7 ? 'macro' : 'fine';
-/* розріз у частках полотна (y донизу) */
-const G = { slab: 0.075, plen: 0.135, band: 0.2, floor: 0.885, wall: 0.022 };
-const lbl = (k) => stage.querySelector('.acl-' + k);
-const S = { src: [0.2, 0.7], ear: [0.8, 0.66], t: 0, next: 0, raf: 0, vis: false, last: 0, slow: 0, steps: 8, run: true, shown: -1 };
-const place = () => {
-  const p = (el, x, y) => { if (el) { el.style.left = (x * 100).toFixed(2) + '%'; el.style.top = (y * 100).toFixed(2) + '%'; } };
-  p(lbl('src'), S.src[0], S.src[1]); p(lbl('ear'), S.ear[0], S.ear[1]);
-};
-place();
-
-/* ---------- графік: затухання в дБ за Себіном. Дві прямі: голий бетон пунктиром, вибрана стеля золотом.
-   Підписи стоять на кінцях ліній, тож легенда не потрібна. Наведення показує рівень обох у момент часу. ---------- */
+const BAND = 0.13;
+const SRC = [[0.26, 0.7], [0.66, 0.62], [0.46, 0.8]];
+const S = { src: SRC[0], si: 0, t: 0, next: 0, raf: 0, vis: false, last: 0, slow: 0, steps: 8, glow: 0 };
+/* велике число RT60 (Себін, умовний офіс 10 × 8 × 3,2 м) плавно перелічується */
 const room = { V: 10 * 8 * 3.2, Sc: 80, Sf: 80, Sw: 2 * (10 + 8) * 3.2 };
 const rt = (aw) => 0.161 * room.V / (room.Sc * Math.max(aw, 0.02) + room.Sf * 0.03 + room.Sw * 0.05);
 const f1 = (x) => x.toFixed(1).replace('.', ',');
-const gS = { d: 1, w: 0, h: 0, rt: rt(AWv()), raf: 0, hx: -1 };
-const drawGraph = () => {
-  const r = gcv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
-  if (!r.width) return;
-  if (gS.w !== r.width || gS.h !== r.height || gS.d !== d) { gS.w = r.width; gS.h = r.height; gS.d = d; gcv.width = Math.round(r.width * d); gcv.height = Math.round(r.height * d); }
-  const c = gcv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); const W = gS.w, H = gS.h;
-  c.clearRect(0, 0, W, H);
-  const padL = 48, padR = 4, padT = 22, padB = 22, T = 5, X = (t) => padL + (W - padL - padR) * t / T, Y = (db) => padT + (H - padT - padB) * (-db / 60);
-  const INK = 'rgba(238,234,226,.94)', INK2 = 'rgba(238,234,226,.62)', HAIR = 'rgba(238,234,226,.14)', GOLD = '#C9A55C';
-  c.font = '12px "Fixel Text", system-ui, sans-serif'; c.lineWidth = 1;
-  /* лише дві опорні лінії: 0 дБ і −60 дБ */
-  c.strokeStyle = HAIR; for (const db of [0, -60]) { const y = Math.round(Y(db)) + .5; c.beginPath(); c.moveTo(padL, y); c.lineTo(W - padR, y); c.stroke(); }
-  c.fillStyle = INK2; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText('0 дБ', padL - 8, Y(0)); c.fillText('−60', padL - 8, Y(-60));
-  c.textAlign = 'center'; c.textBaseline = 'top'; c.fillText('0', X(0), H - padB + 6); c.textAlign = 'right'; c.fillText('5 с', W - padR, H - padB + 6);
-  const line = (R, col, dash, w) => { const te = Math.min(T, R); c.strokeStyle = col; c.lineWidth = w; c.setLineDash(dash); c.lineCap = 'round'; c.beginPath(); c.moveTo(X(0), Y(0)); c.lineTo(X(te), Y(-60 * te / R)); c.stroke(); c.setLineDash([]); };
-  const R0 = rt(0), R = gS.rt, same = Math.abs(R - R0) < .05;
-  line(R0, 'rgba(238,234,226,.5)', [3, 5], 1.25);
-  if (!same) line(R, GOLD, [], 2);
-  /* підписи на кінцях: текст кольором тексту, ідентичність несе лінія поруч */
-  /* підпис бетону стоїть над його лінією й іде праворуч, туди, де лінія вже нижче, тож вони не перетинаються */
-  const t0 = Math.min(T, R0) * .62; c.textBaseline = 'bottom'; c.textAlign = 'left'; c.fillStyle = INK2; c.fillText('бетон ' + f1(R0) + ' с', X(t0) + 4, Y(-60 * t0 / R0) - 6);
-  if (!same) { c.textAlign = 'left'; c.fillStyle = INK; c.fillText('стеля ' + f1(R) + ' с', X(Math.min(T, R)) + 8, Y(-60) - 6); }
-  /* наведення: вертикаль і рівні обох ліній у цей момент */
-  if (gS.hx >= padL && gS.hx <= W - padR) {
-    const t = (gS.hx - padL) / (W - padL - padR) * T, x = Math.round(gS.hx) + .5, a = Math.max(-60, -60 * t / R0), b = Math.max(-60, -60 * t / R);
-    c.strokeStyle = 'rgba(238,234,226,.3)'; c.lineWidth = 1; c.beginPath(); c.moveTo(x, Y(0)); c.lineTo(x, Y(-60)); c.stroke();
-    const dot = (db, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, Y(db), 4, 0, 7); c.fill(); }; dot(a, '#B7B1A6'); if (!same) dot(b, GOLD);
-    const txt = f1(t) + ' с: бетон ' + Math.round(a) + ' дБ' + (same ? '' : ', стеля ' + (b <= -60 ? 'тиша' : Math.round(b) + ' дБ'));
-    c.font = '12px "Fixel Text", system-ui, sans-serif'; c.fillStyle = INK; c.textBaseline = 'top'; const tw = c.measureText(txt).width;
-    c.textAlign = 'left'; c.fillText(txt, Math.max(padL, Math.min(W - padR - tw, x - tw / 2)), 2);
-  }
-};
-const gMove = (e) => { const r = gcv.getBoundingClientRect(); gS.hx = e.clientX - r.left; drawGraph(); };
-const gOut = () => { gS.hx = -1; drawGraph(); };
-gcv.addEventListener('pointermove', gMove); gcv.addEventListener('pointerleave', gOut);
-/* велике число RT60 перелічується разом із графіком */
 const big = () => document.querySelector('.acbig');
-const animGraph = () => {
-  const to = rt(AWv());
-  gcv.setAttribute('aria-label', 'Графік затухання: зі стелею звук стихає на 60 дБ за ' + f1(to) + ' с, у голому бетоні за ' + f1(rt(0)) + ' с'); if (gS.raf) cancelAnimationFrame(gS.raf);
-  if (calm) { gS.rt = to; drawGraph(); const el = big(); if (el) el.textContent = f1(to); return; }
-  const from = gS.rt, t0 = performance.now();
-  const f = (now) => { const k = Math.min(1, (now - t0) / 560), e = 1 - Math.pow(1 - k, 3); gS.rt = from + (to - from) * e; drawGraph(); const el = big(); if (el) el.textContent = f1(gS.rt); gS.raf = k < 1 ? requestAnimationFrame(f) : 0; };
-  gS.raf = requestAnimationFrame(f);
+const nS = { v: rt(AWv()), raf: 0 };
+const animNum = () => {
+  const to = rt(AWv()); if (nS.raf) cancelAnimationFrame(nS.raf);
+  if (calm) { nS.v = to; const el = big(); if (el) el.textContent = f1(to); return; }
+  const from = nS.v, t0 = performance.now();
+  const f = (now) => { const k = Math.min(1, (now - t0) / 700), e = 1 - Math.pow(1 - k, 3); nS.v = from + (to - from) * e; const el = big(); if (el) el.textContent = f1(nS.v); nS.raf = k < 1 ? requestAnimationFrame(f) : 0; };
+  nS.raf = requestAnimationFrame(f);
 };
-drawGraph(); if (document.fonts) document.fonts.ready.then(drawGraph);
-
-/* ---------- сцена ---------- */
 const gl = cv.getContext('webgl2', { antialias: false, alpha: false, premultipliedAlpha: false, preserveDrawingBuffer: false });
 const fail = () => { stage.classList.add('acs-still'); };
-if (!gl || !gl.getExtension('EXT_color_buffer_float')) { fail(); this.acOff = window.__acOff = () => {}; this.acAw = animGraph; return; }
+if (!gl || !gl.getExtension('EXT_color_buffer_float')) { fail(); this.acOff = window.__acOff = () => {}; this.acAw = animNum; return; }
 const FLIN = !!gl.getExtension('OES_texture_float_linear');
 const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
 const prog = (fs) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); } return { p, u }; };
 const VS = `#version 300 es
 in vec2 a; out vec2 v; void main(){ v = a * .5 + .5; gl_Position = vec4(a, 0., 1.); }`;
-/* крок хвилі: r = u(t), g = u(t-1); краї текстури — жорсткі стіни (дзеркальна умова) */
+/* крок хвилі: r = u(t), g = u(t-1); краї текстури — жорсткі стіни */
 const FS_STEP = `#version 300 es
 precision highp float; in vec2 v; out vec4 o;
 uniform sampler2D s; uniform vec2 px; uniform float c2, aw, band, air; uniform vec2 src; uniform float amp;
@@ -102,68 +52,50 @@ void main(){
   vec2 st = texture(s, v).rg; float u = st.r, up = st.g;
   float e4 = texture(s, v - vec2(px.x, 0.)).r + texture(s, v + vec2(px.x, 0.)).r + texture(s, v - vec2(0., px.y)).r + texture(s, v + vec2(0., px.y)).r;
   float d4 = texture(s, v + px).r + texture(s, v - px).r + texture(s, v + vec2(px.x, -px.y)).r + texture(s, v + vec2(-px.x, px.y)).r;
-  float l = (4. * e4 + d4 - 20. * u) / 6.;                       /* ізотропний лапласіан: фронт круглий, без «квадратів» */
-  float d = clamp((v.y - (1. - band)) / band, 0., 1.);          /* 0 під панелями → 1 біля плити */
+  float l = (4. * e4 + d4 - 20. * u) / 6.;
+  float d = clamp((v.y - (1. - band)) / band, 0., 1.);
   float sig = air + aw * aw * .32 * d * d + aw * .05 * d;
   float n = (2. * u - (1. - sig) * up + c2 * l) / (1. + sig);
   vec2 q = (v - src) / px; n += amp * exp(-dot(q, q) / 9.);
   o = vec4(n, u, 0., 1.);
 }`;
-/* картинка: бетонна плита, простір над стелею з підвісами, панелі з фактурою, повітря з хвилею, підлога, стіни в розрізі */
+/* картинка: майже чорне повітря, теплі тонкі фронти; у смузі панелей хвиля золотіє й гасне */
 const FS_DRAW = `#version 300 es
 precision highp float; in vec2 v; out vec4 o;
-uniform sampler2D s, tc, ta, tb; uniform float mixb, pan, aw, aspect, gain; uniform vec4 geo; uniform float wall; uniform vec2 ear; uniform float hear;
+uniform sampler2D s; uniform float aw, band, aspect, gain, glow; uniform vec2 src;
 vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }
-const vec3 WARM = vec3(.95, .76, .48);
-/* Розріз спокійний: плита й стіни тьмяним бетоном, повітря майже чорне, хвиля — тонкі теплі фронти одного кольору.
-   Без бліків, ореолів, зерна й віньєтки: видно лише те, що рахує симуляція. */
 void main(){
   vec2 p = vec2(v.x, 1. - v.y);
-  float slab = geo.x, plen = geo.y, band = geo.z, fl = geo.w;
-  vec3 conc = lin(texture(tc, vec2(p.x * aspect, p.y) * 1.6).rgb);
-  vec3 col;
-  float inX = step(wall, p.x) * step(p.x, 1. - wall);
-  if (p.y < slab || inX < .5 || p.y > fl) {
-    float l = dot(conc, vec3(.2126, .7152, .0722));
-    col = lin(vec3(.16, .16, .152)) * mix(.82, 1.12, smoothstep(.05, .45, l));
-    float edge = inX < .5 ? min(abs(p.x - wall), abs(p.x - (1. - wall))) : (p.y < slab ? abs(p.y - slab) : abs(p.y - fl));
-    col *= .75 + .25 * smoothstep(0., .01, edge);
-  } else if (p.y < plen) {
-    col = vec3(.011);
-    float hx = fract(p.x * 7. + .5); col += vec3(.11, .1, .085) * pan * (1. - smoothstep(0., .0022 * 7., abs(hx - .5)));
-  } else {
-    float sy = 1. - (p.y - plen) / (fl - plen), sx = (p.x - wall) / (1. - 2. * wall);
-    float u = texture(s, vec2(sx, sy)).r * gain;
-    float a = smoothstep(.16, .95, abs(u) * .9); a *= a;
-    col = lin(vec3(.052, .054, .05));
-    /* тонкі фронти плюс ледь помітне поле відлуння: у бетоні кімната ще довго «звучить», під панелями поле гасне за мить */
-    float f = 1. - exp(-abs(u) * 2.6);
-    col += lin(WARM) * (a * (u > 0. ? 1. : .28) + .2 * f * f * (1. - smoothstep(.22, .6, abs(u) * .9)));
-    if (p.y < band) {
-      /* панелі: фактура матеріалу, вузькі шви між плитами, тонка світла кромка знизу */
-      vec2 mu = vec2(p.x * aspect, p.y - plen) * 2.4;
-      vec3 m = mix(lin(texture(ta, mu).rgb), lin(texture(tb, mu).rgb), mixb);
-      float k = fract(p.x * 6.), gap = smoothstep(0., .02, k) * smoothstep(0., .02, 1. - k);
-      vec3 pc = m * mix(.4, 1., gap) * .6 + lin(WARM) * smoothstep(band - .005, band, p.y) * .3;
-      col = mix(col, pc, pan * (.86 - .3 * a * (1. - aw)));
-    } else col *= 1. - .22 * pan * exp(-(p.y - band) * 60.);
-    vec2 e = (p - ear) * vec2(aspect, 1.); float de = length(e);
-    col += lin(vec3(.95, .94, .9)) * (1. - smoothstep(.003, .0055, abs(de - .015))) * .6;
-    col += lin(WARM) * (1. - smoothstep(.0, .011, abs(de - .027 - hear * .01))) * hear * .8;
-  }
-  col = col / (1. + col * .5) * 1.2;
+  float u = texture(s, v).r * gain, au = abs(u);
+  vec3 IVORY = lin(vec3(.93, .9, .84)), GOLD = lin(vec3(.86, .66, .34));
+  vec3 col = lin(vec3(.043, .045, .042));
+  float crest = smoothstep(.05, .5, max(u, 0.)); crest *= crest; float trough = smoothstep(.2, .9, max(-u, 0.));
+  float field = 1. - exp(-au * 3.);
+  float inB = 1. - smoothstep(band - .002, band + .002, p.y), d = clamp((band - p.y) / band, 0., 1.);
+  vec3 wave = IVORY * (crest * 1.4 + trough * .06 + .02 * field);
+  /* у панелях фронт перетворюється на золото тим сильніше, чим більше вони поглинають */
+  col += mix(wave, GOLD * crest * 2.2 * (.4 + .6 * d), inB * smoothstep(0., .3, aw));
+  
+  /* лінія стелі: тонка, світлішає й теплішає з αw */
+  float ln = 1. - smoothstep(.0, 1.2 / 900., abs(p.y - band));
+  col += mix(IVORY * .1, GOLD * .55, aw) * ln;
+  /* джерело: маленька точка, коротко спалахує з кожним звуком */
+  float ds = length((p - src) * vec2(aspect, 1.));
+  col += IVORY * (1. - smoothstep(.0035, .006, ds)) * (.35 + .65 * glow);
+  col += IVORY * exp(-ds * 60.) * .25 * glow;
+  col = col / (1. + col * .6) * 1.15;
   o = vec4(pow(max(col, 0.), vec3(1. / 2.2)), 1.);
 }`;
 let P1, P2;
-try { P1 = prog(FS_STEP); P2 = prog(FS_DRAW); } catch (e) { console.warn(e); fail(); this.acOff = window.__acOff = () => {}; this.acAw = animGraph; return; }
+try { P1 = prog(FS_STEP); P2 = prog(FS_DRAW); } catch (e) { console.warn(e); fail(); this.acOff = window.__acOff = () => {}; this.acAw = animNum; return; }
 const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
 const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
 for (const P of [P1, P2]) { const l = gl.getAttribLocation(P.p, 'a'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); }
 const narrow = () => cv.clientWidth < 600;
 let SW = 0, SH = 0, tex = [], fbo = [], cur = 0;
 const mkSim = () => {
-  const r = cv.getBoundingClientRect(); const aspect = (r.width * (1 - 2 * G.wall)) / Math.max(1, r.height * (G.floor - G.plen));
-  SW = narrow() ? 170 : 300; SH = Math.max(60, Math.round(SW / aspect));
+  const r = cv.getBoundingClientRect(); const aspect = r.width / Math.max(1, r.height);
+  SW = narrow() ? 180 : 320; SH = Math.max(60, Math.round(SW / aspect));
   tex.forEach((t) => gl.deleteTexture(t)); fbo.forEach((f) => gl.deleteFramebuffer(f)); tex = []; fbo = [];
   for (let i = 0; i < 2; i++) {
     const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
@@ -176,100 +108,71 @@ const mkSim = () => {
   if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error('fbo');
   S.next = 0; S.t = 0;
 };
-/* фактури: бетон і пять матеріалів панелей */
-const TX = {}, base = 'assets/tex/';
-const loadTex = (name) => new Promise((res) => {
-  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([120, 118, 112, 255])); TX[name] = t;
-  const im = new Image(); im.decoding = 'async';
-  im.onload = () => { gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT); res(); if (!S.raf) frame(); };
-  im.onerror = () => res(); im.src = base + name + '-s.webp';
-});
-['concrete', 'plano', 'macro', 'fine'].forEach(loadTex);
-/* зміна стелі: фактура й самі панелі плавно перетікають за 0,45 с */
-const X = { a: MAT(AWv()), b: MAT(AWv()), t: 0 };
-const swap = () => { const to = MAT(AWv()); if (to === X.b) return; X.a = X.b; X.b = to; X.t = calm ? -1e9 : performance.now(); };
-const mixNow = () => Math.min(1, Math.max(0, (performance.now() - X.t) / 450));
 const resize = () => {
   const r = cv.getBoundingClientRect(), d = Math.min(narrow() ? 1.5 : 2, window.devicePixelRatio || 1);
   const w = Math.round(r.width * d), h = Math.round(r.height * d); if (cv.width === w && cv.height === h) return false;
   cv.width = w; cv.height = h; mkSim(); return true;
 };
-const PULSE = 2.9;
-const inAir = (x, y) => x > G.wall + .02 && x < 1 - G.wall - .02 && y > G.band + .03 && y < G.floor - .03;
-const toSim = (x, y) => [(x - G.wall) / (1 - 2 * G.wall), 1 - (y - G.plen) / (G.floor - G.plen)];
-let drive = 0; const DR = 22;
+/* плавна зміна αw на екрані: поглинання й золото не стрибають */
+const A = { v: AWv(), to: AWv() };
+const PULSE = 3.2;
+let drive = 0; const DR = 16;
 const sim = (n) => {
   gl.useProgram(P1.p); gl.viewport(0, 0, SW, SH);
-  const aw = AWv(), bandFrac = (G.band - G.plen) / (G.floor - G.plen);
-  gl.uniform2f(P1.u.px, 1 / SW, 1 / SH); gl.uniform1f(P1.u.c2, 0.25); gl.uniform1f(P1.u.aw, aw); gl.uniform1f(P1.u.band, bandFrac); gl.uniform1f(P1.u.air, 0.0024);
-  const sp = toSim(S.src[0], S.src[1]); gl.uniform2f(P1.u.src, sp[0], sp[1]); gl.uniform1i(P1.u.s, 0); gl.activeTexture(gl.TEXTURE0);
+  gl.uniform2f(P1.u.px, 1 / SW, 1 / SH); gl.uniform1f(P1.u.c2, 0.25); gl.uniform1f(P1.u.aw, A.v); gl.uniform1f(P1.u.band, BAND); gl.uniform1f(P1.u.air, 0.0024);
+  gl.uniform2f(P1.u.src, S.src[0], 1 - S.src[1]); gl.uniform1i(P1.u.s, 0); gl.activeTexture(gl.TEXTURE0);
   for (let i = 0; i < n; i++) {
-    /* імпульс Рікера ~14 кроків: чистий короткий «клац» без хвоста */
     let amp = 0; if (drive > 0) { const k = (DR - drive) / DR * 2 - 1, x = k * 2.4; amp = (1 - 2 * x * x) * Math.exp(-x * x) * 0.5; drive--; }
     gl.uniform1f(P1.u.amp, amp);
     gl.bindTexture(gl.TEXTURE_2D, tex[cur]); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo[1 - cur]); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); cur = 1 - cur;
   }
 };
-/* слухач: коли до нього доходить пряма хвиля і перші відбиття (стіни, підлога, стеля з 1 − αw), кільце спалахує.
-   Час приходу рахується з тієї ж швидкості, що й сітка (0,5 клітинки за крок), тож збігається з картинкою. */
-let hear = 0, k0 = 0;
-const arrivals = () => {
-  const sx = (S.src[0] - G.wall) / (1 - 2 * G.wall) * SW, sy = (S.src[1] - G.plen) / (G.floor - G.plen) * SH;
-  const ex = (S.ear[0] - G.wall) / (1 - 2 * G.wall) * SW, ey = (S.ear[1] - G.plen) / (G.floor - G.plen) * SH, aw = AWv();
-  const top = (G.band - G.plen) / (G.floor - G.plen) * SH;
-  const im = [[sx, sy, 1], [-sx, sy, .9], [2 * SW - sx, sy, .9], [sx, 2 * SH - sy, .9], [sx, 2 * top - sy, 1 - aw]];
-  return im.map(([x, y, e]) => { const d = Math.hypot(ex - x, ey - y); return [d / 0.5, e / Math.sqrt(1 + d / 40)]; });
-};
-let ARR = [];
-const read = (n) => { const k1 = k0 + n; let h = 0; for (const [at, e] of ARR) if (at >= k0 && at < k1 + 6) h += e; hear = Math.max(hear * 0.88, Math.min(1, h * 1.4)); k0 = k1; };
 const draw = () => {
   gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.useProgram(P2.p);
-  const aw = AWv(), k = mixNow(), e = k * k * (3 - 2 * k), ta = X.a || X.b || 'fine', tb = X.b || X.a || 'fine';
-  const bind = (unit, t, name) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(P2.u[name], unit); };
-  bind(0, tex[cur], 's'); bind(1, TX.concrete, 'tc'); bind(2, TX[ta], 'ta'); bind(3, TX[tb], 'tb'); gl.activeTexture(gl.TEXTURE0);
-  gl.uniform1f(P2.u.mixb, e); gl.uniform1f(P2.u.pan, (X.a ? 1 - e : 0) + (X.b ? e : 0)); gl.uniform1f(P2.u.aw, aw); gl.uniform1f(P2.u.aspect, cv.width / cv.height); gl.uniform1f(P2.u.gain, 2.0);
-  gl.uniform4f(P2.u.geo, G.slab, G.plen, G.band, G.floor); gl.uniform1f(P2.u.wall, G.wall); gl.uniform2f(P2.u.ear, S.ear[0], S.ear[1]); gl.uniform1f(P2.u.hear, hear);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex[cur]); gl.uniform1i(P2.u.s, 0);
+  gl.uniform1f(P2.u.aw, A.v); gl.uniform1f(P2.u.band, BAND); gl.uniform1f(P2.u.aspect, cv.width / cv.height); gl.uniform1f(P2.u.gain, 4.); gl.uniform1f(P2.u.glow, S.glow);
+  gl.uniform2f(P2.u.src, S.src[0], S.src[1]);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 };
-const pulse = () => { drive = DR; k0 = 0; ARR = arrivals(); };
+const pulse = () => { drive = DR; S.glow = 1; };
 try { resize(); } catch (e) { fail(); return; }
-let fr = 0;
 const frame = (ts) => {
-  if (resize()) fr = 0;
-  if (!calm && S.run) {
+  resize();
+  if (!calm) {
     const dt = S.last ? Math.min(0.05, (ts - S.last) / 1000) : 1 / 60; S.last = ts || 0; S.t += dt;
-    if (S.t >= S.next) { pulse(); S.next = S.t + PULSE; }
-    const t0 = performance.now(); sim(S.steps); read(S.steps); draw();
+    A.v += (A.to - A.v) * Math.min(1, dt * 4);
+    if (S.t >= S.next) { if (!S.user) { S.si = (S.si + 1) % SRC.length; S.src = SRC[S.si]; } pulse(); S.next = S.t + PULSE; }
+    S.glow *= Math.exp(-dt * 3.5);
+    const t0 = performance.now(); sim(S.steps); draw();
     const cost = performance.now() - t0; S.slow = S.slow * 0.92 + cost * 0.08; if (S.slow > 22 && S.steps > 4) { S.steps--; S.slow = 12; }
   } else draw();
   S.raf = S.vis && !calm ? requestAnimationFrame(frame) : 0; if (!S.raf) S.last = 0;
 };
-/* спокійний режим: один усталений кадр, перераховується, коли змінюють αw */
-const still = () => { mkSim(); pulse(); sim(330); hear = 0; draw(); };
+/* спокійний режим: один усталений кадр із фронтом посеред кімнати */
+const still = () => { A.v = A.to; mkSim(); pulse(); sim(150); S.glow = 0; draw(); };
 if (calm) still();
-const io = new IntersectionObserver((en) => { S.vis = en[0].isIntersecting; if (S.vis && !S.raf && !calm) S.raf = requestAnimationFrame(frame); }, { rootMargin: '60% 0px' });
+const io = new IntersectionObserver((en) => { S.vis = en[0].isIntersecting; if (S.vis && !S.raf && !calm) S.raf = requestAnimationFrame(frame); }, { rootMargin: '40% 0px' });
 io.observe(stage);
 const vis = () => { if (document.hidden && S.raf) { cancelAnimationFrame(S.raf); S.raf = 0; S.last = 0; } else if (!document.hidden && S.vis && !S.raf && !calm) S.raf = requestAnimationFrame(frame); };
 document.addEventListener('visibilitychange', vis);
-/* клік або дотик: новий звук із цієї точки */
 const tap = (e) => {
   const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-  if (!inAir(x, y)) return; S.src = [x, y]; place(); pulse(); S.next = S.t + PULSE;
-  stage.classList.add('acs-used'); if (calm) still();
+  if (x < .02 || x > .98 || y < BAND + .04 || y > .97) return; S.src = [x, y]; S.user = true; pulse(); S.next = S.t + PULSE;
+  if (calm) still();
 };
 cv.addEventListener('pointerdown', tap);
-const rs = () => { drawGraph(); if (!S.raf) { try { resize(); } catch (e) {} if (calm) still(); else draw(); } };
+const rs = () => { if (!S.raf) { try { resize(); } catch (e) {} if (calm) still(); else draw(); } };
 window.addEventListener('resize', rs);
-this.acAw = () => { swap(); animGraph(); if (calm) still(); else if (!S.raf) { const t = () => { draw(); if (mixNow() < 1) requestAnimationFrame(t); }; t(); } };
-this.acOff = window.__acOff = () => { io.disconnect(); window.removeEventListener('resize', rs); document.removeEventListener('visibilitychange', vis); cv.removeEventListener('pointerdown', tap); gcv.removeEventListener('pointermove', gMove); gcv.removeEventListener('pointerleave', gOut); if (S.raf) cancelAnimationFrame(S.raf); };
+this.acAw = () => { A.to = AWv(); animNum(); if (calm) still(); };
+this.acOff = window.__acOff = () => { io.disconnect(); window.removeEventListener('resize', rs); document.removeEventListener('visibilitychange', vis); cv.removeEventListener('pointerdown', tap); if (S.raf) cancelAnimationFrame(S.raf); };
 }
 renderVals() {
 const s = this.state, quote = D.quote();
-const AW = [['c', 'Бетон', 0, 0, 'Голий бетон: стеля відбиває майже весь звук, і хвиля довго ходить кімнатою. '],
-  ['p', 'Plano', 0.35, 1022, 'HERADESIGN® Plano 25 мм, відступ 55 мм: αw 0,35 за паспортом. '],
-  ['m', 'Macro', 0.65, 1020, 'HERADESIGN® Macro 25 мм, відступ 55 мм: αw 0,65 за паспортом. '],
-  ['f', 'Fine 25', 0.75, 1019, 'HERADESIGN® Fine 25 мм, відступ 100 мм, вата 50 мм: αw 0,75 за паспортом. '],
-  ['F', 'Fine 35', 0.8, 1019, 'HERADESIGN® Fine 35 мм, відступ 200 мм, вата 50 мм: αw 0,80 за паспортом. ']];
+const AW = [['c', 'Бетон', 0, 0, 'Голий бетон відбиває майже весь звук'],
+  ['p', 'Plano', 0.35, 1022, 'HERADESIGN Plano 25 мм, відступ 55 мм · αw 0,35 за паспортом'],
+  ['m', 'Macro', 0.65, 1020, 'HERADESIGN Macro 25 мм, відступ 55 мм · αw 0,65 за паспортом'],
+  ['f', 'Fine 25', 0.75, 1019, 'HERADESIGN Fine 25 мм, вата 50 мм · αw 0,75 за паспортом'],
+  ['F', 'Fine 35', 0.8, 1019, 'HERADESIGN Fine 35 мм, вата 50 мм · αw 0,80 за паспортом']];
 const ua = (x) => x.toFixed(2).replace('.', ','), ua1 = (x) => x.toFixed(1).replace('.', ',');
 const rtOf = (aw) => 0.161 * 256 / (80 * Math.max(aw, 0.02) + 80 * 0.03 + 115.2 * 0.05);
 if (this._aw !== s.aw) { const first = this._aw === undefined; this._aw = s.aw; if (!first && this.acAw) setTimeout(() => this.acAw && this.acAw(), 0); }
@@ -401,15 +304,13 @@ DC.register("Page",Component);DC.template("Page", `
 <div class="acoh"><h2 id="acoh" data-lines>Як стеля гасить відлуння</h2>
 <p>Бетон і скло відбивають звук, тож він довго ходить приміщенням. Панелі на стелі забирають частину енергії кожної хвилі. Цю здатність позначають αw: від 0, коли все відбивається, до 1, коли все поглинається.</p></div>
 <figure class="aci">
-<div class="acs" data-keep><canvas class="acv" aria-label="Розріз кімнати: звукова хвиля відбивається від стін і гасне в панелях стелі"></canvas><span class="acl acl-src" aria-hidden="true">Джерело</span><span class="acl acl-ear" aria-hidden="true">Слухач</span>
-<div class="acr"><p class="acrk">Відлуння, RT60</p><p class="acrv"><span class="num acbig">{{rtText}}</span><small>с</small></p><p class="acr0 num">бетон {{rt0Text}} с</p></div>
-<p class="acs-hint">Торкніться кімнати, щоб звук пішов із цієї точки</p></div>
+<div class="acs" data-keep><canvas class="acv" aria-label="Розріз кімнати: звукова хвиля відбивається від стін і гасне в панелях стелі"></canvas>
+<div class="acr"><p class="acrv"><span class="num acbig">{{rtText}}</span><small>с</small></p><p class="acrk">відлуння в кімнаті 10 × 8 м · бетон {{rt0Text}} с</p></div></div>
 <figcaption class="acc">
-<fieldset class="acsg"><legend>Стеля</legend>
-<div class="acsg-r" style="--i: {{awI}}"><sc-for list="{{aws}}" as="a"><label class="acsg-o"><input type="radio" name="aw" value="{{a.k}}" checked="{{a.on}}" onChange="{{a.set}}"><span class="acsg-n">{{a.n}}</span><span class="acsg-v num">{{a.v}}</span></label></sc-for><i class="acsg-i" aria-hidden="true"></i></div>
-<p class="acd" aria-live="polite">{{awLine}}<sc-if value="{{awPid}}"><a class="tl" href="product-{{awPid}}.html">Сторінка товару` + AR + `</a></sc-if></p>
+<fieldset class="acsg"><legend class="vh">Стеля</legend>
+<div class="acsg-r" style="--i: {{awI}}"><sc-for list="{{aws}}" as="a"><label class="acsg-o"><input type="radio" name="aw" value="{{a.k}}" checked="{{a.on}}" onChange="{{a.set}}"><span class="acsg-n">{{a.n}}</span></label></sc-for><i class="acsg-i" aria-hidden="true"></i></div>
 </fieldset>
-<div class="acg" data-keep><canvas class="acgv" role="img" aria-label="Графік затухання звуку"></canvas></div>
+<p class="acd" aria-live="polite">{{awLine}}<sc-if value="{{awPid}}"><a class="tl" href="product-{{awPid}}.html">Товар` + AR + `</a></sc-if></p>
 </figcaption>
 </figure>
 <div class="acx"><p>Ілюстративна модель за формулою Себіна: приміщення 10 × 8 × 3,2 м, уся стеля в панелях, стіни бетонні (α 0,05), підлога 0,03, без меблів і людей. αw — одне число для всіх частот, тож це наближення; значення взято з паспортів HERADESIGN. Для вашого приміщення потрібен акустичний розрахунок.</p><a class="tl" href="assets/docs/heradesign-fine-datasheet.pdf" target="_blank" rel="noopener">Паспорт HERADESIGN Fine, PDF` + AR + `</a></div>
