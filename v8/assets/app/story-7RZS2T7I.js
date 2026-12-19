@@ -87,7 +87,7 @@ vWW = (modelMatrix * vec4(transformed, 1.)).xyz;`),_.fragmentShader=_.fragmentSh
         vec3 col = diffuseColor.rgb, P = vWW; float w = 0.; float Y = P.y;
         ${y}
         col += (h21(gl_FragCoord.xy) - .5) / 255.;
-        diffuseColor.rgb = col;`)},w.customProgramCacheKey=()=>m,w},ps=D("cast"),ms=D("floor",{only:["map"]}),Fr=zt({map:Le.map,color:"#2a3a34"},"hera",{tN:{value:Le.normalMap}},`
+        diffuseColor.rgb = col;`)},w.customProgramCacheKey=()=>m,w},ps=D("cast"),ms=D("floor",{only:["map"]}),Fr=zt({map:Le.map,color:"#436357"},"hera",{tN:{value:Le.normalMap}},`
     float x = P.x, wy = clamp(Y / 2.9, 0., 1.);
     vec2 pc = vec2(x / .6 + .5, Y / .6), id = floor(pc), sq = abs(fract(pc) - .5) * .6; float odd = mod(id.x + id.y, 2.);
     vec2 uu = (odd > .5 ? vec2(vMapUv.y, -vMapUv.x) : vMapUv) + vec2(h21(id), h21(id + 7.3)) * 3.;
@@ -103,6 +103,9 @@ vWW = (modelMatrix * vec4(transformed, 1.)).xyz;`),_.fragmentShader=_.fragmentSh
     float fy = fract(pc.y), fx = fract(pc.x), bev = smoothstep(.975, .992, fy) - .7 * smoothstep(.025, .008, fy) + .25 * (smoothstep(.975, .992, fx) - smoothstep(.025, .008, fx));
     float aoW = mix(.5, 1., smoothstep(0., .55, 3.25 - abs(x))) * mix(.55, 1., smoothstep(0., .4, Y - .05));
     col = (night * (1. + .55 * bev) + day * dk * (1. + .35 * bev) * mix(.72, 1., smoothstep(0., .3, 2.9 - Y))) * mix(.22, 1., joint) * aoW;
+    // \u0448\u0430\u0445\u0456\u0432\u043D\u0438\u0446\u044F: \u0447\u0435\u0440\u0435\u0437 \u043E\u0434\u043D\u0443 \u043F\u043B\u0438\u0442\u0443 \u0437\u0430\u0433\u043B\u0438\u0431\u043B\u0435\u043D\u0456 (\u0442\u0456\u043D\u044C \u043F\u0456\u0434 \u0432\u0435\u0440\u0445\u043D\u044C\u043E\u044E \u0442\u0430 \u043B\u0456\u0432\u043E\u044E \u043A\u0440\u043E\u043C\u043A\u043E\u044E), \u0440\u0435\u0448\u0442\u0430 \u0432\u0438\u0441\u0442\u0443\u043F\u0430\u044E\u0442\u044C; \u043A\u043E\u043B\u0456\u0440 \u0442\u043E\u0439 \u0441\u0430\u043C\u0438\u0439, \u0440\u0456\u0437\u043D\u0438\u0446\u044E \u0434\u0430\u0454 \u043B\u0438\u0448\u0435 \u0441\u0432\u0456\u0442\u043B\u043E
+    float inset = (1. - smoothstep(0., .22, 1. - fy)) * .5 + (1. - smoothstep(0., .16, fx)) * .35;
+    col *= mix(1.12, .86 * (1. - inset * .6), odd);
     col *= smoothstep(.028, .036, Y) * .92 + .08; // \u0442\u0456\u043D\u044C\u043E\u0432\u0438\u0439 \u0448\u043E\u0432 30 \u043C\u043C \u0431\u0456\u043B\u044F \u043F\u0456\u0434\u043B\u043E\u0433\u0438 \u0437\u0430\u043C\u0456\u0441\u0442\u044C \u043F\u043B\u0456\u043D\u0442\u0443\u0441\u0430`),gs=new g.Mesh(ds(je*2,3.7),Fr);gs.position.set(0,1.85,fs),Ht.add(gs);let xs=zt({map:ps.map,color:"#fbf8f3"},"cast",{tN:{value:ps.normalMap}},`
     float z = P.z, dy = 2.9 - Y; vec2 u2 = vMapUv * .41 + vec2(.37, .19); vec3 nn = mix(texture2D(tN, vMapUv).rgb, texture2D(tN, u2).rgb, .35) - .5;
     col = mix(col, texture2D(map, u2).rgb * diffuse, .4) * (.9 + .2 * fbm(vec2(z, Y) * .45)) * (1. - .06 * smoothstep(.5, 0., Y));
