@@ -79,7 +79,7 @@ DC.register("Header",Component);DC.template("Header",`
 </div></div>
 <sc-if value="{{menu}}"><div class="mm" role="dialog" aria-modal="true" aria-label="Меню">
 <div class="mmt"><span class="hbrand">Стильові рішення</span><button type="button" class="mm-x" aria-label="Закрити меню" onClick="{{menuClose}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
-<nav aria-label="Розділи каталогу" class="mml"><sc-for list="{{cats}}" as="c"><a href="catalog.html?cat={{c.id}}" data-cat="{{c.id}}"><img src="{{c.img}}" alt="" width="56" height="56"><span>{{c.n}}<small class="num">{{c.from}}</small></span><i class="num">{{c.cnt}}</i></a></sc-for></nav>
+<nav aria-label="Розділи каталогу" class="mml"><sc-for list="{{cats}}" as="c"><a href="catalog.html?cat={{c.id}}" data-cat="{{c.id}}"><img src="{{c.img}}" alt="" width="56" height="56" loading="lazy"><span>{{c.n}}<small class="num">{{c.from}}</small></span><i class="num">{{c.cnt}}</i></a></sc-for></nav>
 <div class="mmf"><a href="catalog.html?view=list" data-view="list" class="mmb">Прайс-лист</a><a href="index.html#acoustics" class="mmb">Акустика</a><a href="index.html#request" class="mmb">Розрахунок за планом</a><a href="tel:+380962756011" class="mmb mmp num">+38 096 275 60 11</a></div>
 </div></sc-if>
 </header>
