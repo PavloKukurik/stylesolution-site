@@ -46,7 +46,7 @@ const drawGraph = () => {
   const c = gcv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); const W = gS.w, H = gS.h;
   c.clearRect(0, 0, W, H);
   const padL = 48, padR = 4, padT = 22, padB = 22, T = 5, X = (t) => padL + (W - padL - padR) * t / T, Y = (db) => padT + (H - padT - padB) * (-db / 60);
-  const INK = 'rgba(238,234,226,.94)', INK2 = 'rgba(238,234,226,.62)', HAIR = 'rgba(238,234,226,.14)', GOLD = '#C9A55C';
+  const INK = 'rgba(238,234,226,.94)', INK2 = 'rgba(238,234,226,.66)', HAIR = 'rgba(201,165,92,.22)', GOLD = '#C9A55C';
   c.font = '12px "Fixel Text", system-ui, sans-serif'; c.lineWidth = 1;
   /* лише дві опорні лінії: 0 дБ і −60 дБ */
   c.strokeStyle = HAIR; for (const db of [0, -60]) { const y = Math.round(Y(db)) + .5; c.beginPath(); c.moveTo(padL, y); c.lineTo(W - padR, y); c.stroke(); }
@@ -114,7 +114,7 @@ const FS_DRAW = `#version 300 es
 precision highp float; in vec2 v; out vec4 o;
 uniform sampler2D s, tc, ta, tb; uniform float mixb, pan, aw, aspect, gain; uniform vec4 geo; uniform float wall; uniform vec2 ear; uniform float hear;
 vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }
-const vec3 WARM = vec3(.95, .76, .48);
+const vec3 WARM = vec3(.93, .74, .42);
 /* Розріз спокійний: плита й стіни тьмяним бетоном, повітря майже чорне, хвиля — тонкі теплі фронти одного кольору.
    Без бліків, ореолів, зерна й віньєтки: видно лише те, що рахує симуляція. */
 void main(){
@@ -125,20 +125,20 @@ void main(){
   float inX = step(wall, p.x) * step(p.x, 1. - wall);
   if (p.y < slab || inX < .5 || p.y > fl) {
     float l = dot(conc, vec3(.2126, .7152, .0722));
-    col = lin(vec3(.16, .16, .152)) * mix(.82, 1.12, smoothstep(.05, .45, l));
+    col = lin(vec3(.085, .15, .125)) * mix(.82, 1.12, smoothstep(.05, .45, l));
     float edge = inX < .5 ? min(abs(p.x - wall), abs(p.x - (1. - wall))) : (p.y < slab ? abs(p.y - slab) : abs(p.y - fl));
     col *= .75 + .25 * smoothstep(0., .01, edge);
   } else if (p.y < plen) {
-    col = vec3(.011);
+    col = vec3(.006, .02, .014);
     float hx = fract(p.x * 7. + .5); col += vec3(.11, .1, .085) * pan * (1. - smoothstep(0., .0022 * 7., abs(hx - .5)));
   } else {
     float sy = 1. - (p.y - plen) / (fl - plen), sx = (p.x - wall) / (1. - 2. * wall);
     float u = texture(s, vec2(sx, sy)).r * gain;
-    float a = smoothstep(.16, .95, abs(u) * .9); a *= a;
-    col = lin(vec3(.052, .054, .05));
+    float a = smoothstep(.1, .8, abs(u) * .9); a *= a;
+    col = lin(vec3(.071, .173, .133)) * .62;
     /* тонкі фронти плюс ледь помітне поле відлуння: у бетоні кімната ще довго «звучить», під панелями поле гасне за мить */
     float f = 1. - exp(-abs(u) * 2.6);
-    col += lin(WARM) * (a * (u > 0. ? 1. : .28) + .2 * f * f * (1. - smoothstep(.22, .6, abs(u) * .9)));
+    col += lin(WARM) * (a * (u > 0. ? 1.6 : .22) + .14 * f * f * (1. - smoothstep(.22, .6, abs(u) * .9)));
     if (p.y < band) {
       /* панелі: фактура матеріалу, вузькі шви між плитами, тонка світла кромка знизу */
       vec2 mu = vec2(p.x * aspect, p.y - plen) * 2.4;
@@ -147,9 +147,6 @@ void main(){
       vec3 pc = m * mix(.4, 1., gap) * .6 + lin(WARM) * smoothstep(band - .005, band, p.y) * .3;
       col = mix(col, pc, pan * (.86 - .3 * a * (1. - aw)));
     } else col *= 1. - .22 * pan * exp(-(p.y - band) * 60.);
-    vec2 e = (p - ear) * vec2(aspect, 1.); float de = length(e);
-    col += lin(vec3(.95, .94, .9)) * (1. - smoothstep(.003, .0055, abs(de - .015))) * .6;
-    col += lin(WARM) * (1. - smoothstep(.0, .011, abs(de - .027 - hear * .01))) * hear * .8;
   }
   col = col / (1. + col * .5) * 1.2;
   o = vec4(pow(max(col, 0.), vec3(1. / 2.2)), 1.);
@@ -265,18 +262,18 @@ this.acOff = window.__acOff = () => { io.disconnect(); window.removeEventListene
 }
 renderVals() {
 const s = this.state, quote = D.quote();
-const AW = [['c', 'Бетон', 0, 0, 'Голий бетон: стеля відбиває майже весь звук, і хвиля довго ходить кімнатою. '],
-  ['p', 'Plano', 0.35, 1022, 'HERADESIGN® Plano 25 мм, відступ 55 мм: αw 0,35 за паспортом. '],
-  ['m', 'Macro', 0.65, 1020, 'HERADESIGN® Macro 25 мм, відступ 55 мм: αw 0,65 за паспортом. '],
-  ['f', 'Fine 25', 0.75, 1019, 'HERADESIGN® Fine 25 мм, відступ 100 мм, вата 50 мм: αw 0,75 за паспортом. '],
-  ['F', 'Fine 35', 0.8, 1019, 'HERADESIGN® Fine 35 мм, відступ 200 мм, вата 50 мм: αw 0,80 за паспортом. ']];
+const AW = [['c', 'Бетон', 0, 0, 'Голий бетон відбиває майже весь звук. '],
+  ['p', 'Plano', 0.35, 1022, 'HERADESIGN Plano 25 мм, відступ 55 мм · αw 0,35 за паспортом. '],
+  ['m', 'Macro', 0.65, 1020, 'HERADESIGN Macro 25 мм, відступ 55 мм · αw 0,65 за паспортом. '],
+  ['f', 'Fine 25', 0.75, 1019, 'HERADESIGN Fine 25 мм, відступ 100 мм, вата 50 мм · αw 0,75 за паспортом. '],
+  ['F', 'Fine 35', 0.8, 1019, 'HERADESIGN Fine 35 мм, відступ 200 мм, вата 50 мм · αw 0,80 за паспортом. ']];
 const ua = (x) => x.toFixed(2).replace('.', ','), ua1 = (x) => x.toFixed(1).replace('.', ',');
 const rtOf = (aw) => 0.161 * 256 / (80 * Math.max(aw, 0.02) + 80 * 0.03 + 115.2 * 0.05);
 if (this._aw !== s.aw) { const first = this._aw === undefined; this._aw = s.aw; if (!first && this.acAw) setTimeout(() => this.acAw && this.acAw(), 0); }
 const hit = AW.find((a) => Math.abs(a[2] - s.aw) < 0.001) || AW[4];
 const v = {
   qn: quote.length, accent: this.props.accent ?? '#C3A475',
-  aws: AW.map((a) => ({ k: a[0], n: a[1], v: a[2] ? ua(a[2]) : '—', on: hit === a, set: () => this.setState({ aw: a[2] }) })),
+  aws: AW.map((a) => ({ k: a[0], n: a[1], v: a[2] ? ua(a[2]) : '—', rt: ua1(rtOf(a[2])), on: hit === a, set: () => this.setState({ aw: a[2] }) })),
   awI: AW.indexOf(hit), awLine: hit[4], awPid: hit[3] || '',
   rtText: ua1(rtOf(s.aw)), rt0Text: ua1(rtOf(0)),
 };
@@ -401,12 +398,12 @@ DC.register("Page",Component);DC.template("Page", `
 <div class="acoh"><h2 id="acoh" data-lines>Як стеля гасить відлуння</h2>
 <p>Бетон і скло відбивають звук, тож він довго ходить приміщенням. Панелі на стелі забирають частину енергії кожної хвилі. Цю здатність позначають αw: від 0, коли все відбивається, до 1, коли все поглинається.</p></div>
 <figure class="aci">
-<div class="acs" data-keep><canvas class="acv" aria-label="Розріз кімнати: звукова хвиля відбивається від стін і гасне в панелях стелі"></canvas><span class="acl acl-src" aria-hidden="true">Джерело</span><span class="acl acl-ear" aria-hidden="true">Слухач</span>
+<div class="acs" data-keep><canvas class="acv" aria-label="Розріз кімнати: звукова хвиля відбивається від стін і гасне в панелях стелі"></canvas>
 <div class="acr"><p class="acrk">Відлуння, RT60</p><p class="acrv"><span class="num acbig">{{rtText}}</span><small>с</small></p><p class="acr0 num">бетон {{rt0Text}} с</p></div>
-<p class="acs-hint">Торкніться кімнати, щоб звук пішов із цієї точки</p></div>
+</div>
 <figcaption class="acc">
-<fieldset class="acsg"><legend>Стеля</legend>
-<div class="acsg-r" style="--i: {{awI}}"><sc-for list="{{aws}}" as="a"><label class="acsg-o"><input type="radio" name="aw" value="{{a.k}}" checked="{{a.on}}" onChange="{{a.set}}"><span class="acsg-n">{{a.n}}</span><span class="acsg-v num">{{a.v}}</span></label></sc-for><i class="acsg-i" aria-hidden="true"></i></div>
+<fieldset class="acsg"><legend>Оберіть стелю</legend>
+<div class="acsg-r" style="--i: {{awI}}"><sc-for list="{{aws}}" as="a"><label class="acsg-o"><input type="radio" name="aw" value="{{a.k}}" checked="{{a.on}}" onChange="{{a.set}}"><span class="acsg-n">{{a.n}}</span><span class="acsg-v num">{{a.rt}} с</span></label></sc-for><i class="acsg-i" aria-hidden="true"></i></div>
 <p class="acd" aria-live="polite">{{awLine}}<sc-if value="{{awPid}}"><a class="tl" href="product-{{awPid}}.html">Сторінка товару` + AR + `</a></sc-if></p>
 </fieldset>
 <div class="acg" data-keep><canvas class="acgv" role="img" aria-label="Графік затухання звуку"></canvas></div>
