@@ -20,10 +20,10 @@
 <link rel="preload" href="assets/fonts/fixel-text-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ss-display-300.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(d){d.classList.add('hero-dark');try{var g=document.createElement('canvas').getContext('webgl2');if(!g)d.classList.add('no-gl');else{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('ldr-on');setTimeout(function(){d.classList.remove('ldr-on')},7000)}var x=g.getExtension('WEBGL_lose_context');x&&x.loseContext()}}catch(e){d.classList.add('no-gl')}})(document.documentElement)</script>
-<link rel="stylesheet" href="assets/css/system.css?v=202612191602">
-<link rel="stylesheet" href="assets/css/home.css?v=202612191602">
-<link rel="stylesheet" href="assets/css/shop.css?v=202612191602">
-<link rel="stylesheet" href="assets/css/ui.css?v=202612191602">
+<link rel="stylesheet" href="assets/css/system.css?v=202612191607">
+<link rel="stylesheet" href="assets/css/home.css?v=202612191607">
+<link rel="stylesheet" href="assets/css/shop.css?v=202612191607">
+<link rel="stylesheet" href="assets/css/ui.css?v=202612191607">
 </head>
 <body>
 <a class="skip" href="#main">Перейти до вмісту</a>
@@ -101,13 +101,15 @@
 <div class="acoh"><h2 id="acoh" data-lines>Як стеля гасить відлуння</h2>
 <p>Бетон і скло відбивають звук, тож він довго ходить приміщенням. Панелі на стелі забирають частину енергії кожної хвилі. Цю здатність позначають αw: від 0, коли все відбивається, до 1, коли все поглинається.</p></div>
 <figure class="aci">
-<div class="acs" data-keep><canvas class="acv" aria-label="Розріз кімнати: звукова хвиля відбивається від стін і гасне в панелях стелі"></canvas>
-<div class="acr"><p class="acrv"><span class="num acbig">0,6</span><small>с</small></p><p class="acrk">відлуння в кімнаті 10 × 8 м · бетон 4,2 с</p></div></div>
+<div class="acs" data-keep><canvas class="acv" aria-label="Розріз кімнати: звукова хвиля відбивається від стін і гасне в панелях стелі"></canvas><span class="acl acl-src" aria-hidden="true">Джерело</span><span class="acl acl-ear" aria-hidden="true">Слухач</span>
+<div class="acr"><p class="acrk">Відлуння, RT60</p><p class="acrv"><span class="num acbig">0,6</span><small>с</small></p><p class="acr0 num">бетон 4,2 с</p></div>
+<p class="acs-hint">Торкніться кімнати, щоб звук пішов із цієї точки</p></div>
 <figcaption class="acc">
-<fieldset class="acsg"><legend class="vh">Стеля</legend>
-<div class="acsg-r" style="--i: 4"><label class="acsg-o"><input type="radio" name="aw" value="c"><span class="acsg-n">Бетон</span></label><label class="acsg-o"><input type="radio" name="aw" value="p"><span class="acsg-n">Plano</span></label><label class="acsg-o"><input type="radio" name="aw" value="m"><span class="acsg-n">Macro</span></label><label class="acsg-o"><input type="radio" name="aw" value="f"><span class="acsg-n">Fine 25</span></label><label class="acsg-o"><input type="radio" name="aw" value="F" checked><span class="acsg-n">Fine 35</span></label><i class="acsg-i" aria-hidden="true"></i></div>
+<fieldset class="acsg"><legend>Стеля</legend>
+<div class="acsg-r" style="--i: 4"><label class="acsg-o"><input type="radio" name="aw" value="c"><span class="acsg-n">Бетон</span><span class="acsg-v num">—</span></label><label class="acsg-o"><input type="radio" name="aw" value="p"><span class="acsg-n">Plano</span><span class="acsg-v num">0,35</span></label><label class="acsg-o"><input type="radio" name="aw" value="m"><span class="acsg-n">Macro</span><span class="acsg-v num">0,65</span></label><label class="acsg-o"><input type="radio" name="aw" value="f"><span class="acsg-n">Fine 25</span><span class="acsg-v num">0,75</span></label><label class="acsg-o"><input type="radio" name="aw" value="F" checked><span class="acsg-n">Fine 35</span><span class="acsg-v num">0,80</span></label><i class="acsg-i" aria-hidden="true"></i></div>
+<p class="acd" aria-live="polite">HERADESIGN® Fine 35 мм, відступ 200 мм, вата 50 мм: αw 0,80 за паспортом. <a class="tl" href="product-1019.html">Сторінка товару<svg class="ar" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></a></p>
 </fieldset>
-<p class="acd" aria-live="polite">HERADESIGN Fine 35 мм, вата 50 мм · αw 0,80 за паспортом<a class="tl" href="product-1019.html">Товар<svg class="ar" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></a></p>
+<div class="acg" data-keep><canvas class="acgv" role="img" aria-label="Графік затухання звуку"></canvas></div>
 </figcaption>
 </figure>
 <div class="acx"><p>Ілюстративна модель за формулою Себіна: приміщення 10 × 8 × 3,2 м, уся стеля в панелях, стіни бетонні (α 0,05), підлога 0,03, без меблів і людей. αw — одне число для всіх частот, тож це наближення; значення взято з паспортів HERADESIGN. Для вашого приміщення потрібен акустичний розрахунок.</p><a class="tl" href="assets/docs/heradesign-fine-datasheet.pdf" target="_blank" rel="noopener">Паспорт HERADESIGN Fine, PDF<svg class="ar" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></a></div>
@@ -174,13 +176,13 @@
 </div>
 <noscript><p>Для кошика й форм потрібен увімкнений JavaScript. Телефонуйте: <a href="tel:+380962756011">+38 096 275 60 11</a>.</p></noscript>
 <script>window.SS_PAGE = 'home';</script>
-<script src="assets/js/config.js?v=202612191602"></script>
-<script src="assets/js/site.js?v=202612191602"></script>
-<script src="assets/js/products.js?v=202612191602"></script>
-<script src="assets/js/dc-lite.js?v=202612191602"></script>
-<script src="assets/js/header.js?v=202612191602"></script>
-<script src="assets/js/home.js?v=202612191602"></script>
+<script src="assets/js/config.js?v=202612191607"></script>
+<script src="assets/js/site.js?v=202612191607"></script>
+<script src="assets/js/products.js?v=202612191607"></script>
+<script src="assets/js/dc-lite.js?v=202612191607"></script>
+<script src="assets/js/header.js?v=202612191607"></script>
+<script src="assets/js/home.js?v=202612191607"></script>
 <script>DC.mount('#app', 'Page');</script>
-<script type="module" src="assets/app/ui.js?v=202612191602"></script>
+<script type="module" src="assets/app/ui.js?v=202612191607"></script>
 </body>
 </html>
