@@ -87,13 +87,13 @@ vWW = (modelMatrix * vec4(transformed, 1.)).xyz;`),_.fragmentShader=_.fragmentSh
         vec3 col = diffuseColor.rgb, P = vWW; float w = 0.; float Y = P.y;
         ${y}
         col += (h21(gl_FragCoord.xy) - .5) / 255.;
-        diffuseColor.rgb = col;`)},w.customProgramCacheKey=()=>m,w},ps=D("cast"),ms=D("floor",{only:["map"]}),Fr=zt({map:Le.map,color:"#36574e"},"hera",{tN:{value:Le.normalMap}},`
+        diffuseColor.rgb = col;`)},w.customProgramCacheKey=()=>m,w},ps=D("cast"),ms=D("floor",{only:["map"]}),Fr=zt({map:Le.map,color:"#2a3a34"},"hera",{tN:{value:Le.normalMap}},`
     float x = P.x, wy = clamp(Y / 2.9, 0., 1.);
     vec2 pc = vec2(x / .6 + .5, Y / .6), id = floor(pc), sq = abs(fract(pc) - .5) * .6; float odd = mod(id.x + id.y, 2.);
     vec2 uu = (odd > .5 ? vec2(vMapUv.y, -vMapUv.x) : vMapUv) + vec2(h21(id), h21(id + 7.3)) * 3.;
     vec3 nt = texture2D(tN, uu).rgb - .5; vec2 ns = odd > .5 ? vec2(-nt.y, nt.x) : nt.xy;
     // \u0448\u0430\u0445\u0456\u0432\u043D\u0438\u0446\u044F: \u043F\u043B\u0438\u0442\u0438 \u0444\u0430\u0440\u0431\u043E\u0432\u0430\u043D\u0456 \u0432 \u0433\u043B\u0438\u0431\u043E\u043A\u0438\u0439 \u0437\u0435\u043B\u0435\u043D\u0438\u0439, \u0441\u0443\u0441\u0456\u0434\u043D\u0456 \u0432\u0456\u0434\u0440\u0456\u0437\u043D\u044F\u044E\u0442\u044C\u0441\u044F \u043D\u0430\u043F\u0440\u044F\u043C\u043A\u043E\u043C \u0432\u043E\u043B\u043E\u043A\u043E\u043D \u0456 \u043D\u0430 \u043F\u0456\u0432 \u0442\u043E\u043D\u0443
-    col = texture2D(map, uu).rgb * diffuse * mix(1.12, .7, odd) * (.97 + .06 * h21(id + 3.1));
+    col = texture2D(map, uu).rgb * diffuse * 1.;
     float joint = smoothstep(.0015, .006, .3 - sq.x) * smoothstep(.0015, .006, .3 - sq.y);
     w = (.1 + .85 * pow(wy, 2.6) + .22 * exp(-(2.9 - Y) * 9.)) * (.45 + .55 * exp(-x * x / 4.)) + .05 * exp(-Y * 2.5);
     vec3 night = col * 1.45 * w * max(0., 1. + ns.y * 3.2 * (.4 + wy)) * lv;
