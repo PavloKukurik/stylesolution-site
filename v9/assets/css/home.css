@@ -162,7 +162,7 @@ html.ldr-on #app .hero-b > * { opacity: 0; }
 .aci { margin: var(--s7) 0 0; overflow: hidden; border-radius: var(--r); background: var(--charcoal); color: var(--on-dark); }
 .acs { position: relative; aspect-ratio: 21 / 8; background: var(--charcoal); }
 .acv { position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: pan-y; }
-.acs.acs-still { background: var(--charcoal) url(../img/aco-still.webp) center / cover no-repeat; } .acs.acs-still .acv { display: none; }
+.acs.acs-still { background: var(--charcoal) url(../img/aco-film.webp) center / cover no-repeat; } .acs.acs-still .acv { display: none; }
 .acr { position: absolute; left: calc(2.2% + var(--s5)); top: calc(20% + var(--s5)); display: grid; gap: var(--s1); pointer-events: none; }
 .acr p { margin: 0; }
 .acrk { font: 500 var(--f-meta)/1.4 var(--txt); color: var(--on-dark-2); }
@@ -199,7 +199,7 @@ html.ldr-on #app .hero-b > * { opacity: 0; }
 .wavb { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--s5) var(--s7); align-items: end; margin-top: var(--s6); pointer-events: auto; }
 .wavb p { max-width: 44ch; font-size: var(--f-body); line-height: 1.6; color: var(--on-dark-2); }
 .wavb .acts { justify-content: flex-end; } .wav .tl { color: var(--on-dark); } .wav .tl::before { background: var(--gold); }
-.no-gl .wav, .wav.gl-fail { background: var(--charcoal) url(../img/wave-still.webp) center / cover no-repeat; }
+.no-gl .wav, .wav.gl-fail { background: var(--charcoal) url(../img/wave-film.webp) center / cover no-repeat; }
 
 /* ---------- 09. Колекція: редакторська сітка з фото ---------- */
 .idx { background: var(--ivory); }
@@ -319,7 +319,7 @@ html.ldr-on #app .hero-b > * { opacity: 0; }
 
 /* 3D не запустилось (шейдер не зібрався або контекст втрачено): нерухомий кадр тієї самої сцени */
 .gl-fail canvas.stage { visibility: hidden; }
-.no-gl .labs, .lab.gl-fail .labs { background: url(../img/lab-still.webp) center / contain no-repeat; }
+.no-gl .labs, .lab.gl-fail .labs { background: var(--charcoal) url(../img/lab-film.webp) center / cover no-repeat; }
 .no-gl .labs::before, .lab.gl-fail .labs::before { display: none; }
 
 /* ---------- Перший кадр: візуалізація інтер'єру, що розчиняється в 3D-історії ---------- */
@@ -330,6 +330,8 @@ html.ldr-on #app .hero-b > * { opacity: 0; }
 .film img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform: scale(calc(1 + var(--f) * .14)); transform-origin: 50% 30%; will-change: transform; }
 /* затінок нічного тону під заголовком: лише прозорість одного кольору, без переходу між відтінками */
 .film::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(15, 29, 25, .72), rgba(15, 29, 25, 0) 52%), linear-gradient(90deg, rgba(15, 29, 25, .5), rgba(15, 29, 25, 0) 48%); }
+.film-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; opacity: 0; transform: scale(calc(1 + var(--f) * .14)); transform-origin: 50% 30%; transition: opacity 1.6s var(--ease); will-change: transform, opacity; }
+.film-v.on { opacity: 1; }
 .film-s { position: absolute; z-index: 2; left: 18%; right: 18%; top: 50%; height: 1px; background: var(--gold); transform: scaleX(0); opacity: 0; }
 .film-l { position: absolute; z-index: 1; top: -10%; bottom: 40%; left: 0; width: 38%; background: linear-gradient(100deg, rgba(255, 236, 200, 0), rgba(255, 236, 200, .16) 50%, rgba(255, 236, 200, 0)); opacity: 0; }
 html.film-in .film picture { clip-path: inset(49.8% 0 49.8% 0); }
@@ -337,4 +339,11 @@ html.film-in #app .hero h1 .ln > span { transform: translateY(108%); }
 html.film-in #app .hero-b > * { opacity: 0; }
 .film-c { position: absolute; z-index: 3; right: max(var(--gut), calc((100vw - var(--max)) / 2 + var(--gut))); top: calc(73px + var(--s5)); margin: 0; font: 400 var(--f-meta)/1.4 var(--txt); color: var(--on-dark-3); opacity: calc(1 - clamp(0, var(--p, 0) / .02, 1)); pointer-events: none; }
 .no-gl .film, .flat .film { --f: 0; bottom: auto; height: 100vh; height: 100svh; }
-@media (prefers-reduced-motion: reduce) { .film img { transform: none; } .film-l, .film-s { display: none; } }
+@media (prefers-reduced-motion: reduce) { .film img { transform: none; } .film-l, .film-s, .film-v { display: none; } }
+
+/* План на кальці в розрахунку: кадр-візуалізація, тихий підпис у кутку */
+.rqi { position: relative; margin: var(--s7) 0 0; aspect-ratio: 3 / 2; overflow: hidden; background: var(--charcoal); }
+.rqi img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+.rqi:hover img { transform: scale(1.02); }
+.rqi figcaption { position: absolute; right: var(--s3); bottom: var(--s3); font: 400 12px/1.4 var(--txt); color: var(--on-dark-3); }
+@media (prefers-reduced-motion: reduce) { .rqi img { transition: none; } .rqi:hover img { transform: none; } }

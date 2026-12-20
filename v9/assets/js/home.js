@@ -318,7 +318,7 @@ DC.register("Page",Component);DC.template("Page", `
 <div class="pin">
 <div class="sheet" aria-hidden="true"></div><div class="sheetl" aria-hidden="true"></div><div class="ledg" aria-hidden="true"></div>
 <canvas class="stage" aria-hidden="true"></canvas>
-<div class="film" aria-hidden="true"><picture><source media="(max-width: 760px)" srcset="assets/img/hero-film-m.webp" width="1080" height="1920"><img src="assets/img/hero-film.webp" alt="" width="2400" height="1350" fetchpriority="high" decoding="async"></picture><i class="film-l"></i><i class="film-s"></i></div>
+<div class="film" aria-hidden="true"><picture><source media="(max-width: 760px)" srcset="assets/img/hero-film-m.webp" width="1080" height="1920"><img src="assets/img/hero-film.webp" alt="" width="2400" height="1350" fetchpriority="high" decoding="async"></picture><video class="film-v" muted playsinline loop preload="none" disablepictureinpicture tabindex="-1"></video><i class="film-l"></i><i class="film-s"></i></div>
 <p class="film-c">Візуалізація</p>
 <div class="cap hero" data-from="-1" data-to=".062">
 <h1><span class="ln"><span>Архітектурні стелі</span></span> <span class="ln"><span>для тихих приміщень</span></span></h1>
@@ -395,7 +395,8 @@ DC.register("Page",Component);DC.template("Page", `
 <div class="sh"><span class="num">10</span><span>Розрахунок</span><span class="sh-m">Відповідаємо в робочий день</span></div>
 <div class="rql"><h2 id="rqh" data-lines>Розрахунок за планом</h2>
 <ol><li><b class="num">1</b>Ви надсилаєте план або площу й тип приміщення.</li><li><b class="num">2</b>Менеджер телефонує й уточнює висоту, комунікації та світло.</li><li><b class="num">3</b>Отримуєте розрахунок матеріалів і ціну.</li></ol>
-<p class="rqc"><span>Або телефонуйте</span><a href="tel:+380962756011" class="num">+38 096 275 60 11</a></p></div>
+<p class="rqc"><span>Або телефонуйте</span><a href="tel:+380962756011" class="num">+38 096 275 60 11</a></p>
+<figure class="rqi"><img src="assets/img/plan-film.webp" alt="План приміщення на кальці, зразки рейки й панелі HERADESIGN" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Візуалізація</figcaption></figure></div>
 <div class="rqr">
 <sc-if value="{{sentOk}}"><div class="okp" role="status" tabindex="-1"><h3>Заявку надіслано</h3><p>Менеджер зателефонує на номер {{sentPhone}}, щоб уточнити деталі.</p><button type="button" class="tl" onClick="{{again}}">Надіслати ще одну</button></div></sc-if>
 <sc-if value="{{sentLocal}}"><div class="okp" role="status" tabindex="-1"><h3>Лишився один крок</h3><p>Заявку сформовано, але сайт поки не передає її менеджеру сам. Надішліть її повідомленням або зателефонуйте, і менеджер одразу візьме її в роботу.</p><div class="acts"><a class="b b1 b-inv" href="{{sms}}"><span class="rl"><span>Надіслати SMS</span></span></a><a class="tl num" href="tel:+380962756011">+38 096 275 60 11</a></div><button type="button" class="tl" onClick="{{again}}">Заповнити ще одну заявку</button></div></sc-if>
