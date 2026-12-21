@@ -1,0 +1,9 @@
+.taste-skill/
+.DS_Store
+node_modules/
+dist/
+local/admin.html
+.dev.vars
+.env
+.wrangler/
+local/admin.min.css

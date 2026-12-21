@@ -1,0 +1,36 @@
+/* Технологія: темні «таблиці» зі сценами на паперовій сторінці, керування поруч у чорнилі. */
+.th { align-items: end; padding: 56px 0 72px; } .th h1 { grid-column: 1 / 7; } .th p { grid-column: 7 / 12; } .lead { grid-column: 5 / 10; margin-bottom: 40px; }
+section[id] { scroll-margin-top: 40px; }
+
+/* ---------- Зразок ---------- */
+.labw { row-gap: 12px; align-items: stretch; } .labs { grid-column: 1 / 9; position: relative; min-height: 680px; background: var(--charcoal); color: var(--on-dark); } .labp { grid-column: 9 / -1; display: grid; grid-template-rows: auto 1fr auto; gap: 24px; } .labw > .demo { grid-column: 1 / 9; }
+.labp { align-content: start; }
+.lab .stage { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; } .lab.grab .stage, .grab .stage { cursor: grabbing; } .labs :focus-visible { outline-color: var(--gold); outline-offset: -4px; }
+.labn b { position: absolute; bottom: 20px; left: 0; width: 50%; text-align: center; font: 400 14px/1.3 var(--txt); color: var(--on-dark-2); opacity: 0; } .labn b + b { left: 50%; } .cmp .labn b { opacity: 1; }
+.labz { position: absolute; left: 20px; top: 20px; display: flex; } .labz button { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -1px; padding: 0; border: 1px solid rgba(238, 234, 226, .3); background: none; color: inherit; cursor: pointer; transition: background-color .2s, color .2s; } .labz button:hover { background: var(--on-dark); color: var(--ink); } .labz path { fill: none; stroke: currentColor; stroke-width: 1.2; }
+.labt { position: relative; display: grid; border-top: 1px solid var(--ink); } .labt > i { display: none; }
+.labt button { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; color: var(--ink-3); cursor: pointer; transition: color .2s; } .labt button:hover, .labt button[aria-selected="true"] { color: var(--ink); } .labt button[aria-selected="true"]::after { content: ''; width: 28px; height: 1px; background: var(--gold-ink); }
+.labo { display: grid; align-content: start; gap: 20px; } .labo legend { margin-bottom: 4px; font-weight: 400; color: var(--ink-3); }
+.segs { display: flex; flex-wrap: wrap; gap: 0 20px; } .segs button { min-width: 24px; height: 44px; padding: 0; border: 0; background: none; font-size: 14px; color: var(--ink-2); cursor: pointer; text-underline-offset: 6px; text-decoration-thickness: 1px; } .segs button:hover { text-decoration: underline; } .segs button[aria-pressed="true"] { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--gold-ink); text-decoration-thickness: 2px; }
+.sws { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; } .sws button { min-height: 44px; padding: 0; border: 0; background: none; font-size: 12px; line-height: 1.2; color: var(--ink-3); text-align: left; cursor: pointer; overflow-wrap: anywhere; } .sws i { display: block; height: 32px; margin-bottom: 6px; outline: 1px solid var(--line-2); outline-offset: -1px; } .sws i.wd { background: url(../img/oak-chip.webp) center / cover; } .sws button[aria-pressed="true"] { color: var(--ink); } .sws button[aria-pressed="true"] i { outline: 2px solid var(--ink); outline-offset: 2px; }
+.labi { display: grid; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); } .labi ul { font-size: 14px; line-height: 1.5; color: var(--ink-2); } .labi li:first-child { margin-bottom: 4px; font: 300 var(--f24)/1.2 var(--dis); color: var(--ink); } .labi .b { width: 100%; } .labi .acts { gap: 0 24px; }
+.no-gl .labp, .gl-fail .labp, .no-gl .labz, .gl-fail .labz { display: none; } .no-gl .labs, .gl-fail .labs { grid-column: 1 / -1; background: var(--charcoal) url(../img/lab-film.webp) center / cover no-repeat; } .gl-fail canvas.stage { visibility: hidden; }
+
+/* ---------- Акустика ---------- */
+.acs { position: relative; aspect-ratio: 21 / 8; background: var(--charcoal); color: var(--on-dark); } .acv { position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: pan-y; }
+.acs.acs-still { background: var(--charcoal) url(../img/aco-film.webp) center / cover no-repeat; } .acs.acs-still .acv { display: none; }
+.acr { position: absolute; left: calc(2.2% + 24px); top: calc(20% + 20px); pointer-events: none; } .acrk { font-size: 14px; color: var(--on-dark-2); } .acrv { display: flex; align-items: baseline; gap: 8px; font: 300 var(--f88)/1 var(--dis); letter-spacing: -.022em; } .acrv small { font: 400 17px/1 var(--txt); letter-spacing: 0; color: var(--on-dark-2); }
+.acsg-r { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 20px; margin-top: 12px; } .acsg-o { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 14px 0; border-top: 1px solid var(--line-2); color: var(--ink-3); cursor: pointer; transition: color .2s; }
+.acsg-o input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; -webkit-appearance: none; border: 0; cursor: pointer; } .acsg-o:hover, .acsg-o:has(input:checked) { color: var(--ink); } .acsg-o:has(input:checked) { border-color: var(--gold-ink); box-shadow: inset 0 1px var(--gold-ink); } .acsg-o input:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: -2px; } .acsg-n { font-weight: 500; } .acsg-v { font-size: 14px; }
+.acd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; min-height: 44px; border-top: 1px solid var(--line); font-size: 14px; } .aci figcaption { max-width: 100ch; }
+
+/* ---------- Хвиля ---------- */
+.wavs { position: relative; height: min(72vh, 680px); min-height: 420px; margin-bottom: 12px; overflow: hidden; background: var(--charcoal); touch-action: pan-y; } .wavs .stage { position: absolute; inset: 0; width: 100%; height: 100%; } .no-gl .wavs, .gl-fail .wavs { background: var(--charcoal) url(../img/wave-film.webp) center / cover no-repeat; } .lnk { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 1180px) and (min-width: 900px) { .labs, .labw > .demo { grid-column: 1 / 8; } .labp { grid-column: 8 / -1; } }
+@media (max-width: 899px) {
+  .th { display: block; padding: 32px 0 48px; } .th p { margin-top: 16px; } .lead { grid-column: 1 / -1; margin-bottom: 24px; }
+  .labw { display: block; } .labs { height: 56vh; min-height: 380px; } .labw > .demo { margin-top: 12px; } .labp { margin-top: 20px; } .sws { max-width: 420px; }
+  .labw { display: flex; flex-direction: column; } .labw > .demo { order: 1; } .labp { order: 2; } .labs { flex: none; }
+}
+@media (max-width: 760px) { .labt { grid-template-columns: 1fr 1fr; column-gap: 20px; } .acs { aspect-ratio: 4 / 5; } .acr { left: 20px; } .acsg-r { column-gap: 8px; } .acsg-o { display: grid; gap: 2px; font-size: 14px; } .wavs { height: 60vh; } }

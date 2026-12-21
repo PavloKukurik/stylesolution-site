@@ -1,0 +1,8 @@
+/* Обʼєкти: великий кадр, таблиця фактів, два кадри деталей; далі короткі записи, що чергують сторону. */
+.oh { align-items: end; padding: 56px 0 72px; } .oh h1 { grid-column: 1 / 7; } .oh p { grid-column: 7 / 12; }
+.pg figure img { display: block; width: 100%; height: 100%; object-fit: cover; } .o-main { aspect-ratio: 2 / 1; }
+.ob { margin: 40px 0 72px; } .of { grid-column: 1 / 5; padding-right: 20px; } .ot { grid-column: 5 / 11; } .ot p { margin: 8px 0 28px; max-width: 58ch; } .ot p:last-child { margin-bottom: 0; } .tb a { text-decoration: underline; text-underline-offset: 3px; }
+.od { align-items: end; } .d1 { grid-column: 1 / 5; aspect-ratio: 4 / 5; } .d2 { grid-column: 5 / -1; aspect-ratio: 3 / 2; }
+.oc { align-items: end; } .o-c { grid-column: 5 / -1; grid-row: 1; aspect-ratio: 3 / 2; } .oc .of { grid-column: 1 / 5; grid-row: 1; } .oc-r .o-c { grid-column: 1 / 9; } .oc-r .of { grid-column: 9 / -1; padding: 0; }
+.oz .gr { align-items: center; padding-top: 24px; border-top: 1px solid var(--ink); } .oz h2 { grid-column: 1 / 8; } .oz .gr > div { grid-column: 8 / -1; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px 32px; }
+@media (max-width: 899px) { .oh { display: block; padding: 32px 0 48px; } .oh p { margin-top: 16px; } .o-main, .d2, .o-c { aspect-ratio: 4 / 3; } .ob, .od, .oc, .oz .gr { display: block; } .ob { margin: 24px 0 48px; } .of { padding: 0; } .ot { margin-top: 32px; } .d2 { margin-top: 12px; } .oc .of { margin-top: 24px; } .oz .gr > div { justify-content: flex-start; margin-top: 24px; } }
