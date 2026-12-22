@@ -1,0 +1,94 @@
+/* Спільні правила магазину: картка товару, кнопка запиту, каталог, товар, запит.
+   Шрифти, кольори, кнопки, шапка й підвал — у system.css. */
+/* Картка товару: без відблиску й нахилу; на наведення реагує лише фото (див. polish.css) */
+.qb { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--ink); border-radius: var(--r); background: transparent; color: var(--ink); cursor: pointer; transition: background-color .25s, color .25s, transform .25s var(--out); }
+.qb:hover { background: var(--ink); color: var(--sheet); } .qb:active { transform: scale(.94); } .qb.on { background: var(--green); border-color: var(--green); color: var(--sheet); }
+.qb path { transition: stroke-dashoffset .4s var(--out), opacity .2s; } .qb .qcheck { fill: none; transform: none !important; opacity: 0 !important; stroke-dasharray: 24; stroke-dashoffset: 24; } .qb .qplus { opacity: 1; }
+.qb.on .qcheck { opacity: 1 !important; stroke-dashoffset: 0; } .qb.on .qplus { opacity: 0; }
+.demo { margin: 0; font: 13px/1.45 var(--txt); color: var(--mute); }
+@media (prefers-reduced-motion: reduce) { .b::before, .rl > span, .rl::after, .ar, .mg, .mgc, .mm, .mml a { transition: none !important; animation: none !important; } }
+
+
+
+/* ===== Система 2: спільна шкала заголовків, каталог, товар, запит ===== */
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Заголовки. Великі розділи головної, h1 каталогу, запиту й 404 мають один розмір */
+.idx h2, .lab h2, .pick h2, .pri h2, .aco h2, .gal h2, .wav h2, .rq h2, .sayt,
+.hl1:not(.pside .hl1), .cart-h1, body > main > .wrap > h1, main h1:not(.hero h1):not(.pside h1) { font-size: var(--fs-1) !important; line-height: 1.02 !important; letter-spacing: -.022em !important; font-weight: 300 !important; }
+.pside .hl1, .wrap.sec > h2 { font-size: var(--fs-2) !important; line-height: 1.06 !important; letter-spacing: -.018em !important; font-weight: 300 !important; }
+.cghn, .sgh { font-family: var(--dis); font-size: var(--fs-3) !important; line-height: 1.12 !important; letter-spacing: -.012em !important; font-weight: 400 !important; }
+.cname, .cc .cname, .cc:nth-child(9n+5) .cname, .cc.feat .cname, .pgrid h3, .pcb h3 { font-family: var(--txt) !important; font-size: var(--fs-h4) !important; line-height: 1.25 !important; letter-spacing: -.01em !important; font-weight: 500 !important; }
+.hl1 span { animation-duration: .8s; }
+
+/* Каталог: розділи як тихий текстовий ряд, а не вісім фото над товарами */
+@media (max-width: 900px) {
+  /* один ряд, що гортається пальцем; м'яке згасання справа підказує, що далі є ще пункти */
+  .ctiles, .mchips { display: flex !important; flex-wrap: nowrap !important; gap: 8px; overflow-x: auto !important; scrollbar-width: none; margin: 24px -20px 0 !important; padding: 0 20px 2px !important; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .ctiles::-webkit-scrollbar, .mchips::-webkit-scrollbar { display: none; }
+  .ctile, .fchip { flex: none; }
+  .ctile { aspect-ratio: auto !important; height: 40px; padding: 0 14px !important; border: 1px solid var(--line) !important; background: transparent !important; color: var(--ink) !important; transform: none !important; box-shadow: none !important; display: inline-flex !important; align-items: center; }
+  .ctile img, .ctile::after, .ctc { display: none !important; }
+  .ctx { position: static !important; } .ctn { font: 500 15px/1 var(--txt) !important; letter-spacing: 0 !important; }
+  .ctile[aria-pressed="true"] { background: var(--ink) !important; border-color: var(--ink) !important; color: var(--sheet) !important; }
+  .mchips { margin-top: 10px !important; }
+  .fchip { height: 40px; font-size: 15px; }
+}
+
+/* Сітка: однакові картки, одна пропорція фото */
+.cc.feat:not(.khead), .cc:nth-child(9n+5):not(.khead) { grid-column: auto !important; }
+.cc.feat .pimg, .cc:nth-child(9n+5) .pimg, .pimg { aspect-ratio: 4 / 3 !important; }
+.cgrid { gap: 56px 24px !important; }
+.pcard, .pcard:hover { transform: none !important; }
+.pimg { background: var(--stone) !important; }
+.ctext .cmt { font-size: 14px; color: var(--mute); }
+.ckey { color: var(--mute) !important; }
+.cpr b { font-weight: 500; }
+/* Кнопка запиту: тихий квадрат 44 px з плюсом; текст для читачів екрана в aria-label */
+.cc .qadd { width: 44px !important; padding: 0 !important; border-color: var(--line) !important; }
+.cc .qadd span { display: none !important; }
+@media (hover: hover) and (pointer: fine) { .cc .qadd:hover { border-color: var(--ink) !important; background: var(--ink) !important; color: var(--sheet) !important; } }
+.cc .qadd.on { background: var(--green) !important; border-color: var(--green) !important; color: var(--sheet) !important; }
+@media (max-width: 520px) { .cc.pcard .ctext { margin-bottom: 0 !important; } .cc .cbuy { margin-top: 12px !important; } .cgrid { gap: 40px 12px !important; } .cname, .cc .cname { font-size: 16px !important; } }
+
+/* Товар: вміст видно одразу, без появи при прокрутці */
+.rv, .rv-clip { animation: none !important; opacity: 1 !important; clip-path: none !important; transform: none !important; }
+.pimg, .pimg img { animation: none !important; }
+.spec.fade, .spec > div, .fw span, .gal img { animation: none !important; } /* усі появи, прив'язані до прокрутки, вимкнено: вміст видно одразу */
+.pgrid { gap: 56px 24px !important; }
+
+/* Запит */
+.fld > span { font-size: 14px !important; color: var(--ink) !important; font-weight: 500; }
+.fld .opt { font-weight: 400; color: var(--mute); }
+
+/* Фільтр і пошук у каталозі: картки оновлюються одразу, лише коротке проявлення без затримок і зсуву */
+.cc { animation: ccIn .15s linear both !important; animation-delay: 0s !important; }
+@keyframes ccIn { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cc { animation: none !important; } }
+
+/* Стани завантаження фото: рамка в кольорі --line-soft, фото проявляється за 0,3 с; без руху — одразу */
+.pimg, .pci, .gi, .gal, .cli, .pli { background-color: var(--line-soft); }
+.img-fx img[loading="lazy"]:not(.ld) { opacity: 0; }
+.img-fx img[loading="lazy"] { transition: opacity var(--t-base) var(--out), transform .9s var(--out), filter .6s; }
+@media (prefers-reduced-motion: reduce) { .img-fx img[loading="lazy"] { transition: none; } }
+
+/* Телефон: ряд розділів прилипає з урахуванням відступу сторінки; лічильник товарів під назвою розділу, ліворуч */
+@media (max-width: 900px) {
+  .ctiles, .mchips { scroll-padding-inline: 20px; scroll-snap-type: x proximity !important; }
+  .cgh .cghc { justify-self: start; }
+}
+
+.ctools { padding-top: 32px; }
+.ctools .tools { flex: none; width: 100%; justify-content: flex-start; }
+@media (max-width: 1024px) { .ctools .sbox { flex: 1 1 220px !important; } }
+/* 761–1024: пошук, сортування й перемикач вигляду в один рядок */
+@media (min-width: 761px) and (max-width: 1024px) { .ctools .sbox, .ctools .sortl { min-width: 0; } .ctools .sortl { flex: 0 1 220px; } .ctools .sortl select { width: 100%; min-width: 0; } .ctools .vseg { flex: none; } }
+/* бічна панель довша за екран: останні пункти можна докрутити вище за м'яке згасання внизу */
+.side { padding-bottom: 40px; -webkit-mask: linear-gradient(#000 calc(100% - 48px), transparent); mask: linear-gradient(#000 calc(100% - 48px), transparent); }
+
+/* 390: права група шапки виходила за поле на 21 px; кнопки лишаються 44 px, стискаємо внутрішні відступи */
+.pc .pci { overflow: hidden; } .pc .pci img { transition: transform .7s var(--out); } @media (hover: hover) { .pc:hover .pci img { transform: scale(1.03); } }
+
+/* текст лише для читачів екрана */
+.vh { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
