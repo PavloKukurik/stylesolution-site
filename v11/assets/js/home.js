@@ -87,7 +87,7 @@ const PLUS = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke
 const SYS = [
   { a: '.098', b: '.155', h: 'Лишається тільки стеля', p: 'Рейки KRAFT³ ідуть із кроком 104 мм, між ними три лінії світла KRAFT LED.', img: 'light' },
   { a: '.262', b: '.392', h: 'З чого складається стеля', dm: 1, img: 'build' },
-  { a: '.444', b: '.466', h: 'Рейка сідає на замок', p: 'Замки йдуть через 52 мм, тому крок стелі завжди кратний 52.', dm: 1, img: 'lock' },
+  { a: '.434', b: '.468', h: 'Рейка сідає на замок', p: 'Замки йдуть через 52 мм, тому крок стелі завжди кратний 52.', dm: 1, img: 'lock' },
   { a: '.53', b: '.562', h: 'Рейкова', p: 'Рейка шириною 35 або 88 мм. Крок кратний 52 мм, висоту можна чергувати.', cat: 502, subs: [[604, 'Кубоподібна рейка'], [605, 'Пластинчаста рейка'], [606, 'Траверси']], img: 'rail' },
   { a: '.588', b: '.62', h: 'Грильято', p: 'Модуль 600 × 600 мм із профілів 9 або 15 мм. Понад 60% площі відкрито.', cat: 501, subs: [[601, 'Класичне грильято'], [602, 'Грильято GLK'], [603, 'Грильято «жалюзі»']], img: 'grid' },
   { a: '.648', b: '.682', h: 'Сітчаста', p: 'Плити KRAFT Mesh у профілях 15 або 24 мм.', cat: 503, subs: [[607, 'Сітчасті плити'], [608, 'Акустичне полотно SOUNDTEX®']], img: 'mesh' },
@@ -104,17 +104,17 @@ DC.register("Page",Component);DC.template("Page", `
 
 <section class="story" aria-label="Стеля зсередини" data-keep>
 <div class="pin">
-<div class="view"><picture><source media="(max-aspect-ratio: 14/25)" srcset="assets/film/poster-tall.webp"><source media="(max-aspect-ratio: 4/5)" srcset="assets/film/poster-tab.webp"><source media="(max-aspect-ratio: 8/5)" srcset="assets/film/poster-mid.webp"><img src="assets/film/poster.webp" width="1920" height="1080" alt="Світла кімната з рейковою стелею під дуб, двома кріслами й вікном на гори" fetchpriority="high"></picture><canvas class="stage" aria-hidden="true"></canvas></div>
+<div class="view"><picture><source media="(max-aspect-ratio: 14/25)" srcset="assets/film/poster-tall.webp"><source media="(max-aspect-ratio: 4/5)" srcset="assets/film/poster-tab.webp"><source media="(max-aspect-ratio: 8/5)" srcset="assets/film/poster-mid.webp"><img src="assets/film/poster.webp" width="1920" height="1080" alt="Світла кімната з рейковою стелею під дуб, зеленими панелями HERADESIGN на задній стіні, бетонною стіною праворуч і вікном на гори" fetchpriority="high"></picture><canvas class="stage" aria-hidden="true"></canvas></div>
 <a class="skipf" href="#catalog">Пропустити історію</a>
 <div class="cap hero on" data-cap data-a="-1" data-b=".055"><h1>Архітектурні стелі <br>для тихих приміщень</h1><div class="acts">` + btn('#request', 'Надіслати план', 'b1 b-inv') + `<a href="catalog.html" class="tl">Каталог` + AR + `</a></div>
 <button type="button" class="sw" aria-pressed="false" data-light><i aria-hidden="true"></i><span>Світло</span></button></div>
 ` + SYS.slice(0, 6).map(ART).join('\n') + `
 <div class="cap quiet" data-cap data-a=".712" data-b=".814" id="acoustics"><img class="fr" src="assets/film/quiet.webp" width="1440" height="900" alt="" loading="lazy" decoding="async">
-<svg class="q-line" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
 <p class="q-res"><span class="q-num num">4,2</span><span class="q-s">с</span></p>
 <div class="q-side"><h2>Стеля гасить відлуння</h2>
-<fieldset><legend class="vh">Стеля в кімнаті</legend><label><input type="radio" name="q" value="0" checked><span>Бетон</span></label><label><input type="radio" name="q" value="1"><span>HERADESIGN</span></label></fieldset>
-<p class="q-note"><span>Ілюстративна модель</span><button type="button" class="q-how" aria-haspopup="dialog">Як пораховано</button><button type="button" class="q-clap">Почути</button></p></div></div>
+<fieldset><legend class="vh">Стеля в кімнаті</legend><label><input type="radio" name="q" value="0" checked><span>Бетон</span><b class="num">4,2 с</b><span class="q-bar" aria-hidden="true"><i></i></span></label><label><input type="radio" name="q" value="1"><span>HERADESIGN</span><b class="num">0,6 с</b><span class="q-bar q-b1" aria-hidden="true"><i></i></span></label></fieldset>
+<button type="button" class="b b1 q-clap"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path class="q-i" d="M3 8.5v5h3.2L11 17.2V4.8L6.2 8.5H3zM14 8.2a4 4 0 0 1 0 5.6M16.6 5.6a7.6 7.6 0 0 1 0 10.8"></path><path class="q-x" d="M6 6h10v10H6z" fill="currentColor"></path></svg><span>Почути відлуння</span></button>
+<p class="q-note"><span>Ілюстративна модель</span><button type="button" class="q-how" aria-haspopup="dialog">Як пораховано</button></p></div></div>
 ` + SYS.slice(6).map(ART).join('\n') + `
 <div class="tags" aria-hidden="true">` + tag('slab', 'Перекриття') + tag('hanger', 'Підвіс') + tag('traverse', 'Траверса', '28 мм') + tag('rail', 'Рейка KRAFT³', '35 × 75 мм') + tag('led', 'KRAFT LED', '24 × 8 мм') + `<div class="dim"><i></i><b class="num">52 мм</b></div></div>
 <nav class="stabs" aria-label="Системи стель">` + [['rail', 'Рейкова'], ['grid', 'Грильято'], ['mesh', 'Сітчаста'], ['fibre', 'Акустична'], ['night', 'Освітлення']].map((x) => '<button type="button" data-go="' + x[0] + '">' + x[1] + '</button>').join('') + `</nav>
@@ -123,19 +123,19 @@ DC.register("Page",Component);DC.template("Page", `
 <dialog class="how" aria-labelledby="howh"><form method="dialog"><button class="how-x" aria-label="Закрити"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"></path></svg></button></form>
 <h2 id="howh">Як пораховано</h2><p>Відлуння — час, за який оплеск згасає на 60 дБ. Панелі забирають частину енергії кожної хвилі; цю здатність позначають αw: 0 — усе відбивається, 1 — усе поглинається.</p>
 <table><thead><tr><th scope="col">Стеля</th><th scope="col">αw</th><th scope="col">Відлуння</th></tr></thead><tbody><sc-for list="{{aws}}" as="a"><tr><th scope="row"><sc-if value="{{a.pid}}"><a href="product-{{a.pid}}.html">{{a.t}}</a></sc-if><sc-if value="{{a.no}}">{{a.t}}</sc-if></th><td class="num">{{a.v}}</td><td class="num">{{a.rt}} с</td></tr></sc-for></tbody></table>
-<p>Формула Себіна, приміщення 10 × 8 × 3,2 м: уся стеля в панелях, стіни бетонні (α 0,05), підлога 0,03, без меблів і людей. αw — одне число для всіх частот, тож це наближення; значення взято з паспортів HERADESIGN. Для вашого приміщення потрібен акустичний розрахунок.</p>
+<p>Формула Себіна, приміщення 10 × 8 × 3,2 м: уся стеля в панелях, стіни бетонні (α 0,05), підлога 0,03, без меблів і людей. Настінних панелей з анімації розрахунок не враховує. αw — одне число для всіх частот, тож це наближення; значення взято з паспортів HERADESIGN. Для вашого приміщення потрібен акустичний розрахунок.</p>
 <a class="tl" href="assets/docs/heradesign-fine-datasheet.pdf" target="_blank" rel="noopener">Паспорт HERADESIGN Fine, PDF` + AR + `</a></dialog>
 </section>
 
 <section class="lab" data-keep aria-labelledby="labh">
 <div class="wrap labw">
 <header><h2 id="labh">Зразок у руках</h2><div class="labt" role="tablist" aria-label="Матеріал"></div></header>
-<div class="labs"><canvas class="stage" tabindex="0" role="img" aria-label="Тривимірний зразок. Стрілки обертають, плюс і мінус змінюють масштаб"></canvas><div class="labn"><b></b><b></b></div></div>
+<div class="labs"><canvas class="stage" tabindex="0" role="img" aria-label="Тривимірний зразок. Стрілки обертають, плюс і мінус змінюють масштаб"></canvas><div class="labdim" aria-hidden="true"></div><div class="labn"><b></b><b></b></div>
+<div class="labz"><button type="button" data-z="out" aria-label="Віддалити"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12"></path></svg></button><button type="button" data-z="in" aria-label="Наблизити"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M9 3v12"></path></svg></button><button type="button" data-z="re" aria-label="Повернути початковий вигляд"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 6.5A6 6 0 1 1 3 10M4 2.5v4h4"></path></svg></button></div></div>
 <div class="labp">
 <div class="labo"></div>
-<details class="labd"><summary>Налаштувати</summary><div class="labm"><div class="labo2"></div><ul></ul>
-<div class="labz"><button type="button" data-z="out" aria-label="Віддалити"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12"></path></svg></button><button type="button" data-z="in" aria-label="Наблизити"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M9 3v12"></path></svg></button><button type="button" data-z="re" aria-label="Повернути початковий вигляд"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 6.5A6 6 0 1 1 3 10M4 2.5v4h4"></path></svg></button><button type="button" class="tl labc" aria-pressed="false"><span class="rl"><span>Порівняти</span></span></button></div></div></details>
-<div class="labi"><button type="button" class="b b1 labq" data-mag><span class="rl"><span>Додати в запит</span></span></button><a class="tl labl" href="product-1005.html">Сторінка товару` + AR + `</a><p class="demo">Демонстраційна модель, колір орієнтовний</p></div>
+<div class="labm"><p class="labk num" aria-live="polite"></p><ul></ul></div>
+<div class="labi"><button type="button" class="b b1 labq" data-mag><span class="rl"><span>Додати в запит</span></span></button><div class="laba"><a class="tl labl" href="product-1005.html">Сторінка товару` + AR + `</a><button type="button" class="tl labc" aria-pressed="false"><span class="rl"><span>Порівняти</span></span></button></div><p class="demo">Демонстраційна модель, колір орієнтовний</p></div>
 </div>
 </div>
 </section>

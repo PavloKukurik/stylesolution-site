@@ -17,7 +17,7 @@ const s = this.state;
 const all = this.allProducts();
 const byId = {}; all.forEach((p) => { byId[p.id] = p; });
 const subName = {}; this.allCats().forEach((c) => (c.subs || []).forEach((x) => { subName[x.id] = x.n; }));
-const ids = this.quoteIds().filter((id) => byId[id]);
+const ids = this.quoteIds().filter((id) => byId[id]), CFG = D.get('ss8_cfg', {}) || {}, cfgOf = (id) => CFG[id] || '';
 const qty = { ...this.ls('ss8_qty', {}), ...s.qty };
 const unitOf = (id) => D.hasPrice(byId[id]) ? byId[id].u : id === 1017 ? 'шт' : 'м²';
 const qOf = (id) => { const p = byId[id], v = qty[id] || {}; const q = v.q != null ? v.q : D.hasPrice(p) && p.u !== 'м²' ? '1' : ''; return { q, u: D.hasPrice(p) ? p.u : v.u || unitOf(id) }; };
@@ -35,7 +35,7 @@ noEp: !(window.SS_CONFIG && window.SS_CONFIG.formEndpoint), sendT: (window.SS_CO
   hasQ: !s.done && n > 0,
 n, nWord: t === 1 && h !== 11 ? 'позиція' : t >= 2 && t <= 4 && (h < 12 || h > 14) ? 'позиції' : 'позицій',
 items: ids.map((id) => { const p = byId[id]; const qv = qOf(id), pr = D.hasPrice(p), sm = sumOf(id), step = p.u === 'м²' ? 5 : 1; const bump = (d) => () => setQty(id, { q: String(Math.max(p.mn || (step === 5 ? 5 : 1), Math.round((num(qOf(id).q) + d) * 100) / 100)).replace('.', ',') });
-  return { id: p.id, n: p.n, img: D.thumb(p.img), set: D.thumbSet(p.img), hasImg: p.hasImg, noImg: p.noImg, meta: [p.b, subName[p.s]].filter(Boolean).join(' · '), q: qv.q, u: qv.u, uM: qv.u === 'м²', uP: qv.u === 'шт', uB: qv.u === 'уп.', priced: pr, notPriced: !pr, pr: D.priceText(p) + ' ' + D.unitText(p), key: p.k || '', sum: pr ? (sm ? money(sm) : 'Вкажіть ' + (p.u === 'м²' ? 'площу' : 'кількість')) : 'За запитом', sumCls: sm ? '' : 'mut', plus: bump(step), minus: bump(-step), low: p.mn && num(qv.q) > 0 && num(qv.q) < p.mn ? 'Мінімальне замовлення ' + D.num(p.mn).replace(/,00$/, '') + ' ' + p.u : '', hasLow: !!(p.mn && num(qv.q) > 0 && num(qv.q) < p.mn),
+  return { id: p.id, n: p.n, img: D.thumb(p.img), set: D.thumbSet(p.img), hasImg: p.hasImg, noImg: p.noImg, meta: [p.b, subName[p.s]].filter(Boolean).join(' · '), q: qv.q, u: qv.u, uM: qv.u === 'м²', uP: qv.u === 'шт', uB: qv.u === 'уп.', priced: pr, notPriced: !pr, pr: D.priceText(p) + ' ' + D.unitText(p), key: p.k || '', cfg: cfgOf(id), hasCfg: !!cfgOf(id), sum: pr ? (sm ? money(sm) : 'Вкажіть ' + (p.u === 'м²' ? 'площу' : 'кількість')) : 'За запитом', sumCls: sm ? '' : 'mut', plus: bump(step), minus: bump(-step), low: p.mn && num(qv.q) > 0 && num(qv.q) < p.mn ? 'Мінімальне замовлення ' + D.num(p.mn).replace(/,00$/, '') + ' ' + p.u : '', hasLow: !!(p.mn && num(qv.q) > 0 && num(qv.q) < p.mn),
     setQ: (e) => setQty(id, { q: e.target.value }), setU: (e) => setQty(id, { u: e.target.value }),
     remove: () => { const cur = this.quoteIds(); this.setState({ undo: { id, at: cur.indexOf(id), n: p.n } }); this.save('ss8_quote', cur.filter((x) => x !== id)); } }; }),
 total: money(total), hasTotal: prc.length > 0, askT: ask ? (ask === 1 ? '1 позиція' : ask + ' ' + D.form(ask, ['позиція', 'позиції', 'позицій'])) + ' за запитом: ціну назве менеджер.' : '', hasAsk: ask > 0, hasBlank: blank > 0, blankT: 'Вкажіть кількість у ' + (blank === 1 ? 'позиції' : 'позиціях') + ' без суми, щоб побачити повний підсумок.',
@@ -51,12 +51,12 @@ submit: (e) => {
   if (err.name || err.phone) { this.setState({ err }); return; }
   const req = this.ls('ss8_req', []);
   req.unshift({ id: 'r' + Date.now(), at: Date.now(), type: 'Запит ціни', name: f.name.trim(), phone: f.phone.trim(), city: f.city, msg: f.msg, status: 'new',
-    items: ids.map((id) => ({ id, n: byId[id].n, q: qOf(id).q, u: qOf(id).u, pr: D.hasPrice(byId[id]) ? Number(byId[id].pr) : null, sum: sumOf(id) || null })), total: total || null });
+    items: ids.map((id) => ({ id, n: byId[id].n, cfg: (D.get('ss8_cfg', {}) || {})[id] || '', q: qOf(id).q, u: qOf(id).u, pr: D.hasPrice(byId[id]) ? Number(byId[id].pr) : null, sum: sumOf(id) || null })), total: total || null });
   this.save('ss8_req', req);
-  const r = req[0], text = ['Запит із сайту: ' + r.name + ', ' + r.phone, r.city, r.items.map((i) => i.n + (i.q ? ' ' + i.q + ' ' + i.u : '')).join('; '), r.msg].filter(Boolean).join('. ');
+  const r = req[0], text = ['Запит із сайту: ' + r.name + ', ' + r.phone, r.city, r.items.map((i) => i.n + (i.cfg ? ' (' + i.cfg + ')' : '') + (i.q ? ' ' + i.q + ' ' + i.u : '')).join('; '), r.msg].filter(Boolean).join('. ');
   this.setState({ busy: true });
   Promise.resolve(window.SS_SEND ? window.SS_SEND(r) : false).catch(() => false).then((ok) => {
-    this.save('ss8_quote', []); this.save('ss8_qty', {});
+    this.save('ss8_quote', []); this.save('ss8_qty', {}); this.save('ss8_cfg', {});
     this.setState({ busy: false, reached: !!ok, done: r.phone, sms: 'sms:+380962756011?&body=' + encodeURIComponent(text), f: { name: '', phone: '', city: '', msg: '' } });
     scrollTo({ top: 0 }); setTimeout(() => { const b = document.querySelector('.ok'); if (b) b.focus(); }, 80);
   });
@@ -82,7 +82,7 @@ DC.template("Page",`
 <sc-for list="{{items}}" as="it" hint-placeholder-count="3">
 <div class="cline">
 <a href="product-{{it.id}}.html" data-pid="{{it.id}}" tabindex="-1" aria-hidden="true" class="cli"><sc-if value="{{it.hasImg}}"><img src="{{it.img}}" alt="" width="120" height="90"></sc-if></a>
-<div class="cln"><a href="product-{{it.id}}.html" data-pid="{{it.id}}">{{it.n}}</a><small class="num">{{it.key}}</small><span class="clp num">{{it.pr}}</span><sc-if value="{{it.hasLow}}"><span class="clw">{{it.low}}</span></sc-if></div>
+<div class="cln"><a href="product-{{it.id}}.html" data-pid="{{it.id}}">{{it.n}}</a><small class="num">{{it.key}}</small><sc-if value="{{it.hasCfg}}"><small class="num">Вибрано: {{it.cfg}}</small></sc-if><span class="clp num">{{it.pr}}</span><sc-if value="{{it.hasLow}}"><span class="clw">{{it.low}}</span></sc-if></div>
 <div class="clq"><sc-if value="{{it.priced}}"><div class="stp"><button type="button" aria-label="Менше: {{it.n}}" onClick="{{it.minus}}">−</button><label><span class="sr">Кількість, {{it.u}}: {{it.n}}</span><input class="num" inputmode="decimal" placeholder="0" value="{{it.q}}" onChange="{{it.setQ}}"></label><i>{{it.u}}</i><button type="button" aria-label="Більше: {{it.n}}" onClick="{{it.plus}}">+</button></div></sc-if><sc-if value="{{it.notPriced}}"><div class="qty"><label><span class="sr">Кількість: {{it.n}}</span><input class="num" inputmode="decimal" placeholder="К-сть" value="{{it.q}}" onChange="{{it.setQ}}"></label><label><span class="sr">Одиниця</span><select onChange="{{it.setU}}"><option value="м²" selected="{{it.uM}}">м²</option><option value="шт" selected="{{it.uP}}">шт</option><option value="уп." selected="{{it.uB}}">уп.</option></select></label></div></sc-if></div>
 <div class="cls num {{it.sumCls}}" aria-live="polite">{{it.sum}}</div>
 <button type="button" class="rm" aria-label="Прибрати з запиту: {{it.n}}" onClick="{{it.remove}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>

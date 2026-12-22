@@ -188,7 +188,7 @@ D.raw = st;
 D.get = function (k, d) { try { var v = st.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
 D.set = function (k, v) { try { st.setItem(k, JSON.stringify(v)); window.dispatchEvent(new Event('ss8')); } catch (e) {} };
 D.quote = function () { return D.get('ss8_quote', null) || []; };
-D.toggle = function (id) { var q = D.quote(); D.set('ss8_quote', q.includes(id) ? q.filter(function (x) { return x !== id; }) : q.concat(id)); };
+D.toggle = function (id) { var q = D.quote(), c = D.get('ss8_cfg', null); if (c && c[id]) { delete c[id]; D.set('ss8_cfg', c); } D.set('ss8_quote', q.includes(id) ? q.filter(function (x) { return x !== id; }) : q.concat(id)); };
 /* Напис на кнопці залежить від того, чи є в товару ціна. */
 D.qLabel = function (p, on) { return on ? 'У запиті' : D.hasPrice(p) ? 'Додати в запит' : 'Дізнатись ціну'; };
 D.priceText = function (p) { return D.hasPrice(p) ? D.price(p) : 'Ціна за запитом'; };
