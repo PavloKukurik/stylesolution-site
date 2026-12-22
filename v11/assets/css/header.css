@@ -1,8 +1,8 @@
 
-body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}:focus-visible{outline:2px solid #19392C;outline-offset:3px}
+body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--forest);outline-offset:3px}
 .hwrap{max-width:1360px;margin:0 auto;padding:0 40px;box-sizing:border-box}.h-show{display:none!important}.h-show-s{display:none}
 .hn a{position:relative;padding:6px 0;white-space:nowrap}.hn a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--out)}.hn a:hover::after,.hn a.on::after{transform:scaleX(1);transform-origin:left}
-.hsearch{transition:border-color .2s}.hsearch:hover{border-color:#131916!important}
+.hsearch{transition:border-color .2s}.hsearch:hover{border-color:var(--ink)!important}
 @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}@keyframes bump2{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}.hq-n{animation-duration:.5s;animation-timing-function:var(--out)}@media (prefers-reduced-motion:reduce){.hq-n{animation:none!important}}
 @media (max-width:1280px){.h-hide-t{display:none!important}}.hq{white-space:nowrap}@media (max-width:900px){.h-hide{display:none!important}.h-show{display:flex!important}}
 @media (max-width:760px){.hwrap{padding:0 20px}}
@@ -12,13 +12,13 @@ body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:inh
 @keyframes lay{from{transform:translateY(-7px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:no-preference){.hlogo path{animation:lay .7s var(--out) both}.hlogo path:nth-child(2){animation-delay:.12s}.hlogo path:nth-child(3){animation-delay:.24s}
 a:hover > .hlogo path:nth-child(1){transform:translateY(-2px);transition:transform .35s var(--out)}a:hover > .hlogo path:nth-child(3){transform:translateY(2px);transition:transform .35s var(--out)}}
-.hq{transition:background-color .25s,transform .3s var(--out)}.hq:hover{background:#24493A!important}.hq:active{transform:scale(.96)}
+.hq{transition:background-color .25s,transform .3s var(--out)}.hq:hover{background:var(--forest)!important}.hq:active{transform:scale(.96)}
 
-.hdr-dark{background:#0A3024!important;color:#F2F1EC!important;border-bottom-color:rgba(242,241,236,.12)!important}
-.hdr-dark .hlogo path:nth-child(1){fill:#F2F1EC}.hdr-dark .hlogo path:nth-child(2){stroke:#F2F1EC}
-.hdr-dark .hsearch,.hdr-dark .h-search-s{border-color:rgba(242,241,236,.3)!important;color:#C9D6CD!important}.hdr-dark .hsearch:hover{border-color:#F2F1EC!important}
-.hdr-dark .hq{background:var(--hacc)!important;color:#131916!important}.hdr-dark .hq:hover{background:#DBC49B!important}
-.hdr-dark .hq-n{background:#0A3024!important;color:#F2F1EC!important}
+.hdr-dark{background:var(--forest)!important;color:var(--on-dark)!important;border-bottom-color:rgba(242,241,236,.12)!important}
+.hdr-dark .hlogo path:nth-child(1){fill:var(--on-dark)}.hdr-dark .hlogo path:nth-child(2){stroke:var(--on-dark)}
+.hdr-dark .hsearch,.hdr-dark .h-search-s{border-color:rgba(242,241,236,.3)!important;color:var(--on-dark-2)!important}.hdr-dark .hsearch:hover{border-color:var(--on-dark)!important}
+.hdr-dark .hq{background:var(--hacc)!important;color:var(--ink)!important}.hdr-dark .hq:hover{background:var(--brass-lt)!important}
+.hdr-dark .hq-n{background:var(--forest)!important;color:var(--on-dark)!important}
 .htel{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;white-space:nowrap;font-size:15px}.h-search-s:hover{background:rgba(19,25,22,.06)}.hdr-dark .h-search-s:hover{background:rgba(241,238,230,.1)}
 .hdr-dark :focus-visible{outline-color:var(--hacc)}
 /* v44 a11y */@media (max-width:760px),(pointer:coarse){footer a,.cmpb,.cghb,.fq,.chk,.fchip,.wva,.dlink,.dmore,.sgn,.rcall a,nav[aria-label="Ви тут"] a,.cname a,.cc h3 a,[class*=fly] h3 a,.hgc b,.ul{min-height:44px!important;display:inline-flex;align-items:center}.h-search-s{flex:none;width:44px!important;height:44px!important}}

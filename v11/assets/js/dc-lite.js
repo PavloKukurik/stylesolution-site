@@ -97,7 +97,13 @@
       H = [];
       var html = expand(TPL[name], vals, H).replace(/<dc-import\s+name="(\w+)"([^>]*)><\/dc-import>/g, function (_, n, at) { var o = {}; at.replace(/([\w-]+)="([^"]*)"/g, function (__, k, v) { if (k !== 'hint-size') o[k] = v; }); return '<div data-dc-import="' + n + '" data-dc-props="' + encodeURIComponent(JSON.stringify(o)) + '" style="display:contents"></div>'; });
       var tmp = document.createElement('div'); tmp.innerHTML = html;
-      if (first) { el.innerHTML = html; } else { morph(el, tmp, true); }
+      if (!first || (el.hasAttribute('data-dc-import') && el.firstElementChild)) morph(el, tmp, true);
+      else {
+        // готові шапка й підвал лишаються тими самими вузлами: інакше браузер обриває перехід між сторінками
+        var kept = {}; el.querySelectorAll('[data-dc-import]').forEach(function (n) { kept[n.getAttribute('data-dc-import')] = n; });
+        el.innerHTML = html;
+        el.querySelectorAll('[data-dc-import]').forEach(function (n) { var k = kept[n.getAttribute('data-dc-import')]; if (k) n.replaceWith(k); });
+      }
       el.querySelectorAll('[data-dc-import]').forEach(function (n) {
         if (!n.__dc) { var pp = {}; try { pp = JSON.parse(decodeURIComponent(n.getAttribute('data-dc-props') || '%7B%7D')); } catch (e) {} n.__dc = mount(n, n.getAttribute('data-dc-import'), pp); }
       });

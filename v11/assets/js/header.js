@@ -51,7 +51,7 @@ renderVals() {
 const D = window.SS_DATA, n = D.quote().length, s = this.state;
 const all = D.list(D.get).filter((p) => p.status === 'pub');
 const cats = D.allCats(D.get).map((c) => { const l = all.filter((p) => p.c === c.id); return { id: c.id, n: c.n, cnt: l.length, from: D.from(l), img: D.thumb(D.src(D.tile[c.id] || '') || (l[0] || {}).img) || '', subs: (c.subs || []).map((x) => ({ id: x.id, n: x.n, c: c.id, cnt: l.filter((p) => p.s === x.id).length })) }; });
-return { catCls: this.props.cur === 'catalog' ? 'on' : '', catCur: this.props.cur === 'catalog' ? 'page' : 'false', qCur: this.props.cur === 'quote' ? 'page' : 'false', hcls: this.props.tone === 'dark' ? 'hdr-dark' : '', accent: this.props.accent ?? '#C3A475', qn: n, qLabel: 'Запит, позицій: ' + n, bumpName: s.tick % 2 ? 'bump' : 'bump2',
+return { catCls: this.props.cur === 'catalog' ? 'on' : '', catCur: this.props.cur === 'catalog' ? 'page' : 'false', qCur: this.props.cur === 'quote' ? 'page' : 'false', hcls: this.props.tone === 'dark' ? 'hdr-dark' : '', accent: this.props.accent ?? 'var(--gold)', qn: n, qLabel: 'Запит, позицій: ' + n, bumpName: s.tick % 2 ? 'bump' : 'bump2',
 cats, total: all.length + ' ' + D.goods(all.length),
 mgCls: s.mega ? 'open' : '', mgOn: s.mega ? 'true' : 'false', mgIn: () => this.openMega(true), mgOut: () => this.openMega(false), mgKeep: () => clearTimeout(this.mt),
 mgKey: (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); this.setState({ mega: true }); setTimeout(() => { const a = document.querySelector('.mg a'); if (a) a.focus(); }, 60); } },
@@ -92,7 +92,7 @@ DC.register("Footer",Footer);DC.template("Footer",`
 <div class="wrap">
 <div class="ft-top">
 <div class="ft-lead"><p class="ft-h">Порахуємо стелю за вашим планом</p><p class="ft-p">Надішліть план або площу приміщення, і менеджер перетелефонує з розрахунком матеріалів і ціною.</p>
-<div class="ft-act"><a href="index.html#request" class="b b1 b-inv">Надіслати план</a><a href="tel:+380962756011" class="tl num">+38 096 275 60 11</a></div></div>
+<div class="ft-act"><a href="index.html#request" class="b b1">Надіслати план</a><a href="tel:+380962756011" class="tl num">+38 096 275 60 11</a></div></div>
 <nav aria-label="Футер" class="ft-nav">
 <div class="ft-col ft-cat"><span class="ft-k">Каталог</span><a href="catalog.html?cat=506" data-cat="506">Плити для стелі</a><a href="catalog.html?cat=507" data-cat="507">Підвісні системи</a><a href="catalog.html?cat=501" data-cat="501">Грильято</a><a href="catalog.html?cat=502" data-cat="502">Рейкові стелі</a><a href="catalog.html?cat=503" data-cat="503">Сітчасті стелі</a><a href="catalog.html?cat=505" data-cat="505">Акустичні панелі</a><a href="catalog.html?cat=508" data-cat="508">Звукоізоляція</a><a href="catalog.html?cat=504" data-cat="504">Освітлення</a></div>
 <div class="ft-col"><span class="ft-k">Покупцям</span><a href="catalog.html">Увесь каталог</a><a href="catalog.html?view=list" data-view="list">Прайс-лист</a><a href="cart.html">Ваш запит</a><a href="index.html#acoustics">Як працює акустика</a><a href="index.html#request">Розрахунок за планом</a></div>

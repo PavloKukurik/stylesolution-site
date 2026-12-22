@@ -92,3 +92,18 @@
 /* текст лише для читачів екрана */
 .vh { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
+
+
+/* ===== Кольори 60 / 30 / 10: ролі кнопок магазину =====
+   Золото: одна головна дія. Рамка: другорядна. Зелений: додано або позначено. */
+.bp, .dock-b, .cmpgo { background: var(--gold) var(--metal) 0 0 / 220% 100%; color: var(--on-gold); } .bp { height: 52px; }
+.bp:hover, .dock-b:hover, .cmpgo:hover:not(:disabled) { background: var(--gold) var(--metal) 100% 0 / 220% 100%; }
+.bp[aria-pressed="true"], .dock-b[aria-pressed="true"] { background: var(--forest); color: var(--on-dark); box-shadow: inset 0 0 0 1px var(--line-dark); }
+.bs { height: 52px; } .bs, .btn-q, .qadd, .cmpq, .qb { border-color: var(--line-2); color: var(--ink); }
+.bs:hover, .btn-q:hover, .qadd:hover, .cmpq:hover, .qb:hover { background: transparent; border-color: var(--ink); color: var(--ink); }
+.qadd.on, .btn-q.on, .cmpq.on, .qb.on, .cc .qadd.on:hover { background: var(--forest) !important; border-color: var(--forest) !important; color: var(--on-dark) !important; }
+.fchip[aria-pressed="true"], .seg button[aria-pressed="true"], .seg button[aria-selected="true"], .cmpb[aria-pressed="true"] .cmpbox, .ck input:checked { background: var(--forest); border-color: var(--forest); color: var(--on-dark); }
+.vseg button[aria-pressed="true"], .ctile[aria-pressed="true"] { background: var(--forest) !important; border-color: var(--forest) !important; color: var(--on-dark) !important; }
+@media (min-width: 901px) { .ctile[aria-pressed="true"] { background: none !important; color: var(--ink) !important; } }
+@media (hover: hover) and (pointer: fine) { .cc .qadd:not(.on):hover { background: transparent !important; color: var(--ink) !important; } }
+.pdock, .undo, .cmpbar { background: var(--forest); color: var(--on-dark); }

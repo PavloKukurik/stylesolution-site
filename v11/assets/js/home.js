@@ -20,7 +20,7 @@ const AW = [['c', 'Бетон', 0, 0, 'Стеля без панелей: зву�
 const ua = (x) => x.toFixed(2).replace('.', ','), ua1 = (x) => x.toFixed(1).replace('.', ',');
 const rtOf = (aw) => 0.161 * 256 / (80 * Math.max(aw, 0.02) + 80 * 0.03 + 115.2 * 0.05);
 const v = {
-  qn: quote.length, accent: this.props.accent ?? '#C3A475',
+  qn: quote.length, accent: this.props.accent ?? 'var(--gold)',
   aws: AW.map((a) => ({ t: a[2] ? 'HERADESIGN ' + a[1] : a[1], v: a[2] ? ua(a[2]) : '—', rt: ua1(rtOf(a[2])), pid: a[3] || '', no: !a[3] })),
 };
 const all = D.list(D.get).filter((p) => p.status === 'pub'), byId = {}; all.forEach((p) => { byId[p.id] = p; });
@@ -106,14 +106,14 @@ DC.register("Page",Component);DC.template("Page", `
 <div class="pin">
 <div class="view"><picture><source media="(max-aspect-ratio: 14/25)" srcset="assets/film/poster-tall.webp"><source media="(max-aspect-ratio: 4/5)" srcset="assets/film/poster-tab.webp"><source media="(max-aspect-ratio: 8/5)" srcset="assets/film/poster-mid.webp"><img src="assets/film/poster.webp" width="1920" height="1080" alt="Світла кімната з рейковою стелею під дуб, зеленими панелями HERADESIGN на задній стіні, бетонною стіною праворуч і вікном на гори" fetchpriority="high"></picture><canvas class="stage" aria-hidden="true"></canvas></div>
 <a class="skipf" href="#catalog">Пропустити історію</a>
-<div class="cap hero on" data-cap data-a="-1" data-b=".055"><h1>Архітектурні стелі <br>для тихих приміщень</h1><div class="acts">` + btn('#request', 'Надіслати план', 'b1 b-inv') + `<a href="catalog.html" class="tl">Каталог` + AR + `</a></div>
+<div class="cap hero on" data-cap data-a="-1" data-b=".055"><h1>Архітектурні стелі <br>для тихих приміщень</h1><div class="acts">` + btn('#request', 'Надіслати план', 'b1') + `<a href="catalog.html" class="tl">Каталог` + AR + `</a></div>
 <button type="button" class="sw" aria-pressed="false" data-light><i aria-hidden="true"></i><span>Світло</span></button></div>
 ` + SYS.slice(0, 6).map(ART).join('\n') + `
 <div class="cap quiet" data-cap data-a=".712" data-b=".814" id="acoustics"><img class="fr" src="assets/film/quiet.webp" width="1440" height="900" alt="" loading="lazy" decoding="async">
 <p class="q-res"><span class="q-num num">4,2</span><span class="q-s">с</span></p>
 <div class="q-side"><h2>Стеля гасить відлуння</h2>
 <fieldset><legend class="vh">Стеля в кімнаті</legend><label><input type="radio" name="q" value="0" checked><span>Бетон</span><b class="num">4,2 с</b><span class="q-bar" aria-hidden="true"><i></i></span></label><label><input type="radio" name="q" value="1"><span>HERADESIGN</span><b class="num">0,6 с</b><span class="q-bar q-b1" aria-hidden="true"><i></i></span></label></fieldset>
-<button type="button" class="b b1 q-clap"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path class="q-i" d="M3 8.5v5h3.2L11 17.2V4.8L6.2 8.5H3zM14 8.2a4 4 0 0 1 0 5.6M16.6 5.6a7.6 7.6 0 0 1 0 10.8"></path><path class="q-x" d="M6 6h10v10H6z" fill="currentColor"></path></svg><span>Почути відлуння</span></button>
+<button type="button" class="b b1 q-clap" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path class="q-i" d="M3 8.5v5h3.2L11 17.2V4.8L6.2 8.5H3zM14 8.2a4 4 0 0 1 0 5.6M16.6 5.6a7.6 7.6 0 0 1 0 10.8"></path><path class="q-x" d="M3 8.5v5h3.2L11 17.2V4.8L6.2 8.5H3zM14.5 8.5l5 5M19.5 8.5l-5 5"></path></svg><span>Увімкнути звук</span></button>
 <p class="q-note"><span>Ілюстративна модель</span><button type="button" class="q-how" aria-haspopup="dialog">Як пораховано</button></p></div></div>
 ` + SYS.slice(6).map(ART).join('\n') + `
 <div class="tags" aria-hidden="true">` + tag('slab', 'Перекриття') + tag('hanger', 'Підвіс') + tag('traverse', 'Траверса', '28 мм') + tag('rail', 'Рейка KRAFT³', '35 × 75 мм') + tag('led', 'KRAFT LED', '24 × 8 мм') + `<div class="dim"><i></i><b class="num">52 мм</b></div></div>
@@ -123,7 +123,7 @@ DC.register("Page",Component);DC.template("Page", `
 <dialog class="how" aria-labelledby="howh"><form method="dialog"><button class="how-x" aria-label="Закрити"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"></path></svg></button></form>
 <h2 id="howh">Як пораховано</h2><p>Відлуння — час, за який оплеск згасає на 60 дБ. Панелі забирають частину енергії кожної хвилі; цю здатність позначають αw: 0 — усе відбивається, 1 — усе поглинається.</p>
 <table><thead><tr><th scope="col">Стеля</th><th scope="col">αw</th><th scope="col">Відлуння</th></tr></thead><tbody><sc-for list="{{aws}}" as="a"><tr><th scope="row"><sc-if value="{{a.pid}}"><a href="product-{{a.pid}}.html">{{a.t}}</a></sc-if><sc-if value="{{a.no}}">{{a.t}}</sc-if></th><td class="num">{{a.v}}</td><td class="num">{{a.rt}} с</td></tr></sc-for></tbody></table>
-<p>Формула Себіна, приміщення 10 × 8 × 3,2 м: уся стеля в панелях, стіни бетонні (α 0,05), підлога 0,03, без меблів і людей. Настінних панелей з анімації розрахунок не враховує. αw — одне число для всіх частот, тож це наближення; значення взято з паспортів HERADESIGN. Для вашого приміщення потрібен акустичний розрахунок.</p>
+<p>Формула Себіна, приміщення 10 × 8 × 3,2 м: уся стеля в панелях, стіни бетонні (α 0,05), підлога 0,03, без меблів і людей. αw — одне число для всіх частот, тож це наближення; значення взято з паспортів HERADESIGN. Для вашого приміщення потрібен акустичний розрахунок.</p>
 <a class="tl" href="assets/docs/heradesign-fine-datasheet.pdf" target="_blank" rel="noopener">Паспорт HERADESIGN Fine, PDF` + AR + `</a></dialog>
 </section>
 
@@ -140,11 +140,6 @@ DC.register("Page",Component);DC.template("Page", `
 </div>
 </section>
 
-<section class="wav" aria-labelledby="wavh" data-keep>
-<canvas class="stage" aria-hidden="true"></canvas>
-<div class="wavt"><div class="wrap"><h2 id="wavh">Хвиляста стеля з прямих рейок</h2><a href="product-1010.html" class="tl" data-pid="1010">Гнучка траверса KRAFT` + AR + `</a></div></div>
-</section>
-
 <section class="idx" id="catalog" data-keep aria-labelledby="idxh">
 <div class="wrap">
 <div class="idxt"><h2 id="idxh">Колекція</h2><div class="acts"><a href="catalog.html" class="tl">Увесь каталог` + AR + `</a><a href="catalog.html?view=list" data-view="list" class="tl">Прайс-лист` + AR + `</a></div></div>
@@ -152,19 +147,24 @@ DC.register("Page",Component);DC.template("Page", `
 </div>
 </section>
 
+<section class="wav" aria-labelledby="wavh" data-keep>
+<canvas class="stage" aria-hidden="true"></canvas>
+<div class="wavt"><div class="wrap"><h2 id="wavh">Хвиляста стеля з прямих рейок</h2><a href="product-1010.html" class="tl" data-pid="1010">Гнучка траверса KRAFT` + AR + `</a></div></div>
+</section>
+
 <section class="rq" id="request" aria-labelledby="rqh">
 <div class="wrap rqw">
 <div class="rql"><div><h2 id="rqh">Розрахунок за планом</h2><p>Надішліть план або площу, і менеджер передзвонить із розрахунком матеріалів і ціною.</p></div><a href="tel:+380962756011" class="rqc num">+38 096 275 60 11</a></div>
 <div class="rqr">
 <sc-if value="{{sentOk}}"><div class="okp" role="status" tabindex="-1"><h3>Заявку надіслано</h3><p>Менеджер зателефонує на номер {{sentPhone}}, щоб уточнити деталі.</p><button type="button" class="tl" onClick="{{again}}">Надіслати ще одну</button></div></sc-if>
-<sc-if value="{{sentLocal}}"><div class="okp" role="status" tabindex="-1"><h3>Лишився один крок</h3><p>Заявку сформовано, але сайт поки не передає її менеджеру сам. Надішліть її повідомленням або зателефонуйте, і менеджер одразу візьме її в роботу.</p><div class="acts"><a class="b b1 b-inv" href="{{sms}}"><span class="rl"><span>Надіслати SMS</span></span></a><a class="tl num" href="tel:+380962756011">+38 096 275 60 11</a></div><button type="button" class="tl" onClick="{{again}}">Заповнити ще одну заявку</button></div></sc-if>
+<sc-if value="{{sentLocal}}"><div class="okp" role="status" tabindex="-1"><h3>Лишився один крок</h3><p>Заявку сформовано, але сайт поки не передає її менеджеру сам. Надішліть її повідомленням або зателефонуйте, і менеджер одразу візьме її в роботу.</p><div class="acts"><a class="b b1" href="{{sms}}"><span class="rl"><span>Надіслати SMS</span></span></a><a class="tl num" href="tel:+380962756011">+38 096 275 60 11</a></div><button type="button" class="tl" onClick="{{again}}">Заповнити ще одну заявку</button></div></sc-if>
 <sc-if value="{{notSent}}"><form onSubmit="{{submit}}" novalidate>
 <div class="f2"><label class="ff"><span>Імʼя</span><input class="{{eName}}" name="name" autocomplete="name" value="{{fName}}" onChange="{{setName}}" aria-invalid="{{eNameA}}"><sc-if value="{{eNameT}}"><small class="errt">Вкажіть, як до вас звертатися</small></sc-if></label>
 <label class="ff"><span>Телефон</span><input class="{{ePhone}} num" name="phone" type="tel" autocomplete="tel" placeholder="+380" value="{{fPhone}}" onChange="{{setPhone}}" aria-invalid="{{ePhoneA}}"><sc-if value="{{ePhoneT}}"><small class="errt">Вкажіть номер, щоб менеджер міг передзвонити</small></sc-if></label></div>
 <sc-if value="{{moreOff}}"><button type="button" class="more" aria-expanded="false" onClick="{{openMore}}">Додати деталі</button></sc-if><sc-if value="{{moreOn}}"><fieldset><legend>Тип стелі <small>необовʼязково</small></legend><div class="chs"><sc-for list="{{needs}}" as="n"><button type="button" class="ch" aria-pressed="{{n.on}}" onClick="{{n.toggle}}">{{n.n}}</button></sc-for></div></fieldset>
 <div class="f2"><label class="ff"><span>Площа, м² <small>необовʼязково</small></span><input class="num" name="area" inputmode="numeric" value="{{fArea}}" onChange="{{setArea}}"></label>
 <label class="ff"><span>Коментар <small>необовʼязково</small></span><input name="msg" onChange="{{setMsg}}" value="{{fMsg}}" placeholder="Тип приміщення, висота, терміни"></label></div></sc-if>
-<div class="fsub"><button type="submit" class="b b1 b-inv {{busyCls}}" data-mag disabled="{{busy}}"><span class="rl"><span>{{busyT}}</span></span>` + AR + `</button><sc-if value="{{noEp}}"><p class="fnote">Онлайн-надсилання ще не підключене: після натискання підготуємо SMS із заявкою на наш номер.</p></sc-if></div>
+<div class="fsub"><button type="submit" class="b b1 {{busyCls}}" data-mag disabled="{{busy}}"><span class="rl"><span>{{busyT}}</span></span>` + AR + `</button><sc-if value="{{noEp}}"><p class="fnote">Онлайн-надсилання ще не підключене: після натискання підготуємо SMS із заявкою на наш номер.</p></sc-if></div>
 </form></sc-if>
 </div>
 </div>
