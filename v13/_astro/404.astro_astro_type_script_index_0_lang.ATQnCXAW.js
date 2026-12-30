@@ -1,0 +1,1 @@
+import{t as e}from"./composer.DYmpFTKw.js";var t=document.querySelector(`[data-comp]`),n=matchMedia(`(max-width: 700px) and (orientation: portrait)`).matches?9:17;e(t,{heights:Array.from({length:n},(e,t)=>t===Math.floor(n*.62)?0:75)});

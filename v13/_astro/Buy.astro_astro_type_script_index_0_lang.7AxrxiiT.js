@@ -1,0 +1,1 @@
+import{t as e}from"./buy.BQJJaJqU.js";document.querySelectorAll(`[data-buy]`).forEach(t=>e(t));

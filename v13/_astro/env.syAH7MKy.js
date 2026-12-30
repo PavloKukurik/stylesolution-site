@@ -1,0 +1,1 @@
+var e=()=>matchMedia(`(max-width: 700px) and (orientation: portrait)`).matches,t=()=>matchMedia(`(prefers-reduced-motion: reduce)`).matches,n=matchMedia(`(max-width: 1100px) and (orientation: portrait)`);matchMedia(`(min-aspect-ratio: 7/4)`);var r=()=>n.matches,i=e=>n.addEventListener(`change`,e);export{i,e as n,r,t};

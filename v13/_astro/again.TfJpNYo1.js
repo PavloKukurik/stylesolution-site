@@ -1,0 +1,1 @@
+var e=e=>`/stylesolution-site/v13/`.replace(/\/$/,``)+`/`+e.replace(/^\//,``);async function t(e,t=3,n=900){for(;;)try{return await e()}catch(e){if(--t<1)throw e;await new Promise(e=>setTimeout(e,n)),n*=2}}var n=async e=>{let t=await fetch(e);if(!t.ok)throw Error(`${t.status} ${e}`);return t};export{n,e as r,t};
